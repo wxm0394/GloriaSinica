@@ -48,7 +48,7 @@ run_verify() {
 
 run_pack() {
   echo "=== [4/5] Packaging GloriaSinica_Unified/ ==="
-  python3 -B "$TOOLS_DIR/build_unified_mod.py"
+  python3 -B "$TOOLS_DIR/build_unified_mod.py" --force
 }
 
 run_blackbox() {

@@ -6,7 +6,7 @@
     "resource_brfs": 198,
     "skipped_brfs": 37,
     "textures": 2196,
-    "sounds": 721,
+    "sounds": 726,
     "music": 69,
     "scene_obj_sco": 1289,
     "txt_files": 34,
@@ -38,7 +38,7 @@
   },
   "module_ini_patch": {
     "converted_to_load_mod_resource": 198,
-    "kept_load_resource": 33,
+    "kept_load_resource": 34,
     "core_shaders_kept_load_resource": true,
     "deduplicated_lines": [
       {
@@ -75,7 +75,8 @@
       90,
       750
     ],
-    "has_multiplayer": 1
+    "has_multiplayer": 1,
+    "added_load_resource_hair": true
   },
   "music_txt_patch": {
     "changes_count": 0,
@@ -119,6 +120,7 @@
       "ru/troops.csv": 6,
       "ru/uimain.csv": 1
     },
+    "dlc_only_csvs": [],
     "en_info_pages_generated": 46
   },
   "glsl_patch": {

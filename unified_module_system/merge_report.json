@@ -79,6 +79,7 @@
     "strings": {
       "hsnw_count": 5457,
       "mp_scene_name_span": 30,
+      "hsnw_mp_keys_verified": 8,
       "dlc_extra_appended": 147,
       "total": 5626
     },
@@ -147,11 +148,17 @@
         "spatk_twohand_rol",
         "fall_back_down"
       ],
+      "unused_horse_anim_refs": 0,
       "total": 670
     }
   },
   "warnings": [],
   "copied_hsnw_base_files": 114,
+  "preserved_unified_entries": [
+    "process_all.py",
+    "module_info.py",
+    "core"
+  ],
   "semantics": {
     "constants_file": "semantics/hsnw_constants_2736.py",
     "total_slot_replacements": 18840,

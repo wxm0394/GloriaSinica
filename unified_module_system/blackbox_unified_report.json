@@ -12,7 +12,7 @@
     {
       "name": "1b_heavy_assets_hardlinked",
       "ok": true,
-      "detail": "shared=4478/4478"
+      "detail": "shared=4481/4481"
     },
     {
       "name": "2a_ini_no_bom",
@@ -42,7 +42,7 @@
     {
       "name": "2f_mod_brfs_exact_case",
       "ok": true,
-      "detail": "load_mod_resource=198, load_resource=33, missing=0"
+      "detail": "load_mod_resource=198, load_resource=34, missing=0, host_hair=True"
     },
     {
       "name": "2g_pilot_testtree_lower",

@@ -846,7 +846,7 @@ def verify_bytecode_file(raw: bytes, filename: str, mode: str):
     """
     parser = PARSERS.get(filename)
     if not parser:
-        return True, {}
+        raise ValueError(f"Unsupported bytecode file: {filename}")
     
     blocks, _ = parser(raw)
     

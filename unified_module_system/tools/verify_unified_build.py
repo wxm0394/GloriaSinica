@@ -90,6 +90,14 @@ def main() -> int:
         BUILD_OUT / "scenes.txt", threshold=-50.0
     )
     expected_ranges_list = [[lo, hi] for lo, hi in expected_ranges]
+    scenes_lines = (BUILD_OUT / "scenes.txt").read_bytes().decode("latin-1", errors="replace").splitlines()
+    total_scenes = sum(
+        1
+        for ln in scenes_lines
+        if (parts := ln.strip().split()) and len(parts) >= 10 and parts[0].startswith("scn_")
+    )
+    if total_scenes <= 0:
+        raise ValueError(f"No scenes found in {BUILD_OUT / 'scenes.txt'}")
 
     scripts_map = parsed_all.get("scripts.txt", {}).get("named", {})
     wg_counts: dict[str, int] = {}
@@ -106,7 +114,11 @@ def main() -> int:
                 raw_op, args = blk[j]
                 base = raw_op & BASE_MASK
                 is_neg = bool(raw_op & NEG_FLAG)
-                if not is_neg and base == 31 and len(args) == 2 and args[0] == scene_lvar:
+                if not is_neg and base == 30 and len(args) == 2 and args[0] == scene_lvar:
+                    lo = args[1] & VALUE_MASK_56
+                    found_ranges.append([lo, total_scenes])
+                    j += 1
+                elif not is_neg and base == 31 and len(args) == 2 and args[0] == scene_lvar:
                     sid = args[1] & VALUE_MASK_56
                     found_ranges.append([sid, sid + 1])
                     j += 1

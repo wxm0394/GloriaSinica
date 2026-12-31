@@ -11,7 +11,6 @@ import argparse
 import json
 import re
 import shutil
-import sys
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +21,28 @@ HSNW_MS = WORKSPACE / "hsnw_module_system" / "module_system"
 DLC_MS = WORKSPACE / "dlc_module_system" / "module_system"
 UNI_MS = UNI_ROOT / "module_system"
 SEMANTICS_DIR = UNI_ROOT / "semantics"
+
+BYTECODE_MODULES = (
+    "module_scripts.py",
+    "module_mission_templates.py",
+    "module_presentations.py",
+    "module_game_menus.py",
+    "module_triggers.py",
+    "module_simple_triggers.py",
+    "module_dialogs.py",
+    "module_items.py",
+    "module_scene_props.py",
+    "module_tableau_materials.py",
+)
+
+UNIFIED_PRESERVED_ENTRIES = ("process_all.py", "module_info.py", "core")
+
+
+def _find_entry_index(entries: list[tuple[str, str]], target_id: str, label: str) -> int:
+    for i, (k, _) in enumerate(entries):
+        if k == target_id:
+            return i
+    raise RuntimeError(f"Could not locate required anchor {target_id!r} in {label}")
 
 # ---------------------------------------------------------------------------
 # Entry parsers (preserve exact decompiled Python source text per entry)
@@ -468,7 +489,7 @@ _SLOT_OP_RE = re.compile(
 )
 
 
-def _apply_semantics_to_merged_ms() -> dict[str, Any]:
+def _apply_semantics_to_merged_ms(target_ms: Path = UNI_MS) -> dict[str, Any]:
     """Apply 2.736 module_constants, unambiguous slot_* replacements, and script Chinese comments."""
     const_src = SEMANTICS_DIR / "hsnw_constants_2736.py"
     slot_map_path = SEMANTICS_DIR / "slot_semantic_map.json"
@@ -476,28 +497,15 @@ def _apply_semantics_to_merged_ms() -> dict[str, Any]:
     if not (const_src.is_file() and slot_map_path.is_file() and comments_path.is_file()):
         raise FileNotFoundError(f"Missing semantics artifacts under {SEMANTICS_DIR}")
 
-    shutil.copy2(const_src, UNI_MS / "module_constants.py")
+    shutil.copy2(const_src, target_ms / "module_constants.py")
     slot_data = json.loads(slot_map_path.read_text(encoding="utf-8"))
     unique_map: dict[str, dict[str, str]] = slot_data["unique"]
     comments_map: dict[str, list[str]] = json.loads(comments_path.read_text(encoding="utf-8"))
 
-    bytecode_files = (
-        "module_scripts.py",
-        "module_mission_templates.py",
-        "module_presentations.py",
-        "module_game_menus.py",
-        "module_triggers.py",
-        "module_simple_triggers.py",
-        "module_dialogs.py",
-        "module_items.py",
-        "module_scene_props.py",
-        "module_tableau_materials.py",
-    )
-
     slot_repl_by_file: dict[str, int] = {}
     total_slot_repl = 0
-    for fn in bytecode_files:
-        p = UNI_MS / fn
+    for fn in BYTECODE_MODULES:
+        p = target_ms / fn
         lines = p.read_text(encoding="utf-8").splitlines()
         new_lines: list[str] = []
         file_repl = 0
@@ -523,7 +531,7 @@ def _apply_semantics_to_merged_ms() -> dict[str, Any]:
         total_slot_repl += file_repl
 
     # Inject Chinese comments into module_scripts.py by script_id
-    scr_path = UNI_MS / "module_scripts.py"
+    scr_path = target_ms / "module_scripts.py"
     scr_lines = scr_path.read_text(encoding="utf-8").splitlines()
     out_scr_lines: list[str] = []
     comments_injected = 0
@@ -551,160 +559,204 @@ def _apply_semantics_to_merged_ms() -> dict[str, Any]:
 
 
 def merge_all(apply_monan_2736: bool = True, apply_semantics: bool = True) -> dict[str, Any]:
-    UNI_MS.mkdir(parents=True, exist_ok=True)
+    staging_ms = UNI_ROOT / ".module_system_staging"
+    backup_ms = UNI_ROOT / ".module_system_backup"
+
+    # Recover from an interrupted prior swap if needed before reading unified-specific files
+    if not UNI_MS.exists() and backup_ms.exists():
+        backup_ms.rename(UNI_MS)
+    if staging_ms.exists():
+        shutil.rmtree(staging_ms)
+    staging_ms.mkdir(parents=True, exist_ok=True)
+
     report: dict[str, Any] = {"modules": {}, "warnings": []}
 
-    # 1. Copy toolchain (header_*.py, process_*.py except process_all.py) and pure-HSNW files
-    skip_copy = {
-        "process_all.py",
-        "process_operations.py",
-        "module_info.py",
-        "stage1_decompile_report.json",
-        "stage2_decompile_report.json",
-    }
-    copied_base = 0
-    for src in sorted(HSNW_MS.iterdir()):
-        if not src.is_file() or src.name in skip_copy or src.suffix == ".pyc":
-            continue
-        shutil.copy2(src, UNI_MS / src.name)
-        copied_base += 1
-    if (DLC_MS / "process_operations.py").is_file():
-        shutil.copy2(DLC_MS / "process_operations.py", UNI_MS / "process_operations.py")
-    report["copied_hsnw_base_files"] = copied_base
+    try:
+        # 1. Copy toolchain (header_*.py, process_*.py except process_all.py) and pure-HSNW files
+        skip_copy = {
+            "process_all.py",
+            "process_operations.py",
+            "module_info.py",
+            "stage1_decompile_report.json",
+            "stage2_decompile_report.json",
+        }
+        copied_base = 0
+        for src in sorted(HSNW_MS.iterdir()):
+            if not src.is_file() or src.name in skip_copy or src.suffix == ".pyc":
+                continue
+            shutil.copy2(src, staging_ms / src.name)
+            copied_base += 1
+        if (DLC_MS / "process_operations.py").is_file():
+            shutil.copy2(DLC_MS / "process_operations.py", staging_ms / "process_operations.py")
 
-    # 2. Merge variables.txt & module_variables.py (STRICT FREEZE of HSNW 7,668 vars!)
-    h_vars = [ln.strip() for ln in (HSNW_MS / "variables.txt").read_text(encoding="utf-8").splitlines() if ln.strip()]
-    d_vars = [ln.strip() for ln in (DLC_MS / "variables.txt").read_text(encoding="utf-8").splitlines() if ln.strip()]
-    h_var_set = set(h_vars)
-    dlc_extra_vars = [v for v in d_vars if v not in h_var_set]
-    merged_vars = h_vars + dlc_extra_vars
-    (UNI_MS / "variables.txt").write_text("\n".join(merged_vars) + "\n", encoding="utf-8")
-    (UNI_MS / "module_variables.py").write_text(
-        "# -*- coding: utf-8 -*-\n"
-        f"# Unified variables: {len(h_vars)} frozen HSNW + {len(dlc_extra_vars)} appended DLC\n"
-        "reserved_variables = [\n"
-        + "".join(f"  {v!r},\n" for v in merged_vars[:100])
-        + "]\n",
-        encoding="utf-8",
-    )
-    report["modules"]["variables"] = {
-        "hsnw_frozen": len(h_vars),
-        "dlc_appended": len(dlc_extra_vars),
-        "total": len(merged_vars),
-    }
+        # Preserve unified-specific files (process_all.py, module_info.py, core/) from existing UNI_MS
+        preserved_uni: list[str] = []
+        for rel in UNIFIED_PRESERVED_ENTRIES:
+            src_uni = UNI_MS / rel
+            dst_uni = staging_ms / rel
+            if not src_uni.exists():
+                raise FileNotFoundError(f"Missing unified-specific entry to preserve: {src_uni}")
+            if src_uni.is_dir():
+                shutil.copytree(
+                    src_uni,
+                    dst_uni,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+                )
+            else:
+                shutil.copy2(src_uni, dst_uni)
+            preserved_uni.append(rel)
+        report["copied_hsnw_base_files"] = copied_base
+        report["preserved_unified_entries"] = preserved_uni
 
-    # 3. Merge module_troops.py
-    t_hdr, h_troops, t_ftr = _split_top_level_entries(HSNW_MS / "module_troops.py", ("[",))
-    _, d_troops, _ = _split_top_level_entries(DLC_MS / "module_troops.py", ("[",))
-    d_troop_map = {k: v for k, v in d_troops}
-    h_troop_set = {k for k, _ in h_troops}
+        # 2. Merge variables.txt & module_variables.py (STRICT FREEZE of HSNW 7,668 vars!)
+        h_vars = [ln.strip() for ln in (HSNW_MS / "variables.txt").read_text(encoding="utf-8").splitlines() if ln.strip()]
+        d_vars = [ln.strip() for ln in (DLC_MS / "variables.txt").read_text(encoding="utf-8").splitlines() if ln.strip()]
+        h_var_set = set(h_vars)
+        dlc_extra_vars = [v for v in d_vars if v not in h_var_set]
+        merged_vars = h_vars + dlc_extra_vars
+        (staging_ms / "variables.txt").write_text("\n".join(merged_vars) + "\n", encoding="utf-8")
+        (staging_ms / "module_variables.py").write_text(
+            "# -*- coding: utf-8 -*-\n"
+            f"# Unified variables: {len(h_vars)} frozen HSNW + {len(dlc_extra_vars)} appended DLC\n"
+            "reserved_variables = [\n"
+            + "".join(f"  {v!r},\n" for v in merged_vars)
+            + "]\n",
+            encoding="utf-8",
+        )
+        report["modules"]["variables"] = {
+            "hsnw_frozen": len(h_vars),
+            "dlc_appended": len(dlc_extra_vars),
+            "total": len(merged_vars),
+        }
 
-    dlc_playable_entries = [(k, v) for k, v in d_troops if k in DLC_PLAYABLE_MP_TROOPS and k not in h_troop_set]
-    dlc_tail_entries = [
-        (k, v) for k, v in d_troops if k not in h_troop_set and k not in DLC_PLAYABLE_MP_TROOPS
-    ]
+        # 3. Merge module_troops.py
+        t_hdr, h_troops, t_ftr = _split_top_level_entries(HSNW_MS / "module_troops.py", ("[",))
+        _, d_troops, _ = _split_top_level_entries(DLC_MS / "module_troops.py", ("[",))
+        d_troop_map = {k: v for k, v in d_troops}
+        h_troop_set = {k for k, _ in h_troops}
 
-    merged_troops: list[tuple[str, str]] = []
-    replaced_troops = 0
-    inserted_playable = False
-    for k, v in h_troops:
-        if k == "multiplayer_end":
-            merged_troops.extend(dlc_playable_entries)
-            inserted_playable = True
-        if k in DLC_SHARED_MP_TROOPS and k in d_troop_map:
-            merged_troops.append((k, d_troop_map[k]))
-            replaced_troops += 1
+        dlc_playable_entries = [(k, v) for k, v in d_troops if k in DLC_PLAYABLE_MP_TROOPS and k not in h_troop_set]
+        dlc_tail_entries = [
+            (k, v) for k, v in d_troops if k not in h_troop_set and k not in DLC_PLAYABLE_MP_TROOPS
+        ]
+
+        merged_troops: list[tuple[str, str]] = []
+        replaced_troops = 0
+        inserted_playable = False
+        for k, v in h_troops:
+            if k == "multiplayer_end":
+                merged_troops.extend(dlc_playable_entries)
+                inserted_playable = True
+            if k in DLC_SHARED_MP_TROOPS and k in d_troop_map:
+                merged_troops.append((k, d_troop_map[k]))
+                replaced_troops += 1
+            else:
+                merged_troops.append((k, v))
+        if not inserted_playable:
+            raise RuntimeError("Could not locate trp_multiplayer_end in HSNW module_troops.py")
+        merged_troops.extend(dlc_tail_entries)
+        _write_entries(staging_ms / "module_troops.py", t_hdr, merged_troops, t_ftr)
+        report["modules"]["troops"] = {
+            "hsnw_count": len(h_troops),
+            "dlc_playable_inserted_before_mp_end": len(dlc_playable_entries),
+            "dlc_tail_appended": len(dlc_tail_entries),
+            "shared_mp_replaced_from_dlc": replaced_troops,
+            "total": len(merged_troops),
+        }
+
+        # 4. Merge module_items.py
+        i_hdr, h_items, i_ftr = _split_top_level_entries(HSNW_MS / "module_items.py", ("[",))
+        _, d_items, _ = _split_top_level_entries(DLC_MS / "module_items.py", ("[",))
+        d_item_map = {k: v for k, v in d_items}
+        h_item_set = {k for k, _ in h_items}
+        dlc_only_items = [(k, v) for k, v in d_items if k not in h_item_set]
+
+        merged_items: list[tuple[str, str]] = []
+        replaced_items = 0
+        for k, v in h_items:
+            if k in DLC_SHARED_MP_ITEMS and k in d_item_map:
+                merged_items.append((k, d_item_map[k]))
+                replaced_items += 1
+            else:
+                merged_items.append((k, v))
+        # Insert DLC-only items right before items_end if present, else append
+        if merged_items and merged_items[-1][0] == "items_end":
+            end_item = merged_items.pop()
+            merged_items.extend(dlc_only_items)
+            merged_items.append(end_item)
         else:
-            merged_troops.append((k, v))
-    if not inserted_playable:
-        raise RuntimeError("Could not locate trp_multiplayer_end in HSNW module_troops.py")
-    merged_troops.extend(dlc_tail_entries)
-    _write_entries(UNI_MS / "module_troops.py", t_hdr, merged_troops, t_ftr)
-    report["modules"]["troops"] = {
-        "hsnw_count": len(h_troops),
-        "dlc_playable_inserted_before_mp_end": len(dlc_playable_entries),
-        "dlc_tail_appended": len(dlc_tail_entries),
-        "shared_mp_replaced_from_dlc": replaced_troops,
-        "total": len(merged_troops),
-    }
+            merged_items.extend(dlc_only_items)
+        _write_entries(staging_ms / "module_items.py", i_hdr, merged_items, i_ftr)
+        report["modules"]["items"] = {
+            "hsnw_count": len(h_items),
+            "dlc_appended": len(dlc_only_items),
+            "shared_mp_replaced_from_dlc": replaced_items,
+            "total": len(merged_items),
+        }
 
-    # 4. Merge module_items.py
-    i_hdr, h_items, i_ftr = _split_top_level_entries(HSNW_MS / "module_items.py", ("[",))
-    _, d_items, _ = _split_top_level_entries(DLC_MS / "module_items.py", ("[",))
-    d_item_map = {k: v for k, v in d_items}
-    h_item_set = {k for k, _ in h_items}
-    dlc_only_items = [(k, v) for k, v in d_items if k not in h_item_set]
+        # 5. Merge module_scenes.py (preserve SP [0..digong_end], take DLC [mp_taolin_2_sai..mp_scene_end], keep HSNW tail + old MP names)
+        sc_hdr, h_scenes, sc_ftr = _split_top_level_entries(HSNW_MS / "module_scenes.py", ("(",))
+        _, d_scenes, _ = _split_top_level_entries(DLC_MS / "module_scenes.py", ("(",))
 
-    merged_items: list[tuple[str, str]] = []
-    replaced_items = 0
-    for k, v in h_items:
-        if k in DLC_SHARED_MP_ITEMS and k in d_item_map:
-            merged_items.append((k, d_item_map[k]))
-            replaced_items += 1
-        else:
-            merged_items.append((k, v))
-    # Insert DLC-only items right before items_end if present, else append
-    if merged_items and merged_items[-1][0] == "items_end":
-        end_item = merged_items.pop()
-        merged_items.extend(dlc_only_items)
-        merged_items.append(end_item)
-    else:
-        merged_items.extend(dlc_only_items)
-    _write_entries(UNI_MS / "module_items.py", i_hdr, merged_items, i_ftr)
-    report["modules"]["items"] = {
-        "hsnw_count": len(h_items),
-        "dlc_appended": len(dlc_only_items),
-        "shared_mp_replaced_from_dlc": replaced_items,
-        "total": len(merged_items),
-    }
+        h_digong_end = _find_entry_index(h_scenes, "digong_end", "HSNW module_scenes.py")
+        h_mp_end = _find_entry_index(h_scenes, "mp_scene_end", "HSNW module_scenes.py")
+        d_digong_end = _find_entry_index(d_scenes, "digong_end", "DLC module_scenes.py")
+        d_mp_end = _find_entry_index(d_scenes, "mp_scene_end", "DLC module_scenes.py")
 
-    # 5. Merge module_scenes.py (preserve SP [0..digong_end], take DLC [mp_taolin_2_sai..mp_scene_end], keep HSNW tail + old MP names)
-    sc_hdr, h_scenes, sc_ftr = _split_top_level_entries(HSNW_MS / "module_scenes.py", ("(",))
-    _, d_scenes, _ = _split_top_level_entries(DLC_MS / "module_scenes.py", ("(",))
+        sp_prefix = h_scenes[: h_digong_end + 1]
+        dlc_mp_block = d_scenes[d_digong_end + 1 : d_mp_end + 1]
+        hsnw_post_mp = h_scenes[h_mp_end + 1 :]
+        already = {k for k, _ in sp_prefix} | {k for k, _ in dlc_mp_block} | {k for k, _ in hsnw_post_mp}
+        hsnw_legacy_mp = [(k, v) for k, v in h_scenes[h_digong_end + 1 : h_mp_end + 1] if k not in already]
+        merged_scenes = sp_prefix + dlc_mp_block + hsnw_post_mp + hsnw_legacy_mp
+        _write_entries(staging_ms / "module_scenes.py", sc_hdr, merged_scenes, sc_ftr)
 
-    h_digong_end = next(i for i, (k, _) in enumerate(h_scenes) if k == "digong_end")
-    h_mp_end = next(i for i, (k, _) in enumerate(h_scenes) if k == "mp_scene_end")
-    d_digong_end = next(i for i, (k, _) in enumerate(d_scenes) if k == "digong_end")
-    d_mp_end = next(i for i, (k, _) in enumerate(d_scenes) if k == "mp_scene_end")
+        water_ranges = _extract_water_scene_ranges_from_py(merged_scenes)
+        report["modules"]["scenes"] = {
+            "sp_prefix": len(sp_prefix),
+            "dlc_mp_block": len(dlc_mp_block),
+            "hsnw_post_mp": len(hsnw_post_mp),
+            "hsnw_legacy_mp_appended": len(hsnw_legacy_mp),
+            "total": len(merged_scenes),
+            "water_ranges_count": len(water_ranges),
+            "water_ranges": [[lo, hi, lo_n, hi_n] for lo, hi, lo_n, hi_n in water_ranges],
+        }
 
-    sp_prefix = h_scenes[: h_digong_end + 1]
-    dlc_mp_block = d_scenes[d_digong_end + 1 : d_mp_end + 1]
-    hsnw_post_mp = h_scenes[h_mp_end + 1 :]
-    already = {k for k, _ in sp_prefix} | {k for k, _ in dlc_mp_block} | {k for k, _ in hsnw_post_mp}
-    hsnw_legacy_mp = [(k, v) for k, v in h_scenes[h_digong_end + 1 : h_mp_end + 1] if k not in already]
-    merged_scenes = sp_prefix + dlc_mp_block + hsnw_post_mp + hsnw_legacy_mp
-    _write_entries(UNI_MS / "module_scenes.py", sc_hdr, merged_scenes, sc_ftr)
+        # 6. Merge module_strings.py (sync str_mp_taolinsai.. block with DLC + append DLC-only strings)
+        st_hdr, h_strings, st_ftr = _split_top_level_entries(HSNW_MS / "module_strings.py", ("(",))
+        _, d_strings, _ = _split_top_level_entries(DLC_MS / "module_strings.py", ("(",))
 
-    water_ranges = _extract_water_scene_ranges_from_py(merged_scenes)
-    report["modules"]["scenes"] = {
-        "sp_prefix": len(sp_prefix),
-        "dlc_mp_block": len(dlc_mp_block),
-        "hsnw_post_mp": len(hsnw_post_mp),
-        "hsnw_legacy_mp_appended": len(hsnw_legacy_mp),
-        "total": len(merged_scenes),
-        "water_ranges_count": len(water_ranges),
-        "water_ranges": [[lo, hi, lo_n, hi_n] for lo, hi, lo_n, hi_n in water_ranges],
-    }
+        # Require mp_taolinsai anchors so game_get_scene_name arithmetic always matches 1-to-1
+        h_mp_str_idx = _find_entry_index(h_strings, "mp_taolinsai", "HSNW module_strings.py")
+        h_mp_str_end_idx = _find_entry_index(h_strings, "mp_map_name_end", "HSNW module_strings.py")
+        d_mp_str_idx = _find_entry_index(d_strings, "mp_taolinsai", "DLC module_strings.py")
+        # Count scenes in [scn_mp_taolinsai .. scn_mp_scene_end)
+        d_scn_start = _find_entry_index(dlc_mp_block, "mp_taolinsai", "DLC mp_scene block")
+        d_scn_end = _find_entry_index(dlc_mp_block, "mp_scene_end", "DLC mp_scene block")
+        mp_scn_span = d_scn_end - d_scn_start
+        if mp_scn_span <= 0:
+            raise RuntimeError(f"Invalid DLC mp_scene span: start={d_scn_start}, end={d_scn_end}")
+        if h_mp_str_end_idx < h_mp_str_idx:
+            raise RuntimeError(
+                f"Invalid HSNW mp string range: mp_taolinsai={h_mp_str_idx}, mp_map_name_end={h_mp_str_end_idx}"
+            )
 
-    # 6. Merge module_strings.py (sync str_mp_taolinsai.. block with DLC + append DLC-only strings)
-    st_hdr, h_strings, st_ftr = _split_top_level_entries(HSNW_MS / "module_strings.py", ("(",))
-    _, d_strings, _ = _split_top_level_entries(DLC_MS / "module_strings.py", ("(",))
-    d_str_map = {k: v for k, v in d_strings}
-    h_str_set = {k for k, _ in h_strings}
-
-    # Check if str_mp_taolinsai block needs exact DLC ordering for game_get_scene_name arithmetic
-    h_mp_str_idx = next((i for i, (k, _) in enumerate(h_strings) if k == "mp_taolinsai"), None)
-    d_mp_str_idx = next((i for i, (k, _) in enumerate(d_strings) if k == "mp_taolinsai"), None)
-    # Count scenes in [scn_mp_taolinsai .. scn_mp_scene_end)
-    d_scn_start = next(i for i, (k, _) in enumerate(dlc_mp_block) if k == "mp_taolinsai")
-    d_scn_end = next(i for i, (k, _) in enumerate(dlc_mp_block) if k == "mp_scene_end")
-    mp_scn_span = d_scn_end - d_scn_start
-
-    merged_strings: list[tuple[str, str]] = []
-    if h_mp_str_idx is not None and d_mp_str_idx is not None:
         # Take DLC's exact mp_taolinsai..mp_taolinsai+mp_scn_span block in place so game_get_scene_name arithmetic matches 1-to-1
         dlc_mp_str_block = d_strings[d_mp_str_idx : d_mp_str_idx + mp_scn_span]
+        assert len(dlc_mp_str_block) == mp_scn_span, (
+            f"DLC mp_taolinsai string block length mismatch: got {len(dlc_mp_str_block)}, expected {mp_scn_span}"
+        )
         dlc_mp_str_keys = {k for k, _ in dlc_mp_str_block}
+        h_mp_str_keys = {k for k, _ in h_strings[h_mp_str_idx : h_mp_str_end_idx + 1]}
+        assert len(h_mp_str_keys) == 8, (
+            f"Expected 8 HSNW mp_taolinsai..mp_map_name_end keys, got {len(h_mp_str_keys)}: {sorted(h_mp_str_keys)}"
+        )
+        missing_hsnw_mp_keys = sorted(h_mp_str_keys - dlc_mp_str_keys)
+        assert not missing_hsnw_mp_keys, (
+            f"HSNW mp_taolinsai..mp_map_name_end keys missing from DLC block: {missing_hsnw_mp_keys}"
+        )
+
+        merged_strings: list[tuple[str, str]] = []
         inserted_mp_str = False
         for k, v in h_strings:
             if k == "mp_taolinsai" and not inserted_mp_str:
@@ -714,268 +766,300 @@ def merge_all(apply_monan_2736: bool = True, apply_semantics: bool = True) -> di
             if k in dlc_mp_str_keys:
                 continue
             merged_strings.append((k, v))
+        assert inserted_mp_str, "Failed to insert DLC mp_taolinsai string block"
         existing_str_keys = {k for k, _ in merged_strings}
         dlc_extra_strings = [(k, v) for k, v in d_strings if k not in existing_str_keys]
         merged_strings.extend(dlc_extra_strings)
-    else:
-        merged_strings = list(h_strings) + [(k, v) for k, v in d_strings if k not in h_str_set]
-        dlc_extra_strings = [(k, v) for k, v in d_strings if k not in h_str_set]
 
-    _write_entries(UNI_MS / "module_strings.py", st_hdr, merged_strings, st_ftr)
-    report["modules"]["strings"] = {
-        "hsnw_count": len(h_strings),
-        "mp_scene_name_span": mp_scn_span,
-        "dlc_extra_appended": len(dlc_extra_strings),
-        "total": len(merged_strings),
-    }
+        _write_entries(staging_ms / "module_strings.py", st_hdr, merged_strings, st_ftr)
+        report["modules"]["strings"] = {
+            "hsnw_count": len(h_strings),
+            "mp_scene_name_span": mp_scn_span,
+            "hsnw_mp_keys_verified": len(h_mp_str_keys),
+            "dlc_extra_appended": len(dlc_extra_strings),
+            "total": len(merged_strings),
+        }
 
-    # 7. Merge module_scene_props.py
-    sp_hdr, h_sprops, sp_ftr = _split_top_level_entries(HSNW_MS / "module_scene_props.py", ("(",))
-    _, d_sprops, _ = _split_top_level_entries(DLC_MS / "module_scene_props.py", ("(",))
-    d_sp_map = {k: v for k, v in d_sprops}
-    h_sp_set = {k for k, _ in h_sprops}
-    dlc_only_sp = [(k, v) for k, v in d_sprops if k not in h_sp_set]
-    merged_sprops = [
-        (k, d_sp_map[k] if (k in DLC_SHARED_MP_SCENE_PROPS and k in d_sp_map) else v)
-        for k, v in h_sprops
-    ] + dlc_only_sp
-    _write_entries(UNI_MS / "module_scene_props.py", sp_hdr, merged_sprops, sp_ftr)
-    report["modules"]["scene_props"] = {
-        "hsnw_count": len(h_sprops),
-        "dlc_appended": len(dlc_only_sp),
-        "shared_mp_replaced": sum(1 for k, _ in h_sprops if k in DLC_SHARED_MP_SCENE_PROPS),
-        "total": len(merged_sprops),
-    }
+        # 7. Merge module_scene_props.py
+        sp_hdr, h_sprops, sp_ftr = _split_top_level_entries(HSNW_MS / "module_scene_props.py", ("(",))
+        _, d_sprops, _ = _split_top_level_entries(DLC_MS / "module_scene_props.py", ("(",))
+        d_sp_map = {k: v for k, v in d_sprops}
+        h_sp_set = {k for k, _ in h_sprops}
+        dlc_only_sp = [(k, v) for k, v in d_sprops if k not in h_sp_set]
+        merged_sprops = [
+            (k, d_sp_map[k] if (k in DLC_SHARED_MP_SCENE_PROPS and k in d_sp_map) else v)
+            for k, v in h_sprops
+        ] + dlc_only_sp
+        _write_entries(staging_ms / "module_scene_props.py", sp_hdr, merged_sprops, sp_ftr)
+        report["modules"]["scene_props"] = {
+            "hsnw_count": len(h_sprops),
+            "dlc_appended": len(dlc_only_sp),
+            "shared_mp_replaced": sum(1 for k, _ in h_sprops if k in DLC_SHARED_MP_SCENE_PROPS),
+            "total": len(merged_sprops),
+        }
 
-    # 8. Merge module_mission_templates.py
-    mt_hdr, h_mts, mt_ftr = _split_top_level_entries(HSNW_MS / "module_mission_templates.py", ("(",))
-    _, d_mts, _ = _split_top_level_entries(DLC_MS / "module_mission_templates.py", ("(",))
-    d_mt_map = {k: v for k, v in d_mts}
-    h_mt_set = {k for k, _ in h_mts}
-    dlc_only_mts = [(k, v) for k, v in d_mts if k not in h_mt_set]
-    merged_mts: list[tuple[str, str]] = []
-    monan_patched: list[str] = []
-    for k, v in h_mts:
-        blk = d_mt_map[k] if (k in DLC_SHARED_MP_MTS and k in d_mt_map) else v
-        if apply_monan_2736 and k in ("monan2", "monan3", "monan4"):
-            blk = _patch_monan_2736(k, blk)
-            monan_patched.append(k)
-        merged_mts.append((k, blk))
-    merged_mts.extend(dlc_only_mts)
-    _write_entries(UNI_MS / "module_mission_templates.py", mt_hdr, merged_mts, mt_ftr)
-    report["modules"]["mission_templates"] = {
-        "hsnw_count": len(h_mts),
-        "dlc_appended": len(dlc_only_mts),
-        "shared_mp_replaced": sum(1 for k, _ in h_mts if k in DLC_SHARED_MP_MTS),
-        "monan_2736_patched": monan_patched,
-        "total": len(merged_mts),
-    }
+        # 8. Merge module_mission_templates.py
+        mt_hdr, h_mts, mt_ftr = _split_top_level_entries(HSNW_MS / "module_mission_templates.py", ("(",))
+        _, d_mts, _ = _split_top_level_entries(DLC_MS / "module_mission_templates.py", ("(",))
+        d_mt_map = {k: v for k, v in d_mts}
+        h_mt_set = {k for k, _ in h_mts}
+        dlc_only_mts = [(k, v) for k, v in d_mts if k not in h_mt_set]
+        merged_mts: list[tuple[str, str]] = []
+        monan_patched: list[str] = []
+        for k, v in h_mts:
+            blk = d_mt_map[k] if (k in DLC_SHARED_MP_MTS and k in d_mt_map) else v
+            if apply_monan_2736 and k in ("monan2", "monan3", "monan4"):
+                blk = _patch_monan_2736(k, blk)
+                monan_patched.append(k)
+            merged_mts.append((k, blk))
+        merged_mts.extend(dlc_only_mts)
+        _write_entries(staging_ms / "module_mission_templates.py", mt_hdr, merged_mts, mt_ftr)
+        report["modules"]["mission_templates"] = {
+            "hsnw_count": len(h_mts),
+            "dlc_appended": len(dlc_only_mts),
+            "shared_mp_replaced": sum(1 for k, _ in h_mts if k in DLC_SHARED_MP_MTS),
+            "monan_2736_patched": monan_patched,
+            "total": len(merged_mts),
+        }
 
-    # 9. Merge module_presentations.py
-    pr_hdr, h_prs, pr_ftr = _split_top_level_entries(HSNW_MS / "module_presentations.py", ("(",))
-    _, d_prs, _ = _split_top_level_entries(DLC_MS / "module_presentations.py", ("(",))
-    d_pr_map = {k: v for k, v in d_prs}
-    h_pr_set = {k for k, _ in h_prs}
-    dlc_only_prs = [(k, v) for k, v in d_prs if k not in h_pr_set]
-    # Keep prsnt_hx_all_presentations_end at the very end if present
-    merged_prs = [
-        (k, d_pr_map[k] if (k in DLC_SHARED_MP_PRSNTS and k in d_pr_map) else v)
-        for k, v in h_prs
-    ]
-    if merged_prs and merged_prs[-1][0] == "hx_all_presentations_end":
-        end_pr = merged_prs.pop()
-        merged_prs.extend(dlc_only_prs)
-        merged_prs.append(end_pr)
-    else:
-        merged_prs.extend(dlc_only_prs)
-    _write_entries(UNI_MS / "module_presentations.py", pr_hdr, merged_prs, pr_ftr)
-    report["modules"]["presentations"] = {
-        "hsnw_count": len(h_prs),
-        "dlc_appended": len(dlc_only_prs),
-        "shared_mp_replaced": sum(1 for k, _ in h_prs if k in DLC_SHARED_MP_PRSNTS),
-        "total": len(merged_prs),
-    }
-
-    # 10. Merge module_scripts.py + recompute water-guards on merged scenes
-    scr_hdr, h_scrs, scr_ftr = _split_top_level_entries(HSNW_MS / "module_scripts.py", ("(",))
-    _, d_scrs, _ = _split_top_level_entries(DLC_MS / "module_scripts.py", ("(",))
-    d_scr_map = {k: v for k, v in d_scrs}
-    h_scr_set = {k for k, _ in h_scrs}
-    dlc_only_scrs = [(k, v) for k, v in d_scrs if k not in h_scr_set]
-
-    merged_scrs: list[tuple[str, str]] = []
-    replaced_scrs = 0
-    fused_scrs: list[str] = []
-    total_items_count = len(merged_items)
-    for k, v in h_scrs:
-        if k == "agent_underwater_check" and k in d_scr_map:
-            # Use DLC base (preserves spr_mp_terrain_swamp damage + horse damage) and recompute unified 8-range water guard
-            body = _rebuild_water_guard_in_script_block(k, d_scr_map[k], water_ranges)
-            fused_scrs.append(k)
-        elif k == "totle_weight_remew_for_sprint":
-            # Dual-branch fusion: MP uses DLC slot 674 + mode-6 deduction, SP uses HSNW agent_slot 132
-            body = (
-                "  ('totle_weight_remew_for_sprint', [\n"
-                "    (assign, '$cur_time_for_scene', 0),\n"
-                "    (assign, '$totle_weight_point', 0),\n"
-                "    (assign, '$sprint_piont', 4000),\n"
-                "    (try_begin),\n"
-                "      (game_in_multiplayer_mode),\n"
-                "      (try_begin),\n"
-                "        (eq, '$g_multiplayer_game_type', 6),\n"
-                "        (val_sub, '$sprint_piont', 2000),\n"
-                "      (try_end),\n"
-                "      (troop_set_slot, 'trp_player', 674, '$sprint_piont'),\n"
-                "    (else_try),\n"
-                "      (get_player_agent_no, ':lvar_0'),\n"
-                "      (agent_set_slot, ':lvar_0', 132, '$sprint_piont'),\n"
-                "    (try_end),\n"
-                "  ]),"
-            )
-            fused_scrs.append(k)
-        elif k in ("replace_scene_items_with_spawn_items_before_ms", "replace_scene_items_with_spawn_items_after_ms"):
-            # Update loop upper bound from 1000 -> len(merged_items) (1024) to cover all 24 appended DLC items
-            new_body, n_sub = re.subn(
-                r"\(try_for_range,\s*':lvar_0',\s*1,\s*1000\),",
-                f"(try_for_range, ':lvar_0', 1, {total_items_count}),",
-                v,
-            )
-            if n_sub != 1:
-                raise RuntimeError(f"Expected 1 loop bound replacement in {k}, got {n_sub}")
-            body = new_body
-            fused_scrs.append(k)
-        elif k == "game_get_item_extra_text" and k in d_scr_map:
-            # Start from DLC (has MP durability/level/trample/trade/ale + full SP crafting/jade tail)
-            # and restore HSNW SP itm_mask_of_xia & itm_bf_mount_east..itm_bf_mount_center tooltips
-            dlc_extra = d_scr_map[k]
-            old_sp_block = (
-                "    (else_try),\n"
-                "      (eq, ':lvar_0', 'itm_mask_of_xia'),\n"
-                "      (eq, ':lvar_1', 7),\n"
-                "      (set_result_string, 'str_bf_xia_mask_str'),\n"
-                "      (set_trigger_result, 9662683),\n"
-                "    (else_try),\n"
-                "      (eq, 1, 0),\n"
-                "      (store_add, ':lvar_22', 'itm_pvp_duanya_scute', 1),\n"
-                "      (is_between, ':lvar_0', 'itm_bf_mount_east', ':lvar_22'),\n"
-                "      (eq, ':lvar_1', 7),"
-            )
-            new_sp_block = (
-                "    (else_try),\n"
-                "      (eq, ':lvar_0', 'itm_mask_of_xia'),\n"
-                "      (eq, ':lvar_1', 0),\n"
-                "      (set_result_string, 'str_bf_xia_mask_str'),\n"
-                "      (set_trigger_result, 9662683),\n"
-                "    (else_try),\n"
-                "      (store_add, ':lvar_22', 'itm_bf_mount_center', 1),\n"
-                "      (is_between, ':lvar_0', 'itm_bf_mount_east', ':lvar_22'),\n"
-                "      (eq, ':lvar_1', 0),"
-            )
-            if old_sp_block not in dlc_extra:
-                raise RuntimeError("Could not locate expected SP mask/mount block in DLC game_get_item_extra_text")
-            body = dlc_extra.replace(old_sp_block, new_sp_block, 1)
-            replaced_scrs += 1
-            fused_scrs.append(k)
-        elif k in DLC_SHARED_MP_SCRIPTS and k in d_scr_map:
-            body = d_scr_map[k]
-            replaced_scrs += 1
+        # 9. Merge module_presentations.py
+        pr_hdr, h_prs, pr_ftr = _split_top_level_entries(HSNW_MS / "module_presentations.py", ("(",))
+        _, d_prs, _ = _split_top_level_entries(DLC_MS / "module_presentations.py", ("(",))
+        d_pr_map = {k: v for k, v in d_prs}
+        h_pr_set = {k for k, _ in h_prs}
+        dlc_only_prs = [(k, v) for k, v in d_prs if k not in h_pr_set]
+        # Keep prsnt_hx_all_presentations_end at the very end if present
+        merged_prs = [
+            (k, d_pr_map[k] if (k in DLC_SHARED_MP_PRSNTS and k in d_pr_map) else v)
+            for k, v in h_prs
+        ]
+        if merged_prs and merged_prs[-1][0] == "hx_all_presentations_end":
+            end_pr = merged_prs.pop()
+            merged_prs.extend(dlc_only_prs)
+            merged_prs.append(end_pr)
         else:
-            body = v
-            if k in ("dive_soldier", "dive_player"):
-                body = _rebuild_water_guard_in_script_block(k, body, water_ranges)
-        merged_scrs.append((k, body))
-    merged_scrs.extend(dlc_only_scrs)
-    _write_entries(UNI_MS / "module_scripts.py", scr_hdr, merged_scrs, scr_ftr)
-    report["modules"]["scripts"] = {
-        "hsnw_count": len(h_scrs),
-        "dlc_appended": len(dlc_only_scrs),
-        "shared_mp_replaced": replaced_scrs,
-        "fused_scripts": fused_scrs,
-        "total": len(merged_scrs),
-        "water_guards_recomputed": ["dive_soldier", "dive_player", "agent_underwater_check"],
-    }
+            merged_prs.extend(dlc_only_prs)
+        _write_entries(staging_ms / "module_presentations.py", pr_hdr, merged_prs, pr_ftr)
+        report["modules"]["presentations"] = {
+            "hsnw_count": len(h_prs),
+            "dlc_appended": len(dlc_only_prs),
+            "shared_mp_replaced": sum(1 for k, _ in h_prs if k in DLC_SHARED_MP_PRSNTS),
+            "total": len(merged_prs),
+        }
 
-    # 11. Merge module_sounds.py (append DLC-only quest_cancelled2 if any)
-    snd_hdr, h_snds, snd_ftr = _split_top_level_entries(HSNW_MS / "module_sounds.py", ("(",))
-    _, d_snds, _ = _split_top_level_entries(DLC_MS / "module_sounds.py", ("(",))
-    h_snd_set = {k for k, _ in h_snds}
-    dlc_only_snds = [(k, v) for k, v in d_snds if k not in h_snd_set]
-    merged_snds = h_snds + dlc_only_snds
-    _write_entries(UNI_MS / "module_sounds.py", snd_hdr, merged_snds, snd_ftr)
-    report["modules"]["sounds"] = {
-        "hsnw_count": len(h_snds),
-        "dlc_appended": len(dlc_only_snds),
-        "total": len(merged_snds),
-    }
+        # 10. Merge module_scripts.py + recompute water-guards on merged scenes
+        scr_hdr, h_scrs, scr_ftr = _split_top_level_entries(HSNW_MS / "module_scripts.py", ("(",))
+        _, d_scrs, _ = _split_top_level_entries(DLC_MS / "module_scripts.py", ("(",))
+        d_scr_map = {k: v for k, v in d_scrs}
+        h_scr_set = {k for k, _ in h_scrs}
+        dlc_only_scrs = [(k, v) for k, v in d_scrs if k not in h_scr_set]
 
-    # 12. Audit meshes, particle_systems, animations, quests, factions, parties, party_templates, skills, skins, tableau_materials, map_icons for any DLC-only symbols
-    extra_tables = [
-        ("module_meshes.py", "("),
-        ("module_particle_systems.py", "("),
-        ("module_quests.py", "("),
-        ("module_tableau_materials.py", "("),
-        ("module_map_icons.py", "("),
-        ("module_info_pages.py", "("),
-        ("module_postfx.py", "("),
-    ]
-    for fn, ch in extra_tables:
-        eh, h_rows, ef = _split_top_level_entries(HSNW_MS / fn, (ch,))
-        _, d_rows, _ = _split_top_level_entries(DLC_MS / fn, (ch,))
-        h_keys = {k for k, _ in h_rows}
-        d_only = [(k, v) for k, v in d_rows if k not in h_keys]
-        if d_only:
-            _write_entries(UNI_MS / fn, eh, h_rows + d_only, ef)
-            report["modules"][fn] = {"hsnw_count": len(h_rows), "dlc_appended": len(d_only), "total": len(h_rows) + len(d_only)}
+        merged_scrs: list[tuple[str, str]] = []
+        replaced_scrs = 0
+        fused_scrs: list[str] = []
+        total_items_count = len(merged_items)
+        for k, v in h_scrs:
+            if k == "agent_underwater_check" and k in d_scr_map:
+                # Use DLC base (preserves spr_mp_terrain_swamp damage + horse damage) and recompute unified 8-range water guard
+                body = _rebuild_water_guard_in_script_block(k, d_scr_map[k], water_ranges)
+                fused_scrs.append(k)
+            elif k == "totle_weight_remew_for_sprint":
+                # Dual-branch fusion: MP uses DLC slot 674 + mode-6 deduction, SP uses HSNW agent_slot 132
+                body = (
+                    "  ('totle_weight_remew_for_sprint', [\n"
+                    "    (assign, '$cur_time_for_scene', 0),\n"
+                    "    (assign, '$totle_weight_point', 0),\n"
+                    "    (assign, '$sprint_piont', 4000),\n"
+                    "    (try_begin),\n"
+                    "      (game_in_multiplayer_mode),\n"
+                    "      (try_begin),\n"
+                    "        (eq, '$g_multiplayer_game_type', 6),\n"
+                    "        (val_sub, '$sprint_piont', 2000),\n"
+                    "      (try_end),\n"
+                    "      (troop_set_slot, 'trp_player', 674, '$sprint_piont'),\n"
+                    "    (else_try),\n"
+                    "      (get_player_agent_no, ':lvar_0'),\n"
+                    "      (agent_set_slot, ':lvar_0', 132, '$sprint_piont'),\n"
+                    "    (try_end),\n"
+                    "  ]),"
+                )
+                fused_scrs.append(k)
+            elif k in ("replace_scene_items_with_spawn_items_before_ms", "replace_scene_items_with_spawn_items_after_ms"):
+                # Update loop upper bound from 1000 -> len(merged_items) (1024) to cover all 24 appended DLC items
+                new_body, n_sub = re.subn(
+                    r"\(try_for_range,\s*':lvar_0',\s*1,\s*1000\),",
+                    f"(try_for_range, ':lvar_0', 1, {total_items_count}),",
+                    v,
+                )
+                if n_sub != 1:
+                    raise RuntimeError(f"Expected 1 loop bound replacement in {k}, got {n_sub}")
+                body = new_body
+                fused_scrs.append(k)
+            elif k == "game_get_item_extra_text" and k in d_scr_map:
+                # Start from DLC (has MP durability/level/trample/trade/ale + full SP crafting/jade tail)
+                # and restore HSNW SP itm_mask_of_xia & itm_bf_mount_east..itm_bf_mount_center tooltips
+                dlc_extra = d_scr_map[k]
+                old_sp_block = (
+                    "    (else_try),\n"
+                    "      (eq, ':lvar_0', 'itm_mask_of_xia'),\n"
+                    "      (eq, ':lvar_1', 7),\n"
+                    "      (set_result_string, 'str_bf_xia_mask_str'),\n"
+                    "      (set_trigger_result, 9662683),\n"
+                    "    (else_try),\n"
+                    "      (eq, 1, 0),\n"
+                    "      (store_add, ':lvar_22', 'itm_pvp_duanya_scute', 1),\n"
+                    "      (is_between, ':lvar_0', 'itm_bf_mount_east', ':lvar_22'),\n"
+                    "      (eq, ':lvar_1', 7),"
+                )
+                new_sp_block = (
+                    "    (else_try),\n"
+                    "      (eq, ':lvar_0', 'itm_mask_of_xia'),\n"
+                    "      (eq, ':lvar_1', 0),\n"
+                    "      (set_result_string, 'str_bf_xia_mask_str'),\n"
+                    "      (set_trigger_result, 9662683),\n"
+                    "    (else_try),\n"
+                    "      (store_add, ':lvar_22', 'itm_bf_mount_center', 1),\n"
+                    "      (is_between, ':lvar_0', 'itm_bf_mount_east', ':lvar_22'),\n"
+                    "      (eq, ':lvar_1', 0),"
+                )
+                if old_sp_block not in dlc_extra:
+                    raise RuntimeError("Could not locate expected SP mask/mount block in DLC game_get_item_extra_text")
+                body = dlc_extra.replace(old_sp_block, new_sp_block, 1)
+                replaced_scrs += 1
+                fused_scrs.append(k)
+            elif k in DLC_SHARED_MP_SCRIPTS and k in d_scr_map:
+                body = d_scr_map[k]
+                replaced_scrs += 1
+            else:
+                body = v
+                if k in ("dive_soldier", "dive_player"):
+                    body = _rebuild_water_guard_in_script_block(k, body, water_ranges)
+            merged_scrs.append((k, body))
+        merged_scrs.extend(dlc_only_scrs)
+        _write_entries(staging_ms / "module_scripts.py", scr_hdr, merged_scrs, scr_ftr)
+        report["modules"]["scripts"] = {
+            "hsnw_count": len(h_scrs),
+            "dlc_appended": len(dlc_only_scrs),
+            "shared_mp_replaced": replaced_scrs,
+            "fused_scripts": fused_scrs,
+            "total": len(merged_scrs),
+            "water_guards_recomputed": ["dive_soldier", "dive_player", "agent_underwater_check"],
+        }
 
-    # 12b. Merge module_animations.py: replace unused_horse_anim_82..86 with the 5 DLC MP animations (0 index shift)
-    anim_hdr, h_anims, anim_ftr = _split_top_level_entries(HSNW_MS / "module_animations.py", ("[",))
-    _, d_anims, _ = _split_top_level_entries(DLC_MS / "module_animations.py", ("[",))
-    h_anim_keys = {k for k, _ in h_anims}
-    dlc_only_anims = [(k, v) for k, v in d_anims if k not in h_anim_keys]
-    replace_anim_slots = [
-        "unused_horse_anim_82",
-        "unused_horse_anim_83",
-        "unused_horse_anim_84",
-        "unused_horse_anim_85",
-        "unused_horse_anim_86",
-    ]
-    if len(dlc_only_anims) != len(replace_anim_slots):
-        raise RuntimeError(f"Expected 5 DLC-only animations, got {len(dlc_only_anims)}: {[k for k, _ in dlc_only_anims]}")
-    anim_rep_map = dict(zip(replace_anim_slots, dlc_only_anims))
-    merged_anims = [anim_rep_map[k] if k in anim_rep_map else (k, v) for k, v in h_anims]
-    _write_entries(UNI_MS / "module_animations.py", anim_hdr, merged_anims, anim_ftr)
-    report["modules"]["animations"] = {
-        "hsnw_count": len(h_anims),
-        "replaced_unused_slots": [k for k, _ in dlc_only_anims],
-        "total": len(merged_anims),
-    }
+        # 11. Merge module_sounds.py (append DLC-only quest_cancelled2 if any)
+        snd_hdr, h_snds, snd_ftr = _split_top_level_entries(HSNW_MS / "module_sounds.py", ("(",))
+        _, d_snds, _ = _split_top_level_entries(DLC_MS / "module_sounds.py", ("(",))
+        h_snd_set = {k for k, _ in h_snds}
+        dlc_only_snds = [(k, v) for k, v in d_snds if k not in h_snd_set]
+        merged_snds = h_snds + dlc_only_snds
+        _write_entries(staging_ms / "module_sounds.py", snd_hdr, merged_snds, snd_ftr)
+        report["modules"]["sounds"] = {
+            "hsnw_count": len(h_snds),
+            "dlc_appended": len(dlc_only_snds),
+            "total": len(merged_snds),
+        }
 
-    # 13. Apply 2.736 semantic constants, unambiguous slot_* names, and script Chinese comments
-    if apply_semantics:
-        report["semantics"] = _apply_semantics_to_merged_ms()
+        # 12. Audit meshes, particle_systems, animations, quests, factions, parties, party_templates, skills, skins, tableau_materials, map_icons for any DLC-only symbols
+        extra_tables = [
+            ("module_meshes.py", "("),
+            ("module_particle_systems.py", "("),
+            ("module_quests.py", "("),
+            ("module_tableau_materials.py", "("),
+            ("module_map_icons.py", "("),
+            ("module_info_pages.py", "("),
+            ("module_postfx.py", "("),
+        ]
+        for fn, ch in extra_tables:
+            eh, h_rows, ef = _split_top_level_entries(HSNW_MS / fn, (ch,))
+            _, d_rows, _ = _split_top_level_entries(DLC_MS / fn, (ch,))
+            h_keys = {k for k, _ in h_rows}
+            d_only = [(k, v) for k, v in d_rows if k not in h_keys]
+            if d_only:
+                _write_entries(staging_ms / fn, eh, h_rows + d_only, ef)
+                report["modules"][fn] = {"hsnw_count": len(h_rows), "dlc_appended": len(d_only), "total": len(h_rows) + len(d_only)}
 
-    # 14. Audit slot_hx_virtual_level (790) coverage across all merged bytecode modules
-    s790_writes = 0
-    s790_reads = 0
-    for fn in (
-        "module_scripts.py",
-        "module_mission_templates.py",
-        "module_presentations.py",
-        "module_game_menus.py",
-        "module_triggers.py",
-        "module_simple_triggers.py",
-        "module_dialogs.py",
-        "module_items.py",
-        "module_scene_props.py",
-        "module_tableau_materials.py",
-    ):
-        txt = (UNI_MS / fn).read_text(encoding="utf-8")
-        s790_writes += len(re.findall(r"\(troop_set_slot,\s*[^,\n]+,\s*(?:slot_hx_virtual_level|790)\b", txt))
-        s790_reads += len(re.findall(r"\(troop_get_slot,\s*[^,\n]+,\s*[^,\n]+,\s*(?:slot_hx_virtual_level|790)\b", txt))
-    report["slot_hx_virtual_level_audit"] = {
-        "troop_set_slot_790": s790_writes,
-        "troop_get_slot_790": s790_reads,
-    }
+        # 12b. Merge module_animations.py: replace unused_horse_anim_82..86 with the 5 DLC MP animations (0 index shift)
+        anim_hdr, h_anims, anim_ftr = _split_top_level_entries(HSNW_MS / "module_animations.py", ("[",))
+        _, d_anims, _ = _split_top_level_entries(DLC_MS / "module_animations.py", ("[",))
+        h_anim_keys = {k for k, _ in h_anims}
+        dlc_only_anims = [(k, v) for k, v in d_anims if k not in h_anim_keys]
+        replace_anim_slots = [
+            "unused_horse_anim_82",
+            "unused_horse_anim_83",
+            "unused_horse_anim_84",
+            "unused_horse_anim_85",
+            "unused_horse_anim_86",
+        ]
+        if len(dlc_only_anims) != len(replace_anim_slots):
+            raise RuntimeError(f"Expected 5 DLC-only animations, got {len(dlc_only_anims)}: {[k for k, _ in dlc_only_anims]}")
+        anim_rep_map = dict(zip(replace_anim_slots, dlc_only_anims))
+        merged_anims = [anim_rep_map[k] if k in anim_rep_map else (k, v) for k, v in h_anims]
+        _write_entries(staging_ms / "module_animations.py", anim_hdr, merged_anims, anim_ftr)
+
+        # Verify no references to replaced unused_horse_anim_82..86 remain in the 10 merged bytecode modules
+        unused_anim_re = re.compile(
+            r"\banim_(?:" + "|".join(re.escape(s) for s in replace_anim_slots) + r")\b"
+        )
+        unused_anim_hits: dict[str, int] = {}
+        for fn in BYTECODE_MODULES:
+            cnt = len(unused_anim_re.findall((staging_ms / fn).read_text(encoding="utf-8")))
+            if cnt:
+                unused_anim_hits[fn] = cnt
+        assert not unused_anim_hits, (
+            f"Found dangling references to replaced unused_horse_anim_82..86: {unused_anim_hits}"
+        )
+        report["modules"]["animations"] = {
+            "hsnw_count": len(h_anims),
+            "replaced_unused_slots": [k for k, _ in dlc_only_anims],
+            "unused_horse_anim_refs": 0,
+            "total": len(merged_anims),
+        }
+
+        # 13. Apply 2.736 semantic constants, unambiguous slot_* names, and script Chinese comments
+        if apply_semantics:
+            report["semantics"] = _apply_semantics_to_merged_ms(staging_ms)
+
+        # 14. Audit slot_hx_virtual_level (790) coverage across all merged bytecode modules
+        s790_write_re = re.compile(
+            r"\(\s*troop_set_slot\s*,\s*[^,()\n]+\s*,\s*(?:slot_hx_virtual_level|790)\s*,\s*[^,()\n]+\s*\)"
+        )
+        s790_read_re = re.compile(
+            r"\(\s*troop_get_slot\s*,\s*[^,()\n]+\s*,\s*[^,()\n]+\s*,\s*(?:slot_hx_virtual_level|790)\s*\)"
+        )
+        s790_writes = 0
+        s790_reads = 0
+        for fn in BYTECODE_MODULES:
+            for ln in (staging_ms / fn).read_text(encoding="utf-8").splitlines():
+                if ln.lstrip().startswith("#"):
+                    continue
+                s790_writes += len(s790_write_re.findall(ln))
+                s790_reads += len(s790_read_re.findall(ln))
+        assert s790_writes > 0 and s790_reads > 0, (
+            f"slot_hx_virtual_level (790) audit failed: writes={s790_writes}, reads={s790_reads}"
+        )
+        report["slot_hx_virtual_level_audit"] = {
+            "troop_set_slot_790": s790_writes,
+            "troop_get_slot_790": s790_reads,
+        }
+
+        # Atomic swap: UNI_MS -> backup_ms, staging_ms -> UNI_MS (rollback on failure)
+        had_existing = UNI_MS.exists()
+        if had_existing:
+            if backup_ms.exists():
+                shutil.rmtree(backup_ms)
+            UNI_MS.rename(backup_ms)
+        try:
+            staging_ms.rename(UNI_MS)
+        except BaseException:
+            if had_existing and backup_ms.exists() and not UNI_MS.exists():
+                backup_ms.rename(UNI_MS)
+            raise
+        if had_existing and backup_ms.exists():
+            shutil.rmtree(backup_ms)
+    except BaseException:
+        if staging_ms.exists():
+            shutil.rmtree(staging_ms)
+        raise
 
     rep_path = UNI_ROOT / "merge_report.json"
     rep_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")

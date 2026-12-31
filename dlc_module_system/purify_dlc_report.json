@@ -1,0 +1,312 @@
+{
+  "source": "./Modules/DLC Online Mod",
+  "output": "./dlc_module_system/_source_txt",
+  "custom_troop_range": [
+    2783,
+    2809
+  ],
+  "bytecode_files": {
+    "conversation.txt": {
+      "remap": {
+        "11->6": 159,
+        "6->12": 20,
+        "7->11": 5,
+        "12->7": 6
+      },
+      "strip": {
+        "1497": 1,
+        "1498": 1,
+        "1499": 1
+      },
+      "shimmed_1500": 2,
+      "virtual_level_hooks": 12,
+      "verify": {
+        "private_residue": {},
+        "arg_violations": {
+          "op6_args_lt_3": 0,
+          "op7_args_lt_3": 0,
+          "op11_args_ne_1": 0,
+          "op12_args_not_1_or_3": 0
+        }
+      }
+    },
+    "item_kinds1.txt": {
+      "remap": {
+        "12->7": 47,
+        "11->6": 1,
+        "6->12": 1
+      },
+      "strip": {},
+      "shimmed_1500": 0,
+      "virtual_level_hooks": 0,
+      "verify": {
+        "private_residue": {},
+        "arg_violations": {
+          "op6_args_lt_3": 0,
+          "op7_args_lt_3": 0,
+          "op11_args_ne_1": 0,
+          "op12_args_not_1_or_3": 0
+        }
+      }
+    },
+    "menus.txt": {
+      "remap": {
+        "11->6": 370,
+        "7->11": 17,
+        "12->7": 31,
+        "6->12": 2
+      },
+      "strip": {
+        "1102": 2,
+        "2502": 2
+      },
+      "shimmed_1500": 0,
+      "virtual_level_hooks": 4,
+      "verify": {
+        "private_residue": {},
+        "arg_violations": {
+          "op6_args_lt_3": 0,
+          "op7_args_lt_3": 0,
+          "op11_args_ne_1": 0,
+          "op12_args_not_1_or_3": 0
+        }
+      }
+    },
+    "mission_templates.txt": {
+      "remap": {
+        "11->6": 1465,
+        "6->12": 1397,
+        "12->7": 3
+      },
+      "strip": {
+        "617": 48,
+        "2502": 9
+      },
+      "shimmed_1500": 0,
+      "virtual_level_hooks": 76,
+      "verify": {
+        "private_residue": {},
+        "arg_violations": {
+          "op6_args_lt_3": 0,
+          "op7_args_lt_3": 0,
+          "op11_args_ne_1": 0,
+          "op12_args_not_1_or_3": 0
+        }
+      }
+    },
+    "presentations.txt": {
+      "remap": {
+        "11->6": 337,
+        "6->12": 11,
+        "12->7": 5,
+        "7->11": 5
+      },
+      "strip": {
+        "2502": 1
+      },
+      "shimmed_1500": 1,
+      "virtual_level_hooks": 14,
+      "verify": {
+        "private_residue": {},
+        "arg_violations": {
+          "op6_args_lt_3": 0,
+          "op7_args_lt_3": 0,
+          "op11_args_ne_1": 0,
+          "op12_args_not_1_or_3": 0
+        }
+      }
+    },
+    "scene_props.txt": {
+      "remap": {
+        "11->6": 55,
+        "6->12": 2
+      },
+      "strip": {},
+      "shimmed_1500": 0,
+      "virtual_level_hooks": 0,
+      "verify": {
+        "private_residue": {},
+        "arg_violations": {
+          "op6_args_lt_3": 0,
+          "op7_args_lt_3": 0,
+          "op11_args_ne_1": 0,
+          "op12_args_not_1_or_3": 0
+        }
+      }
+    },
+    "scripts.txt": {
+      "remap": {
+        "6->12": 153,
+        "11->6": 1370,
+        "7->11": 45,
+        "12->7": 30
+      },
+      "strip": {
+        "1102": 1,
+        "1497": 3,
+        "1498": 3,
+        "1499": 3,
+        "2502": 1
+      },
+      "shimmed_1500": 3,
+      "virtual_level_hooks": 49,
+      "verify": {
+        "private_residue": {},
+        "arg_violations": {
+          "op6_args_lt_3": 0,
+          "op7_args_lt_3": 0,
+          "op11_args_ne_1": 0,
+          "op12_args_not_1_or_3": 0
+        }
+      }
+    },
+    "simple_triggers.txt": {
+      "remap": {
+        "11->6": 160,
+        "12->7": 18,
+        "7->11": 21
+      },
+      "strip": {
+        "2502": 2
+      },
+      "shimmed_1500": 0,
+      "virtual_level_hooks": 3,
+      "verify": {
+        "private_residue": {},
+        "arg_violations": {
+          "op6_args_lt_3": 0,
+          "op7_args_lt_3": 0,
+          "op11_args_ne_1": 0,
+          "op12_args_not_1_or_3": 0
+        }
+      }
+    },
+    "tableau_materials.txt": {
+      "remap": {},
+      "strip": {},
+      "shimmed_1500": 0,
+      "virtual_level_hooks": 0,
+      "verify": {
+        "private_residue": {},
+        "arg_violations": {
+          "op6_args_lt_3": 0,
+          "op7_args_lt_3": 0,
+          "op11_args_ne_1": 0,
+          "op12_args_not_1_or_3": 0
+        }
+      }
+    },
+    "triggers.txt": {
+      "remap": {
+        "11->6": 44,
+        "7->11": 13,
+        "12->7": 2
+      },
+      "strip": {},
+      "shimmed_1500": 0,
+      "virtual_level_hooks": 1,
+      "verify": {
+        "private_residue": {},
+        "arg_violations": {
+          "op6_args_lt_3": 0,
+          "op7_args_lt_3": 0,
+          "op11_args_ne_1": 0,
+          "op12_args_not_1_or_3": 0
+        }
+      }
+    }
+  },
+  "water_guard_patch": {
+    "enabled": true,
+    "threshold": -50.0,
+    "water_scene_count": 58,
+    "water_ranges": [
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        41
+      ],
+      [
+        1504,
+        1508
+      ],
+      [
+        1571,
+        1576
+      ],
+      [
+        1584,
+        1586
+      ],
+      [
+        1600,
+        1603
+      ],
+      [
+        1604,
+        1608
+      ],
+      [
+        1610,
+        1611
+      ]
+    ],
+    "patched_scripts": {
+      "dive_soldier": 9,
+      "dive_player": 9,
+      "agent_underwater_check": 9
+    }
+  },
+  "custom_troop_slot_copy_sites": 1,
+  "music_patch": {
+    "changes_count": 3,
+    "changes": [
+      {
+        "line": 19,
+        "before": "retreat_01.mp3 256 256",
+        "after": "retreat_01.mp3 268435712 268435712"
+      },
+      {
+        "line": 82,
+        "before": "wind_loop.mp3 269484034 269484034",
+        "after": "wind_loop.ogg 269484034 269484034"
+      },
+      {
+        "line": 83,
+        "before": "win.ogg 1048708 1048708",
+        "after": "win.ogg 269484164 269484164"
+      }
+    ]
+  },
+  "sounds_patch": {
+    "changes_count": 0,
+    "changes": []
+  },
+  "copied_other_txt": [
+    "actions.txt",
+    "dialog_states.txt",
+    "factions.txt",
+    "game_variables.txt",
+    "info_pages.txt",
+    "map.txt",
+    "map_icons.txt",
+    "meshes.txt",
+    "particle_systems.txt",
+    "parties.txt",
+    "party_templates.txt",
+    "postfx.txt",
+    "quests.txt",
+    "quick_strings.txt",
+    "scenes.txt",
+    "skills.txt",
+    "skins.txt",
+    "strings.txt",
+    "tag_uses.txt",
+    "troops.txt",
+    "variable_uses.txt",
+    "variables.txt"
+  ]
+}

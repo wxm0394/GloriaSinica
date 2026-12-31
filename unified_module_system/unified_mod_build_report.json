@@ -1,0 +1,146 @@
+{
+  "dst_dir": "./unified_module_system/GloriaSinica_Unified",
+  "shader_profile": "wse2",
+  "default_font": "cns",
+  "counts": {
+    "resource_brfs": 198,
+    "skipped_brfs": 37,
+    "textures": 2196,
+    "sounds": 721,
+    "music": 69,
+    "scene_obj_sco": 1289,
+    "txt_files": 34,
+    "csv_files": 68
+  },
+  "linker_stats": {
+    "hardlinked_from_source": 4497
+  },
+  "sco_split": {
+    "hsnw_only": 1243,
+    "dlc_only": 25,
+    "shared_identical": 10,
+    "shared_diff_from_hsnw_sp": [
+      "scn_changan_digong.sco",
+      "scn_hx_city_1_center.sco",
+      "scn_hx_town_90_center.sco",
+      "scn_random_scene_steppe_2.sco",
+      "scn_random_scene_steppe_2_river.sco"
+    ],
+    "shared_diff_from_dlc_mp": [
+      "scn_mp_battle_scene_2.sco",
+      "scn_mp_battle_scene_3.sco",
+      "scn_mp_liling.sco",
+      "scn_mp_migong.sco",
+      "scn_mp_taolinsai.sco",
+      "scn_mp_xiyuduhufu.sco"
+    ],
+    "total": 1289
+  },
+  "module_ini_patch": {
+    "converted_to_load_mod_resource": 198,
+    "kept_load_resource": 33,
+    "core_shaders_kept_load_resource": true,
+    "deduplicated_lines": [
+      {
+        "line": 279,
+        "resource": "gao_armors_central_asia"
+      },
+      {
+        "line": 280,
+        "resource": "gao_weapons_central_asia"
+      },
+      {
+        "line": 308,
+        "resource": "1yf_shields"
+      }
+    ],
+    "set_compatible_with_warband": true,
+    "set_ini_flags": [
+      "reduce_texture_loader_memory_usage = 0",
+      "scan_module_textures = 1",
+      "scan_module_sounds = 1",
+      "disable_moveable_flag_optimization = 1"
+    ],
+    "commented_nonstandard_directives": [
+      {
+        "line": 445,
+        "directive": "version_no"
+      },
+      {
+        "line": 446,
+        "directive": "version_no_string"
+      }
+    ],
+    "unified_battle_size": [
+      90,
+      750
+    ],
+    "has_multiplayer": 1
+  },
+  "music_txt_patch": {
+    "changes_count": 0,
+    "changes": []
+  },
+  "sounds_txt_patch": {
+    "changes_count": 0,
+    "changes": []
+  },
+  "languages_patch": {
+    "csv_total": 68,
+    "hsnw_transcoded": 43,
+    "hsnw_bom_removed": 40,
+    "hints_glued_fixed": 2,
+    "dlc_keys_appended_total": 3524,
+    "dlc_keys_by_file": {
+      "cns/dialogs.csv": 155,
+      "cns/game_strings.csv": 59,
+      "cns/item_kinds.csv": 43,
+      "cns/quick_strings.csv": 294,
+      "cns/troops.csv": 124,
+      "cnt/dialogs.csv": 135,
+      "cnt/game_strings.csv": 59,
+      "cnt/item_kinds.csv": 84,
+      "cnt/quick_strings.csv": 292,
+      "cnt/troops.csv": 124,
+      "en/dialogs.csv": 145,
+      "en/game_strings.csv": 184,
+      "en/item_kinds.csv": 57,
+      "en/quests.csv": 6,
+      "en/quick_strings.csv": 373,
+      "en/troops.csv": 107,
+      "ru/dialogs.csv": 91,
+      "ru/game_menus.csv": 12,
+      "ru/game_strings.csv": 68,
+      "ru/info_pages.csv": 46,
+      "ru/item_kinds.csv": 868,
+      "ru/quests.csv": 4,
+      "ru/quick_strings.csv": 185,
+      "ru/skills.csv": 2,
+      "ru/troops.csv": 6,
+      "ru/uimain.csv": 1
+    },
+    "en_info_pages_generated": 46
+  },
+  "glsl_patch": {
+    "techniques_count": 16,
+    "glsl_files_count": 32,
+    "techniques": [
+      "waterfall_shader",
+      "waterfall_shader_SHDW",
+      "waterfall_shader_ALPHATEST",
+      "waterfall_shader_ALPHATESTSHDW",
+      "banner_shader",
+      "banner_shader_SHDW",
+      "banner_shader_ALPHATEST",
+      "banner_shader_ALPHATESTSHDW",
+      "banner_shader_narrow",
+      "banner_shader_narrow_SHDW",
+      "banner_shader_narrow_ALPHATEST",
+      "banner_shader_narrow_ALPHATESTSHDW",
+      "half_banner_shader",
+      "half_banner_shader_SHDW",
+      "half_banner_shader_ALPHATEST",
+      "half_banner_shader_ALPHATESTSHDW"
+    ]
+  }
+}

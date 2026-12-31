@@ -1,0 +1,5 @@
+_source_txt/
+_roundtrip_out/
+module_system/stage*_decompile_report.json
+__pycache__/
+*.py[cod]

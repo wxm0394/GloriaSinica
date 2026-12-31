@@ -1,0 +1,173 @@
+{
+  "mod_dir": "./unified_module_system/GloriaSinica_Unified",
+  "total_checks": 33,
+  "passed": 33,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "1a_writable_nlink_1",
+      "ok": true,
+      "detail": "violations=0"
+    },
+    {
+      "name": "1b_heavy_assets_hardlinked",
+      "ok": true,
+      "detail": "shared=4478/4478"
+    },
+    {
+      "name": "2a_ini_no_bom",
+      "ok": true,
+      "detail": "UTF-8 no BOM"
+    },
+    {
+      "name": "2b_ini_compat_mp",
+      "ok": true,
+      "detail": "compat=1 & has_multiplayer=1"
+    },
+    {
+      "name": "2c_ini_core_shaders_host",
+      "ok": true,
+      "detail": "core_shaders kept load_resource"
+    },
+    {
+      "name": "2d_ini_no_version_no",
+      "ok": true,
+      "detail": "uncommented=0"
+    },
+    {
+      "name": "2e_ini_no_dup_load",
+      "ok": true,
+      "detail": "duplicates=0"
+    },
+    {
+      "name": "2f_mod_brfs_exact_case",
+      "ok": true,
+      "detail": "load_mod_resource=198, load_resource=33, missing=0"
+    },
+    {
+      "name": "2g_pilot_testtree_lower",
+      "ok": true,
+      "detail": "pilot_testtree.brf lowercase"
+    },
+    {
+      "name": "2h_mp_itmes_size",
+      "ok": true,
+      "detail": "size=776822"
+    },
+    {
+      "name": "2i_skipped_brfs_absent",
+      "ok": true,
+      "detail": "present=[]"
+    },
+    {
+      "name": "3a_banners_a_is_hsnw",
+      "ok": true,
+      "detail": "sha256=d82c4d74422001aa"
+    },
+    {
+      "name": "3b_textures_clean_and_case",
+      "ok": true,
+      "detail": "dirty_or_upper=[], prt_text_snow_dust_1.dds=True"
+    },
+    {
+      "name": "4a_milu_dead2_alias",
+      "ok": true,
+      "detail": "milu_dead2==milu_dead1"
+    },
+    {
+      "name": "4b_dlc_quest_cancelled2",
+      "ok": true,
+      "detail": "quest_cancelled2.ogg present"
+    },
+    {
+      "name": "4c_sounds_win3_mp3",
+      "ok": true,
+      "detail": "win3.mp3 patched"
+    },
+    {
+      "name": "4d_sounds_txt_closure",
+      "ok": true,
+      "detail": "checked=659, mod_missing=[]"
+    },
+    {
+      "name": "4e_music_no_wav",
+      "ok": true,
+      "detail": "wav_count=0"
+    },
+    {
+      "name": "4f_music_txt_closure",
+      "ok": true,
+      "detail": "tracks=103, mod_issues=[]"
+    },
+    {
+      "name": "5a_sco_total_1289",
+      "ok": true,
+      "detail": "total=1289"
+    },
+    {
+      "name": "5b_sco_5_sp_from_hsnw",
+      "ok": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "name": "5c_sco_6_mp_from_dlc",
+      "ok": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "name": "6a_default_font_cns",
+      "ok": true,
+      "detail": "font_data.xml=513713B"
+    },
+    {
+      "name": "6b_lang_fonts_complete",
+      "ok": true,
+      "detail": "cns/cnt/ru fonts present"
+    },
+    {
+      "name": "6c_68_csvs_clean_utf8",
+      "ok": true,
+      "detail": "csvs=68, bad=[]"
+    },
+    {
+      "name": "6d_hints_csv_split",
+      "ok": true,
+      "detail": "no glued hint_10 rows"
+    },
+    {
+      "name": "6e_en_info_pages_populated",
+      "ok": true,
+      "detail": "entries=46"
+    },
+    {
+      "name": "7a_glshaders_32_files",
+      "ok": true,
+      "detail": "glsl=32, time_var=True"
+    },
+    {
+      "name": "7b_shader_switcher_roundtrip",
+      "ok": true,
+      "detail": "linux_full=0, wse2=0, bak_cleaned=True, src_untouched=True"
+    },
+    {
+      "name": "8a_variables_freeze_7668",
+      "ok": true,
+      "detail": "hsnw=7668, unified=7772"
+    },
+    {
+      "name": "8b_10_bytecode_standard_clean",
+      "ok": true,
+      "detail": "issues=[]"
+    },
+    {
+      "name": "8c_port_invariants",
+      "ok": true,
+      "detail": "private_opcodes=0, deobf_violations=0, slot790_writes=7, slot790_reads=165, water_guards=3/3, dialog[878]_mute=OK"
+    },
+    {
+      "name": "8d_water_guards_58_scenes_8_ranges",
+      "ok": true,
+      "detail": "water_scenes=58, ranges=8"
+    }
+  ]
+}

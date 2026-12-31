@@ -1,0 +1,4142 @@
+{
+  "cf_mo_pan": [
+    "# cf_mo_pan：驱动第mill_index个磨盘（spr_mod_mo）旋转并推动其陪衬位置，把骑黄牛的坐骑摆到磨旁、控制trp_npc5_plot在玩家距离≥200时靠近否则停下，然后递归处理下一个磨盘"
+  ],
+  "add_and_move_niu": [
+    "# add_and_move_niu：在入口点10生成黄牛坐骑itm_lamo_yf_huangniu，并把黄牛及trp_npc5_plot的速度上限设为1、脚本目的地设为入口点10，用于场景开场赶牛就位"
+  ],
+  "cf_liehu_pichai": [
+    "# cf_liehu_pichai：当玩家距第wood_index根木材（spr_mod_wood_a）≥300时，让trp_npc13_plot注视该木材、装备石斧itm_yf_shifu_a并播放劈柴攻击动作"
+  ],
+  "game_start": [
+    "# game_start：新游戏开场总初始化：占位禁用27/28号阵营、清理槽位与奖杯、设置物品锻造材料、分配城镇给领主与阵营、初始化NPC/阵营/经济/备注并调用BF各子模块与刷强盗"
+  ],
+  "game_get_use_string": [
+    "# game_get_use_string：按场景道具类型与状态设置交互提示串s0：门/闸门/吊桥/攻城梯的开关或升降、床与灶火、盐井与资源采集点、多人宝箱及悬赏板等"
+  ],
+  "game_quick_start": [
+    "# game_quick_start：快速战斗与多人模式默认初始化：设置各阵营快速战斗三兵种槽位、多人对局参数全局变量、物品多人分类与兵种可用装备、交易估值上限、耐久衰减档与场景掉落上限"
+  ],
+  "get_army_size_from_slider_value": [
+    "# get_army_size_from_slider_value：把快速战斗滑条值换算为实际军队人数：超过25的部分加1倍、超过50的部分再加3倍，结果写入reg0"
+  ],
+  "spawn_quick_battle_army": [
+    "# spawn_quick_battle_army：按队伍比例生成快速战斗部队：依滑条算总兵力与阵营旗帜，按步兵/弓兵/骑兵比例及15%~45%随机二线比例切分，写入各访客槽（弓兵分组模式则每8人一组）"
+  ],
+  "player_arrived": [
+    "# player_arrived：玩家抵达回调：把玩家支持者派系与玩家派系的文化槽位统一设为fac_culture_1"
+  ],
+  "game_set_multiplayer_mission_end": [
+    "# game_set_multiplayer_mission_end：多人任务结束回调：把全局标志$g_multiplayer_mission_end_screen置1以切换结算界面"
+  ],
+  "game_enable_cheat_menu": [
+    "# game_enable_cheat_menu：根据参数值（0或1）设置全局作弊标志$cheat_mode的开关"
+  ],
+  "game_get_console_command": [
+    "# game_get_console_command：多人服务器控制台命令处理：解析命令类型查询或修改机器人数量、回合时间、复活期、投票项、金币倍率、点数、重生次数与CCOOP难度，校验范围并广播设置、写回s0提示"
+  ],
+  "game_event_party_encounter": [
+    "# game_event_party_encounter：玩家与部队遭遇回调：记录遭遇队伍信息与关系、重置遭遇与休息状态、更新上次遭遇及NPC见面掷骰、刷新坊市库存，并按队伍类型跳转到对应菜单（城镇/村庄/渡口/商旅/山寨等）"
+  ],
+  "game_event_simulate_battle": [
+    "# game_event_simulate_battle：模拟两军自动战斗：结算双方气势伤亡（夜间免伤）、处理英雄被俘/逃脱与领主败北、攻占中心与附属部队逃散、升级领主部队并判定撤退，最终调用set_trigger_result"
+  ],
+  "game_event_battle_end": [
+    "# game_event_battle_end：战斗结束回调：检查所有领主的slot_troop_leaded_party与slot_troop_prisoner_of_party是否仍有效，失效则清空统兵槽并到玩家/其他领主/城镇中重新定位或清除其囚禁状态"
+  ],
+  "order_best_besieger_party_to_guard_center": [
+    "# order_best_besieger_party_to_guard_center：在指定阵营中查找距目标中心5以内且正在围攻该中心的非元帅部队，挑选缓存兵力最强者令其转去守卫该中心并设为默认行为"
+  ],
+  "game_get_item_buy_price_factor": [
+    "# game_get_item_buy_price_factor：计算玩家购买物品价格系数：取交易惩罚、城镇市场价槽位（itm_spice到itm_siege_supply）、关系修正与持玉符对特定领主的九折，并设置触发结果"
+  ],
+  "game_get_item_sell_price_factor": [
+    "# game_get_item_sell_price_factor：计算物品出售价格系数：结合交易惩罚、市场价与多项压价规则（如本国境内马匹、BF坐骑、FieldAI书及特定BF商人处售价近乎归零）并设置触发结果"
+  ],
+  "get_trade_penalty": [
+    "# get_trade_penalty：根据玩家交易技能、物品是否为贸易品、所在城镇关系、对话者关系及村庄折扣计算交易折价惩罚系数，写入reg0供买卖价格使用"
+  ],
+  "game_event_buy_item": [
+    "# game_event_buy_item：玩家买入贸易品后的市场价更新：按修正标志加价20或30并叠加物品价值溢价，结果封顶10000写回遭遇城镇的价格槽"
+  ],
+  "game_event_sell_item": [
+    "# game_event_sell_item：玩家卖出贸易品后的市场价更新：按修正标志降价30或20并扣除物品价值溢价，最低保留100后写回遭遇城镇的价格槽"
+  ],
+  "start_wedding_cutscene": [
+    "# start_wedding_cutscene：启动婚礼过场：参数为新娘新郎，挑选主婚人（国王或玩家大臣）与新娘父亲/监护人或男性随从，填充scn_wedding访客（含同阵营宾客、女性上限16）并跳转mt_wedding任务"
+  ],
+  "game_get_troop_wage": [
+    "# game_get_troop_wage：计算兵种工资：按等级公式(等级+3)²/25，叠加骑兵、雇佣兵、NPC、特定派系骑乘倍率及玩家统御技能每级5%减免，最低为1并设触发结果"
+  ],
+  "game_get_total_wage": [
+    "# game_get_total_wage：汇总玩家主力部队p_main_party各兵种栈工资（调用兵种工资脚本乘数量）并写入reg0及触发结果"
+  ],
+  "game_get_join_cost": [
+    "# game_get_join_cost：计算招募兵种加入费用：英雄为0，普通兵按((等级+5)²+40)/5计算，骑兵翻倍，结果写入reg0及触发结果"
+  ],
+  "game_get_upgrade_xp": [
+    "# game_get_upgrade_xp：计算兵种升级所需经验：取等级+3的经验边界乘6除1000再加30，强盗系兵种翻倍，结果设触发结果"
+  ],
+  "game_get_upgrade_cost": [
+    "# game_get_upgrade_cost：按兵种等级分段返回升级花费：0~5级10、6~10级20、11~15级40、16~20级80、21~25级120、26~30级160、更高200"
+  ],
+  "game_get_prisoner_price": [
+    "# game_get_prisoner_price：计算俘虏售价：与赎金经纪人或酒馆旅行者对话时按(等级+10)²/6计价，其他情况固定50"
+  ],
+  "game_check_prisoner_can_be_sold": [
+    "# game_check_prisoner_can_be_sold：判断俘虏是否可被出售：非英雄兵种返回reg0=1，英雄返回0"
+  ],
+  "game_get_morale_of_troops_from_faction": [
+    "# game_get_morale_of_troops_from_faction：返回兵种所属阵营的玩家部队士气加成（阵营槽/100）与主力部队士气之和，非王国阵营只返回主力士气，并设触发结果"
+  ],
+  "game_event_detect_party": [
+    "# game_event_detect_party：部队被发现回调：若为领主部队则更新其领主英雄的位置备注，若是城镇级中心则为所有驻扎附属部队的领主英雄刷新位置备注"
+  ],
+  "game_event_undetect_party": [
+    "# game_event_undetect_party：领主部队从视野消失回调：为该部队的领主英雄更新位置备注"
+  ],
+  "game_get_statistics_line": [
+    "# game_get_statistics_line：生成战斗统计行文本：按line_type 0~3分别将玩家击杀、击伤以及我方部队击杀、击伤人数写入s1并设为结果字符串"
+  ],
+  "game_get_date_text": [
+    "# game_get_date_text：按传入小时数换算游戏内农历月日与十二时辰，识别节气节日，输出s1日期文本、s10节日名并设reg1特殊日标记。"
+  ],
+  "game_get_money_text": [
+    "# game_get_money_text：将金钱数值格式化为第纳尔文本（数额为1用单数，否则写入reg1复数），存入s1并设置结果字符串。"
+  ],
+  "game_get_party_companion_limit": [
+    "# game_get_party_companion_limit：计算玩家同伴上限：基础50加领导力×10、魅力×2及声望/15奖励，通过reg0/触发结果返回。"
+  ],
+  "game_reset_player_party_name": [
+    "# game_reset_player_party_name：把玩家角色名设为玩家主队伍p_main_party的名称，用于重建或重置队伍名。"
+  ],
+  "game_get_troop_note": [
+    "# game_get_troop_note：生成角色/部队百科备注文本：汇总家族关系、年龄、同伴任务与位置、领主封地财富及好感，写入s0并设置头像网格与触发结果。"
+  ],
+  "game_get_center_note": [
+    "# game_get_center_note：生成城镇/城堡/村庄备注文本：显示所属领主与势力、附属村庄列表和繁荣度，写入s0并设置触发结果。"
+  ],
+  "game_get_faction_note": [
+    "# game_get_faction_note：生成势力百科备注：按存续或灭亡状态输出统治者、占领据点、封臣列表、与各势力战和及停战状态，并支持作弊调试信息。"
+  ],
+  "game_get_quest_note": [
+    "# game_get_quest_note：任务备注页查询回调，当前为空实现，仅将触发结果置0。"
+  ],
+  "game_get_info_page_note": [
+    "# game_get_info_page_note：引擎回调，查询多人信息页备注内容，直接将触发结果设为0表示无备注。"
+  ],
+  "game_get_scene_name": [
+    "# game_get_scene_name：按传入的场景ID匹配对应的多人场景名称字符串并写入s0，供界面显示场景名。"
+  ],
+  "game_get_mission_template_name": [
+    "# game_get_mission_template_name：调用multiplayer_get_mission_template_game_type获取模板游戏类型，映射为类型名称字符串写入s0。"
+  ],
+  "add_kill_death_counts": [
+    "# add_kill_death_counts：服务端统计击杀者与受害者的击杀/死亡数，更新玩家或阵营bot计数，并在自杀或友伤时撤销击杀。"
+  ],
+  "warn_player_about_auto_team_balance": [
+    "# warn_player_about_auto_team_balance：设置多人消息类型为3并启动prsnt_multiplayer_message_2，提示玩家下回合将自动平衡队伍。"
+  ],
+  "check_team_balance": [
+    "# check_team_balance：服务端统计两队人数差，超过设定上限时将后加入的玩家移到人少队伍，并广播队伍平衡提示。"
+  ],
+  "check_creating_ladder_dust_effect": [
+    "# check_creating_ladder_dust_effect：攻城梯动画剩余时间处于特定区间时，在其最近入口点生成对应梯子长度的尘土与稻草粒子效果。"
+  ],
+  "money_management_after_agent_death": [
+    "# money_management_after_agent_death：服务端在agent死亡后按受害者装备价值、游戏类型和倍率给击杀者及受害方发金币并保证最低金币。"
+  ],
+  "initialize_aristocracy": [
+    "# initialize_aristocracy：新游戏初始化各国领主与女士的职业占位、年龄、声望类型及父母配偶等家族关系槽位。"
+  ],
+  "initialize_trade_routes": [
+    "# initialize_trade_routes：通过大量set_trade_route_between_centers调用为全地图城市和村庄配置初始贸易路线网络。"
+  ],
+  "initialize_faction_troop_types": [
+    "# initialize_faction_troop_types：按各阵营文化复制快速战斗兵种槽位，并设置对应文化的逃兵、守卫、信使和增援队伍模板。"
+  ],
+  "initialize_item_info": [
+    "# initialize_item_info：为食物、原材料、商品和书籍设置需求、产出、基础价格、企业建造成本及智力要求等物品槽位。"
+  ],
+  "initialize_town_arena_info": [
+    "# initialize_town_arena_info：初始化各城镇竞技场巡回赛最大队伍数，以及三场混战的队伍数量与每队规模槽位。"
+  ],
+  "initialize_banner_info": [
+    "# initialize_banner_info：初始化角色自定义旗帜颜色与槽位、选举日期，并设置旗帜背景颜色数组的固定颜色值。"
+  ],
+  "initialize_economic_information": [
+    "# initialize_economic_information：初始化城镇与村庄的产业设施、农田、牲畜数量，汇总附近生产并更新物价和繁荣度。"
+  ],
+  "initialize_all_scene_prop_slots": [
+    "# initialize_all_scene_prop_slots：对梯子、暗门、城门、攻城塔等各类场景道具逐一调用initialize_scene_prop_slots清零槽位。"
+  ],
+  "initialize_scene_prop_slots": [
+    "# initialize_scene_prop_slots：将指定场景道具类型的所有实例的0到5号槽位重置为0，用于初始化。"
+  ],
+  "use_item": [
+    "# use_item：处理道具使用交互：开关绞盘闸门与吊闸、收放攻城梯、开关城门暗门，并同步动画和状态槽。"
+  ],
+  "determine_team_flags": [
+    "# determine_team_flags：按游戏类型（夺旗或据点）与两队阵营为双方选取对应的旗帜场景道具并写入全局标志。"
+  ],
+  "calculate_flag_move_time": [
+    "# calculate_flag_move_time：按旗帜附近agent数量、距离和在线玩家数计算旗帜移动动画时长并写入reg0返回。"
+  ],
+  "move_death_mode_flags_down": [
+    "# move_death_mode_flags_down：将双方据点旗杆下移并把旗帜停止动画后置于旗杆顶端位置，用于死亡模式初始化。"
+  ],
+  "move_flag": [
+    "# move_flag：服务端按指定动画时长移动指定旗帜道具实例，时长为0时停止动画。"
+  ],
+  "move_headquarters_flags": [
+    "# move_headquarters_flags：依据旗帜可见归属和双方占旗人数决定旗帜升降方向，计算时长后调用move_flag移动。"
+  ],
+  "set_num_agents_around_flag": [
+    "# set_num_agents_around_flag：从打包值解出双方在旗帜附近的agent数量，写入多人数据槽并调用move_headquarters_flags更新旗帜。"
+  ],
+  "change_flag_owner": [
+    "# change_flag_owner：解包旗帜归属与可见队伍，服务端设置旗杆位置、切换三方旗帜可见性并重新移动旗帜。"
+  ],
+  "move_object_to_nearest_entry_point": [
+    "# move_object_to_nearest_entry_point：将指定类型场景道具实例移动到最近的100到109号入口点位置，用于部署器械初始位置。"
+  ],
+  "multiplayer_server_on_agent_spawn_common": [
+    "# multiplayer_server_on_agent_spawn_common：agent生成后的通用处理：重置决斗槽位，bot则标记可生成，玩家则在可购买小队时下达指令。"
+  ],
+  "multiplayer_server_player_joined_common": [
+    "# multiplayer_server_player_joined_common：服务端玩家加入时初始化玩家槽位、记录加入时间、重置首出生标记并发放初始金币与同步信息。"
+  ],
+  "multiplayer_server_before_mission_start_common": [
+    "# multiplayer_server_before_mission_start_common：任务开始前的通用准备：判断场景是否允许骑马、设置时间并初始化所有在线玩家槽位和金币。"
+  ],
+  "multiplayer_server_on_agent_killed_or_wounded_common": [
+    "# multiplayer_server_on_agent_killed_or_wounded_common：服务端处理agent死亡或受伤：结算比分惩罚与击杀奖励、统计击杀死亡计数并发放金币。"
+  ],
+  "multiplayer_close_gate_if_it_is_open": [
+    "# multiplayer_close_gate_if_it_is_open：遍历所有绞盘闸门实例，将处于打开状态的吊闸动画复位到初始关闭位置。"
+  ],
+  "multiplayer_move_moveable_objects_initial_positions": [
+    "# multiplayer_move_moveable_objects_initial_positions：对6米到14米各类攻城梯调用move_object_to_nearest_entry_point以摆放到初始入口位置。"
+  ],
+  "move_belfries_to_their_first_entry_point": [
+    "# move_belfries_to_their_first_entry_point：按地形倾斜角度将攻城塔及其平台、轮子重新定位到对应入口点，并同步平台展开状态。"
+  ],
+  "team_set_score": [
+    "# team_set_score：写入队伍分数的简单包装脚本，将队伍ID与分数传给team_set_score。"
+  ],
+  "player_set_score": [
+    "# player_set_score：写入玩家分数的简单包装脚本，将玩家ID与分数传给player_set_score。"
+  ],
+  "player_set_kill_count": [
+    "# player_set_kill_count：写入玩家击杀计数的简单包装脚本，将玩家ID与击杀数传给player_set_kill_count。"
+  ],
+  "player_set_death_count": [
+    "# player_set_death_count：写入玩家死亡计数的简单包装脚本，将玩家ID与死亡数传给player_set_death_count。"
+  ],
+  "set_attached_scene_prop": [
+    "# set_attached_scene_prop：让agent手持指定场景道具，若为教学红蓝旗则同时设置对应队伍的旗帜持有状态槽。"
+  ],
+  "set_team_flag_situation": [
+    "# set_team_flag_situation：写入指定队伍旗帜状态槽slot_team_flag_situation的简单包装脚本。"
+  ],
+  "start_death_mode": [
+    "# start_death_mode：将多人消息类型设为18并启动prsnt_multiplayer_message_1，提示玩家进入死亡模式。"
+  ],
+  "calculate_new_death_waiting_time_at_death_mod": [
+    "# calculate_new_death_waiting_time_at_death_mod：按存活人类agent数计算死亡模式等待时间，写入$g_battle_waiting_seconds及死亡模式起始时间。"
+  ],
+  "calculate_number_of_targets_destroyed": [
+    "# calculate_number_of_targets_destroyed：统计场景中位置被移动超过阈值的投石机和弩炮数量，写入$g_number_of_targets_destroyed。"
+  ],
+  "initialize_objects": [
+    "# initialize_objects：服务端按在线人数计算并设置可破坏弩炮、投石机、暗门等场景道具的初始位置、物理与血量。"
+  ],
+  "initialize_objects_clients": [
+    "# initialize_objects_clients：客户端按在线人数同样计算并启用可破坏场景道具的物理与血量，不重置其位置。"
+  ],
+  "show_multiplayer_message": [
+    "# show_multiplayer_message：按消息类型设置全局消息值与参数，启动对应多人消息界面，并处理团队平衡、据点计分等逻辑。"
+  ],
+  "get_headquarters_scores": [
+    "# get_headquarters_scores：遍历所有据点旗帜归属，统计两队各自占领的旗帜数量并写入reg0和reg1返回。"
+  ],
+  "draw_this_round": [
+    "# draw_this_round：结束当前回合并记录结束时间，更新获胜方比分与胜利提示，并处理平局与成就解锁。"
+  ],
+  "check_achievement_last_man_standing": [
+    "# check_achievement_last_man_standing：战场模式下若本机玩家属于获胜队伍且自身存活，则解锁最后一人成就。"
+  ],
+  "find_most_suitable_bot_to_control": [
+    "# find_most_suitable_bot_to_control：按与玩家死亡位置的距离、周围敌我距离和血量综合评分，选出最适合接管的己方bot返回reg0。"
+  ],
+  "game_receive_url_response": [
+    "# game_receive_url_response：引擎URL响应回调，当前为空实现，不执行任何逻辑。"
+  ],
+  "game_get_cheat_mode": [
+    "# game_get_cheat_mode：引擎回调，返回全局$cheat_mode的值到reg0以控制作弊模式。"
+  ],
+  "game_receive_network_message": [
+    "# game_receive_network_message：服务端按消息类型编号分发处理客户端网络请求，涵盖物品槽位、金币、投票、决斗、生成和聊天等指令。"
+  ],
+  "cf_multiplayer_evaluate_poll": [
+    "# cf_multiplayer_evaluate_poll：计算投票有效赞成率（计入未投票惩罚）判断是否通过，并执行踢人、封禁、换阵营、设bot数及广播结果。"
+  ],
+  "multiplayer_accept_duel": [
+    "# multiplayer_accept_duel：解除双方原有决斗关系后让两名agent互为决斗对手，记录开始时间并通知客户端或强制AI重新思考。"
+  ],
+  "game_get_multiplayer_server_option_for_mission_template": [
+    "# game_get_multiplayer_server_option_for_mission_template：按任务模板与选项序号读取多人服务器设定（阵营、机器人、友伤、时限、积分、复活等）并写入 reg0 与触发器结果。"
+  ],
+  "game_multiplayer_server_option_for_mission_template_to_string": [
+    "# game_multiplayer_server_option_for_mission_template_to_string：将多人服务器选项序号与值格式化为对应的本地化说明文本存入 s0，供设置界面显示。"
+  ],
+  "cf_multiplayer_team_is_available": [
+    "# cf_multiplayer_team_is_available：检查指定玩家能否加入指定队伍，处理合作模式限制与自动平衡人数上限，可加入时条件为真。"
+  ],
+  "find_number_of_agents_constant": [
+    "# find_number_of_agents_constant：统计战场上人类代理人数量，按人数区间返回 100 至 500 的常数到 reg0，用于规模相关计算。"
+  ],
+  "game_multiplayer_event_duel_offered": [
+    "# game_multiplayer_event_duel_offered：处理多人决斗邀请事件，校验本地玩家可应战后向服务器发送决斗请求并提示已向目标发送邀请。"
+  ],
+  "game_get_multiplayer_game_type_enum": [
+    "# game_get_multiplayer_game_type_enum：返回多人游戏类型的枚举范围，将起始值 0 与结束值 11 分别写入 reg0、reg1 供选项列表使用。"
+  ],
+  "game_multiplayer_get_game_type_mission_template": [
+    "# game_multiplayer_get_game_type_mission_template：将多人游戏类型编号映射为对应任务模板（含资源战与汉匈自定义模板），结果写入 reg0 供开局加载。"
+  ],
+  "multiplayer_get_mission_template_game_type": [
+    "# multiplayer_get_mission_template_game_type：将多人任务模板标识反查为游戏类型编号 0 至 10 并写入 reg0，未知模板返回 -1。"
+  ],
+  "multiplayer_fill_available_factions_combo_button": [
+    "# multiplayer_fill_available_factions_combo_button：向阵营下拉框填充可选阵营并设置当前选中项，合作模式额外加入法外之徒与全明星阵营。"
+  ],
+  "multiplayer_get_troop_class": [
+    "# multiplayer_get_troop_class：根据多人兵种模板判定其兵种分类编号（步兵、枪兵、骑兵、弓手、弩手、弓骑等）并输出到 reg0。"
+  ],
+  "multiplayer_clear_player_selected_items": [
+    "# multiplayer_clear_player_selected_items：清空指定玩家第 2 至 10 号物品槽的选择记录为 -1，重置其多人装备选择。"
+  ],
+  "multiplayer_init_player_slots": [
+    "# multiplayer_init_player_slots：初始化玩家多人槽位：清空已选物品并重置本轮复活、上轮收入、投票时间及四种机器人偏好。"
+  ],
+  "multiplayer_initialize_belfry_wheel_rotations": [
+    "# multiplayer_initialize_belfry_wheel_rotations：遍历场景中的攻城塔轮、绞盘及副绞盘道具实例并初始化其旋转角度，供攻城机械动画使用。"
+  ],
+  "send_open_close_information_of_object": [
+    "# send_open_close_information_of_object：遍历指定场景道具类型，将处于开启状态（槽位状态为 1）的实例通过消息 77 同步给目标玩家。"
+  ],
+  "multiplayer_send_initial_information": [
+    "# multiplayer_send_initial_information：向新加入玩家批量同步多人初始状态，包括规则、机器人数量、复活计时、附着道具、城门、旗帜与比分。"
+  ],
+  "multiplayer_remove_headquarters_flags": [
+    "# multiplayer_remove_headquarters_flags：将场景中总部旗帜类道具（红、蓝、灰等）全部替换为空道具，清除据点旗。"
+  ],
+  "multiplayer_remove_destroy_mod_targets": [
+    "# multiplayer_remove_destroy_mod_targets：将场景中可破坏的投石机与攻城弩炮道具替换为空，移除摧毁模式目标。"
+  ],
+  "multiplayer_init_mission_variables": [
+    "# multiplayer_init_mission_variables：初始化多人任务全局变量（双方首次出生、投票与确认状态、队伍阵营、机器人偏好）并设置多人音乐情境。"
+  ],
+  "multiplayer_event_mission_end": [
+    "# multiplayer_event_mission_end：多人任务结束回调，若本地玩家击杀数高于死亡数则解锁成就 63。"
+  ],
+  "multiplayer_event_agent_killed_or_wounded": [
+    "# multiplayer_event_agent_killed_or_wounded：多人代理人死亡或受伤事件，记录复活起点、判断能否复活并显示倒计时，同时按击杀方式累计解锁多项成就。"
+  ],
+  "multiplayer_get_item_value_for_troop": [
+    "# multiplayer_get_item_value_for_troop：计算物品对指定兵种的购买价格，默认物品为 0，否则按物品基础价值乘以该阵营价格系数百分比。"
+  ],
+  "multiplayer_get_previous_item_for_item_and_troop": [
+    "# multiplayer_get_previous_item_for_item_and_troop：为指定兵种查找同类中价值低于当前物品的上一级替代装备，若没有则按物品大类回退到该兵种默认装备。"
+  ],
+  "cf_multiplayer_is_item_default_for_troop": [
+    "# cf_multiplayer_is_item_default_for_troop：检查指定物品是否出现在该兵种默认物品栏中，是则条件成立并返回真。"
+  ],
+  "multiplayer_calculate_cur_selected_items_cost": [
+    "# multiplayer_calculate_cur_selected_items_cost：按物品组类型累加玩家已选物品（槽位 11 至 19 或 2 至 10）对当前兵种的价格并返回总价到 reg0。"
+  ],
+  "multiplayer_set_item_available_for_troop": [
+    "# multiplayer_set_item_available_for_troop：将该物品标记为指定兵种可用，在其兵种可用性槽位中置 1。"
+  ],
+  "multiplayer_send_item_selections": [
+    "# multiplayer_send_item_selections：将本地玩家所选物品槽位以及可购买的小队配置发送给服务器，用于多人装备确认。"
+  ],
+  "multiplayer_set_default_item_selections_for_troop": [
+    "# multiplayer_set_default_item_selections_for_troop：清空本地玩家选择并按兵种默认物品栏重新填入默认装备槽，禁用远程武器时跳过远程类，马匹需骑术可用。"
+  ],
+  "multiplayer_display_available_items_for_troop_and_item_classes": [
+    "# multiplayer_display_available_items_for_troop_and_item_classes：收集指定兵种在给定类别范围内可用且符合远程限制的物品，排序后在界面网格中创建可选装备图标按钮。"
+  ],
+  "multiplayer_fill_map_game_types": [
+    "# multiplayer_fill_map_game_types：按多人游戏类型填充可用地图场景列表到临时槽并返回地图数量，含自定义汉匈地图。"
+  ],
+  "multiplayer_count_players_bots": [
+    "# multiplayer_count_players_bots：重置并统计各活跃玩家当前率领的存活机器人数，按机器人所属组长累加到玩家槽位。"
+  ],
+  "multiplayer_find_player_leader_for_bot": [
+    "# multiplayer_find_player_leader_for_bot：依据各队可参战玩家数和机器人配额随机选出可接收新机器人的领队玩家，返回其玩家编号到 reg0。"
+  ],
+  "multiplayer_find_bot_troop_and_group_for_spawn": [
+    "# multiplayer_find_bot_troop_and_group_for_spawn：为待生成机器人挑选领队玩家及该队阵营中玩家勾选的随机机器人兵种，结果输出到 reg0、reg1。"
+  ],
+  "multiplayer_change_leader_of_bot": [
+    "# multiplayer_change_leader_of_bot：将指定机器人的组长切换为该队当前随机选出的存活玩家领队。"
+  ],
+  "multiplayer_find_spawn_point": [
+    "# multiplayer_find_spawn_point：根据游戏类型、是否骑兵及是否检查全部出生点构造标志位，并为据点模式设置可用旗帜出生点后调用引擎寻找出生位置。"
+  ],
+  "multiplayer_find_spawn_point_2": [
+    "# multiplayer_find_spawn_point_2：通过采样评估各入口点与敌我距离、地形及目标旗帜的得分，为指定队伍选择最佳出生入口并写入 reg0。"
+  ],
+  "multiplayer_buy_agent_equipment": [
+    "# multiplayer_buy_agent_equipment：结算玩家复活装备：合并金币与本轮加成，将选择写入生成槽，超预算时逐件降级并确保默认护甲，最终添加生成物品并扣金。"
+  ],
+  "party_get_ideal_size": [
+    "# party_get_ideal_size：计算部队理想规模，普通默认 30，特殊类型按领袖统御、魅力、声望、官职与封地加成计算，再按玩家等级缩放。"
+  ],
+  "game_get_party_prisoner_limit": [
+    "# game_get_party_prisoner_limit：返回玩家俘虏上限，按俘虏管理技能等级乘以 5 并写入 reg0 与触发器结果。"
+  ],
+  "game_get_item_extra_text": [
+    "# game_get_item_extra_text：生成物品栏与商店的附加提示文本及颜色，按类型显示多人耐久或数量、食物保鲜、书籍进度、装备需求、锻造材料和专属说明。"
+  ],
+  "game_on_disembark": [
+    "# game_on_disembark：下马或下船回调，直接跳转到 disembark 菜单界面。"
+  ],
+  "game_context_menu_get_buttons": [
+    "# game_context_menu_get_buttons：为地图右键菜单生成动态按钮，按部队类型与关系提供运输队调度、仓库交换、移动、查看笔记、随行及建设倒计时。"
+  ],
+  "game_event_context_menu_button_clicked": [
+    "# game_event_context_menu_button_clicked：处理地图右键菜单点击，执行查看笔记、设置运输队起点终点与派出、仓库交换选择等操作。"
+  ],
+  "game_get_skill_modifier_for_troop": [
+    "# game_get_skill_modifier_for_troop：检查部队物品栏是否有对应参考书，为急救、教练、手术技能提供 +1 修正并写入触发器结果。"
+  ],
+  "game_check_party_sees_party": [
+    "# game_check_party_sees_party：判定部队能否看见另一部队，屏蔽特定剧情或被认领部队，并让远离中心或追击中的领主忽略法外之徒，主队恒为可见。"
+  ],
+  "game_get_party_speed_multiplier": [
+    "# game_get_party_speed_multiplier：计算部队地图移动速度倍率：按地形和阵营加成起算，叠加剧情队伍、运输队与拦截队修正，并按载荷与马匹超重扣减。"
+  ],
+  "npc_get_troop_wage": [
+    "# npc_get_troop_wage：计算普通兵种工资为等级平方加 50 后除以 30 取整，骑兵再加成 25%，英雄返回 0。"
+  ],
+  "setup_talk_info": [
+    "# setup_talk_info：填充对话界面信息栏：显示对话对象姓名、关系值进度条及关系描述文本。"
+  ],
+  "setup_talk_info_companions": [
+    "# setup_talk_info_companions：为同伴对话设置信息栏，以同伴士气值填充进度条并显示姓名与士气说明。"
+  ],
+  "update_party_creation_random_limits": [
+    "# update_party_creation_random_limits：按玩家等级更新新部队创建的随机规模上限（等级乘 3 加 25，封顶 100）并返回该上限。"
+  ],
+  "set_trade_route_between_centers": [
+    "# set_trade_route_between_centers：在两聚落间建立双向贸易路线，将对方写入槽位 190 至 204 中的首个空位，超过 15 条时输出错误提示。"
+  ],
+  "average_trade_good_prices": [
+    "# average_trade_good_prices：让 50 距离内的城镇与村庄互相平抑商品价格，按距离权重把价差部分从高价聚落转移到低价聚落。"
+  ],
+  "average_trade_good_prices_2": [
+    "# average_trade_good_prices_2：沿已有贸易路线及村庄所属市场逐步均衡商品价格，每次把两地价差的五分之一转移给对方。"
+  ],
+  "average_trade_good_productions": [
+    "# average_trade_good_productions：将 110 距离内聚落较高的商品产量差按距离权重扩散补给较低聚落，仅增加接收方产量。"
+  ],
+  "normalize_trade_good_productions": [
+    "# normalize_trade_good_productions：按城镇权重 5、村庄权重 1 计算各商品平均产量，并从各聚落产量中扣除该均值以中心化产量数据。"
+  ],
+  "update_trade_good_prices": [
+    "# update_trade_good_prices：先逐聚落更新商品供需价格，再按城镇权重 5、村庄权重 1 对所有聚落价格做归一化并限幅在 100 至 10000。"
+  ],
+  "update_trade_good_price_for_party": [
+    "# update_trade_good_price_for_party：按单聚落商品供需差随机调价并向基准价 1000 回归，同时参考原料均价上调目标价后限幅写回。"
+  ],
+  "center_get_production": [
+    "# center_get_production：根据聚落各类作坊、农田、牧场等槽位计算商品基础产量，再按原料价格、繁荣度修正并在村庄被劫掠时归零。"
+  ],
+  "center_get_consumption": [
+    "# center_get_consumption：计算聚落商品消耗量，包括按聚落与商品类型取基础需求、加工原料消耗，并按价格与繁荣度调整后输出。"
+  ],
+  "get_enterprise_name": [
+    "# get_enterprise_name：将作坊产物映射为对应产业名称字符串标识（面包房、酒坊、油坊、染坊等）并返回 reg0。"
+  ],
+  "do_merchant_town_trade": [
+    "# do_merchant_town_trade：结算商队与城镇贸易：记日志并交易，按利润和繁荣度累加关税，并小概率提升城镇繁荣。"
+  ],
+  "party_calculate_regular_strength": [
+    "# party_calculate_regular_strength：估算部队中非英雄士兵战力，按等级加 12 的平方除以 100 乘有效人数求和后返回 reg0。"
+  ],
+  "party_calculate_strength": [
+    "# party_calculate_strength：计算部队总战力，计入英雄、骑兵加成与战术技能系数，并缓存到部队战力槽及返回 reg0。"
+  ],
+  "loot_player_items": [
+    "# loot_player_items：战败时按物品类别概率掉落玩家物品到战利品部队并扣除 10% 至 20% 金币，士兵之路任务中不掉装备。"
+  ],
+  "party_calculate_loot": [
+    "# party_calculate_loot：生成战斗战利品：按条件抽取稀有奖杯与竹简、材料及敌军已掉落物，计算商队货物并抽样溃军装备，返回战利品总数。"
+  ],
+  "calculate_main_party_shares": [
+    "# calculate_main_party_shares：以 10 为基数计算主队分配份额，从第二兵种堆起普通兵按人数计份、英雄每名计 3 份并返回 reg0。"
+  ],
+  "party_give_xp_and_gold": [
+    "# party_give_xp_and_gold：按战败方兵种等级与人数计算经验并随机折算后加给主队，同时按份额计算金币奖励并分给英雄，击败叛军有额外缴获。"
+  ],
+  "setup_troop_meeting": [
+    "# setup_troop_meeting：设置与单个兵种的会面场景，放置玩家与目标兵种访客并跳转到对话任务界面。"
+  ],
+  "setup_party_meeting": [
+    "# setup_party_meeting：设置遭遇部队会面场景与访客，按士兵之路、派系部门官职及剧情任务条件决定直接进入对话或显示部门会面选项菜单。"
+  ],
+  "get_meeting_scene": [
+    "# get_meeting_scene：根据主队当前地形类型返回对应的会面场景标识（草原、平原、雪地、沙漠等）到 reg0。"
+  ],
+  "party_remove_all_companions": [
+    "# party_remove_all_companions：移除部队全部随从：普通兵直接解散，主队英雄按概率被俘送最近敌方城镇或逃走，并处理剧情特殊英雄与英雄可移动开关。"
+  ],
+  "party_remove_all_prisoners": [
+    "# party_remove_all_prisoners：清空部队全部俘虏，普通俘虏必定移除，英雄仅在允许移动英雄时一并移除。"
+  ],
+  "party_add_party_companions": [
+    "# party_add_party_companions：将源部队随从（普通兵或允许移动时的英雄）复制到目标部队，并同步重伤人数。"
+  ],
+  "party_add_party_prisoners": [
+    "# party_add_party_prisoners：将源部队的俘虏转为目标部队的成员加入（按可移动英雄规则筛选）。"
+  ],
+  "party_prisoners_add_party_companions": [
+    "# party_prisoners_add_party_companions：将源部队的随从成员转押为目标部队的俘虏。"
+  ],
+  "party_prisoners_add_party_prisoners": [
+    "# party_prisoners_add_party_prisoners：将源部队的俘虏转移到目标部队继续关押。"
+  ],
+  "party_add_party": [
+    "# party_add_party：合并两个部队：源随从加入目标随从，源俘虏加入目标俘虏。"
+  ],
+  "party_copy": [
+    "# party_copy：清空目标部队后完整复制源部队的随从与俘虏（含英雄）。"
+  ],
+  "clear_party_group": [
+    "# clear_party_group：递归清空指定部队及其所有附属部队的成员与俘虏。"
+  ],
+  "party_add_wounded_members_as_prisoners": [
+    "# party_add_wounded_members_as_prisoners：将源部队中的重伤士兵按人数转为目标部队的俘虏。"
+  ],
+  "get_nonempty_party_in_group": [
+    "# get_nonempty_party_in_group：查找部队及其附属部队中首个仍有随从的部队，结果写入 reg0（没有则 -1）。"
+  ],
+  "collect_prisoners_from_empty_parties": [
+    "# collect_prisoners_from_empty_parties：遍历无随从部队及其附属部队，将其中的英雄俘虏加入目标部队作为成员，用于收拢空队英雄。"
+  ],
+  "change_party_morale": [
+    "# change_party_morale：增减部队士气并限制在 0 至 100，同时把实际变化量写入 reg1。"
+  ],
+  "count_casualties_and_adjust_morale": [
+    "# count_casualties_and_adjust_morale：战后统计双方伤亡战力比，计算并调整玩家与敌军各部队士气，并更新友方或敌方派系士气槽。"
+  ],
+  "print_casualties_to_s0": [
+    "# print_casualties_to_s0：遍历伤亡部队各兵种，统计击毙、受伤、溃逃人数并拼接文本到s0，同时结算自定义兵种经验与装备回收。"
+  ],
+  "write_fit_party_members_to_stack_selection": [
+    "# write_fit_party_members_to_stack_selection：收集部队中可战成员（排除指定首堆英雄与伤兵）写入选择列表供训练场选人。"
+  ],
+  "remove_fit_party_member_from_stack_selection": [
+    "# remove_fit_party_member_from_stack_selection：从选择列表移除指定下标的可战成员并返回其兵种id到reg0，条目耗尽时前移后续记录。"
+  ],
+  "remove_random_fit_party_member_from_stack_selection": [
+    "# remove_random_fit_party_member_from_stack_selection：从可战成员选择池随机选一名移除，并返回其兵种id到reg0。"
+  ],
+  "add_routed_party": [
+    "# add_routed_party：把溃逃敌军中的非英雄溃兵生成溃逃部队，随机派往距离玩家最近的敌对据点方向。"
+  ],
+  "cf_training_ground_sub_routine_1_for_melee_details": [
+    "# cf_training_ground_sub_routine_1_for_melee_details：检查近战训练选择下标是否有效，为真时把对应兵种名称写入s0。"
+  ],
+  "training_ground_sub_routine_2_for_melee_details": [
+    "# training_ground_sub_routine_2_for_melee_details：从选择池移除玩家选中的陪练兵种，记录到临时数组并进入下一项选择或开始训练。"
+  ],
+  "cf_training_ground_sub_routine_for_training_result": [
+    "# cf_training_ground_sub_routine_for_training_result：按训练难度、兵种等级与武器模式计算经验值并发放给英雄或队伍堆叠；经验大于0时返回真。"
+  ],
+  "print_troop_owned_centers_in_numbers_to_s0": [
+    "# print_troop_owned_centers_in_numbers_to_s0：统计某英雄拥有的城镇、城堡、村庄数量，拼成英文短语写入s0并返回总数到reg0。"
+  ],
+  "get_random_melee_training_weapon": [
+    "# get_random_melee_training_weapon：随机返回一种近战训练武器到reg0及对应盾牌到reg1（木棍、练习剑加盾或重练习剑）。"
+  ],
+  "start_training_at_training_ground": [
+    "# start_training_at_training_ground：按武器类型与训练模式配置训练场任务的访客、装备和难度，并跳转到训练描述菜单。"
+  ],
+  "party_count_fit_regulars": [
+    "# party_count_fit_regulars：统计部队中非英雄兵种的可战人数（扣除伤兵）并返回reg0。"
+  ],
+  "party_count_fit_for_battle": [
+    "# party_count_fit_for_battle：统计部队可参战人数（未伤英雄计1、士兵扣除伤兵）并返回reg0。"
+  ],
+  "party_count_members_with_full_health": [
+    "# party_count_members_with_full_health：统计部队中满血可战成员数（英雄生命不低于80计1、士兵扣伤兵，排除玩家）返回reg0。"
+  ],
+  "get_stack_with_rank": [
+    "# get_stack_with_rank：按累计可战人数定位目标序号所在兵种堆的下标并返回reg0，找不到为-1。"
+  ],
+  "inflict_casualties_to_party": [
+    "# inflict_casualties_to_party：对指定部队随机施加指定数量的伤亡，部分成员受伤或阵亡并记入临时伤亡部队。"
+  ],
+  "move_members_with_ratio": [
+    "# move_members_with_ratio：按全局$pin_number千分比把源部队的俘虏与成员按比例移动到目标部队。"
+  ],
+  "count_parties_of_faction_and_party_type": [
+    "# count_parties_of_faction_and_party_type：统计活跃部队中属于指定阵营且指定队伍类型的数量并返回reg0。"
+  ],
+  "faction_get_number_of_armies": [
+    "# faction_get_number_of_armies：统计阵营中可战人数超过理想规模60%的领主部队数量并返回reg0。"
+  ],
+  "faction_recalculate_strength": [
+    "# faction_recalculate_strength：重新计算并写入阵营的军队数、城堡数与城镇数槽位。"
+  ],
+  "cf_select_random_town_with_faction": [
+    "# cf_select_random_town_with_faction：从指定阵营的城镇中随机选一个返回reg0，无城镇时不满足条件。"
+  ],
+  "cf_select_random_village_with_faction": [
+    "# cf_select_random_village_with_faction：从指定阵营的村庄中随机选一个返回reg0，无村庄时不满足条件。"
+  ],
+  "cf_select_random_walled_center_with_faction": [
+    "# cf_select_random_walled_center_with_faction：从指定阵营城防中心中随机选一个并给优先中心加权，返回reg0。"
+  ],
+  "cf_select_random_walled_center_with_faction_and_owner_priority_no_siege": [
+    "# cf_select_random_walled_center_with_faction_and_owner_priority_no_siege：为领主随机选择未被围困的己方城防中心，优先其家乡，无可用时回退到友军或玩家部队。"
+  ],
+  "cf_select_random_walled_center_with_faction_and_less_strength_priority": [
+    "# cf_select_random_walled_center_with_faction_and_less_strength_priority：从未被围困的阵营城防中心中随机选择目标，优先参数指定中心并返回reg0。"
+  ],
+  "cf_select_random_town_at_peace_with_faction": [
+    "# cf_select_random_town_at_peace_with_faction：从与指定阵营处于和平（关系不低于0）的城镇中随机选一个返回reg0。"
+  ],
+  "cf_select_random_town_at_peace_with_faction_in_trade_route": [
+    "# cf_select_random_town_at_peace_with_faction_in_trade_route：从部队贸易路线槽位中随机选一个与指定阵营和平的城镇返回reg0。"
+  ],
+  "cf_select_most_profitable_town_at_peace_with_faction_in_trade_route": [
+    "# cf_select_most_profitable_town_at_peace_with_faction_in_trade_route：在部队贸易路线的和平城镇中按商品差价计算利润，选出最赚钱城镇返回reg0。"
+  ],
+  "shuffle_troop_slots": [
+    "# shuffle_troop_slots：打乱指定兵种在给定槽位区间内的数值顺序。"
+  ],
+  "get_quest": [
+    "# get_quest：为任务发布者挑选可发布任务：先尝试动态任务，否则按身份、等级与关系等条件随机筛选，写入任务槽位并返回任务id到reg0。"
+  ],
+  "get_dynamic_quest": [
+    "# get_dynamic_quest：根据发布者身份与当前局势返回动态任务（营救亲属、边境报复、剿匪巢、追查劫匪或挑衅）及目标到reg1至reg3。"
+  ],
+  "get_political_quest": [
+    "# get_political_quest：为玩家阵营领主生成政治任务（弹劾、阴谋、调解争端或送礼），设置目标英雄与冷却并返回reg0至reg2。"
+  ],
+  "npc_find_quest_for_player_to_s11": [
+    "# npc_find_quest_for_player_to_s11：按阵营遍历候选领主与村长，找出能提供动态任务的NPC并返回其编号到reg0。"
+  ],
+  "cf_get_random_enemy_center_within_range": [
+    "# cf_get_random_enemy_center_within_range：在指定距离内随机选择与起点部队阵营互为敌对（关系小于0）的中心返回reg0。"
+  ],
+  "cf_faction_get_random_enemy_faction": [
+    "# cf_faction_get_random_enemy_faction：从存续阵营中随机选一个与源阵营关系不高于-1的敌对阵营返回reg0。"
+  ],
+  "cf_faction_get_random_friendly_faction": [
+    "# cf_faction_get_random_friendly_faction：从其他存续阵营中随机选一个与源阵营关系不低于0的友好阵营返回reg0。"
+  ],
+  "cf_troop_get_random_enemy_troop_with_occupation": [
+    "# cf_troop_get_random_enemy_troop_with_occupation：从指定职业英雄中随机选一个与源英雄关系低于-10的敌对者返回reg0。"
+  ],
+  "cf_get_random_lord_in_a_center_with_faction": [
+    "# cf_get_random_lord_in_a_center_with_faction：随机选择指定阵营中驻留在（依附于）中心的未俘虏领主返回reg0。"
+  ],
+  "cf_get_random_lord_except_king_with_faction": [
+    "# cf_get_random_lord_except_king_with_faction：随机选择指定阵营中非国王、未被俘虏且有部队的领主返回reg0。"
+  ],
+  "cf_get_random_lord_from_another_faction_in_a_center": [
+    "# cf_get_random_lord_from_another_faction_in_a_center：随机选一个与源阵营敌对、与玩家阵营友好且驻留中心的他国领主返回reg0。"
+  ],
+  "get_closest_walled_center": [
+    "# get_closest_walled_center：返回距离起点部队最近的城防中心（城镇或城堡）到reg0。"
+  ],
+  "get_closest_center": [
+    "# get_closest_center：返回距离起点部队最近的活跃中心到reg0。"
+  ],
+  "get_closest_center_of_faction": [
+    "# get_closest_center_of_faction：返回距离起点部队最近的指定阵营城防中心到reg0。"
+  ],
+  "get_closest_walled_center_of_faction": [
+    "# get_closest_walled_center_of_faction：返回距离起点部队最近的指定阵营城防中心到reg0。"
+  ],
+  "let_nearby_parties_join_current_battle": [
+    "# let_nearby_parties_join_current_battle：让附近符合条件的中立或敌方部队与友军快速加入当前战斗，并标记加入方及给出提示消息。"
+  ],
+  "party_wound_all_members_aux": [
+    "# party_wound_all_members_aux：递归将指定部队及其附属部队的全部成员致伤（英雄生命清零）。"
+  ],
+  "party_wound_all_members": [
+    "# party_wound_all_members：递归致伤部队全员并设置$bf_remove_zero_member_parties标记。"
+  ],
+  "calculate_battle_advantage": [
+    "# calculate_battle_advantage：根据双方可战人数与战术技能计算战斗优势数值并显示到消息。"
+  ],
+  "cf_check_enemies_nearby": [
+    "# cf_check_enemies_nearby：检查玩家周围15米内是否存在存活敌人（含虎），无存活敌人时返回真。"
+  ],
+  "get_heroes_attached_to_center_aux": [
+    "# get_heroes_attached_to_center_aux：递归收集中心及其附属部队中的英雄并加入目标部队。"
+  ],
+  "get_heroes_attached_to_center": [
+    "# get_heroes_attached_to_center：清空目标部队后收集中心内所有英雄（含未支持的篡位者）放入目标部队。"
+  ],
+  "get_heroes_attached_to_center_as_prisoner_aux": [
+    "# get_heroes_attached_to_center_as_prisoner_aux：递归收集中心及附属部队中的英雄俘虏并加入目标部队。"
+  ],
+  "get_heroes_attached_to_center_as_prisoner": [
+    "# get_heroes_attached_to_center_as_prisoner：清空目标部队并收集中心内所有英雄俘虏放入其中。"
+  ],
+  "give_center_to_faction": [
+    "# give_center_to_faction：把中心移交给指定阵营，处理成就、围攻任务中断、势力重算与玩家阵营激活。"
+  ],
+  "give_center_to_faction_aux": [
+    "# give_center_to_faction_aux：递归将中心及附属村庄归属改为新阵营，更新原领主、旗帜与各类日志。"
+  ],
+  "change_troop_faction": [
+    "# change_troop_faction：改变英雄所属阵营，同步其封地、附属村庄、部队俘虏、任务、求爱关系及元帅变更。"
+  ],
+  "troop_set_title_according_to_faction": [
+    "# troop_set_title_according_to_faction：按目标阵营与性别设置英雄头衔名称，并同步更新其部队名称。"
+  ],
+  "give_center_to_lord": [
+    "# give_center_to_lord：把中心封给指定领主，更新归属、旗帜与日志，增援守军并调整领主间关系与成就。"
+  ],
+  "get_number_of_hero_centers": [
+    "# get_number_of_hero_centers：统计某英雄拥有的中心（城镇、城堡、村庄）数量并返回reg0。"
+  ],
+  "cf_get_random_enemy_center": [
+    "# cf_get_random_enemy_center：从与指定部队阵营关系小于0的敌方中心中随机选一个返回reg0。"
+  ],
+  "find_travel_location": [
+    "# find_travel_location：按距离倒数加权随机为部队选择一个同阵营中心作为旅行目的地并返回reg0。"
+  ],
+  "get_relation_between_parties": [
+    "# get_relation_between_parties：返回两部队所属阵营间的关系值（同阵营返回100）到reg0。"
+  ],
+  "calculate_weekly_party_wage": [
+    "# calculate_weekly_party_wage：按堆遍历部队成员，计算每周工资总额并返回reg0。"
+  ],
+  "calculate_player_faction_wage": [
+    "# calculate_player_faction_wage：统计玩家主队与玩家封地守军工资，并按已付半日工资周期折算后返回reg0。"
+  ],
+  "calculate_hero_weekly_net_income_and_add_to_wealth": [
+    "# calculate_hero_weekly_net_income_and_add_to_wealth：计算英雄每周净收入（基础、等级与职位加成减部队工资）并累加财富，欠薪则施加损耗。"
+  ],
+  "cf_reinforce_party": [
+    "# cf_reinforce_party：按阵营增援模板随机概率给指定中心或部队补充兵员，玩家阵营使用原阵营模板。"
+  ],
+  "hire_men_to_kingdom_hero_party": [
+    "# hire_men_to_kingdom_hero_party：用英雄财富为其部队补员，超编时按平均等级差随机裁减低阶士兵。"
+  ],
+  "get_percentage_with_randomized_round": [
+    "# get_percentage_with_randomized_round：按百分比计算数量并对余数随机进位，返回结果到reg0。"
+  ],
+  "create_cattle_herd": [
+    "# create_cattle_herd：在源部队附近生成指定数量的牛群并设置队伍类型与AI。"
+  ],
+  "buy_cattle_from_village": [
+    "# buy_cattle_from_village：玩家从村庄买牛：扣钱并减村庄存栏，把牛并入附近牛群或新建牛群，同时记录价格事件。"
+  ],
+  "kill_cattle_from_herd": [
+    "# kill_cattle_from_herd：从牛群部队移除指定数量牛，并生成对应数量的生肉到临时兵种。"
+  ],
+  "create_kingdom_hero_party": [
+    "# create_kingdom_hero_party：在指定位置为领主生成个人部队，配置初始兵员模板与旗帜，首次生成时进行募兵与升级。"
+  ],
+  "create_kingdom_party_if_below_limit": [
+    "# create_kingdom_party_if_below_limit：当阵营指定类型部队数量低于按城镇数计算的限额时创建一支部队。"
+  ],
+  "cf_create_kingdom_party": [
+    "# cf_create_kingdom_party：在阵营城镇或城防附近创建指定类型部队（如商队），设置归属、AI、商品库存与模板。"
+  ],
+  "get_troop_attached_party": [
+    "# get_troop_attached_party：返回英雄所率部队当前依附的中心到reg0。"
+  ],
+  "center_get_food_consumption": [
+    "# center_get_food_consumption：按中心类型返回每周期粮食消耗量（城镇700、要塞300、城堡50）到reg0。"
+  ],
+  "center_get_food_store_limit": [
+    "# center_get_food_store_limit：按中心类型返回粮食储存上限（城镇50000、要塞30000、城堡1500）到reg0。"
+  ],
+  "refresh_village_merchant_inventory": [
+    "# refresh_village_merchant_inventory：按村庄及所属中心产出刷新村庄长老商人的货物概率与库存，并把多余金币转化为繁荣。"
+  ],
+  "refresh_village_defenders": [
+    "# refresh_village_defenders：当村庄守军少于50时补充村庄防御模板兵员。"
+  ],
+  "village_set_state": [
+    "# village_set_state：设置村庄状态（正常、被劫掠、已掠夺或被围困），更新提示文本、繁荣与商队改道。"
+  ],
+  "process_village_raids": [
+    "# process_village_raids：推进各村庄劫掠与恢复进度，更新图标、烟火特效，并结算掠夺财富、日志与通知。"
+  ],
+  "process_sieges": [
+    "# process_sieges：推进各中心围城进程：消耗粮食、降低繁荣，判断解围或更换围攻者，缺粮时致伤守军。"
+  ],
+  "lift_siege": [
+    "# lift_siege：解除中心围困状态，恢复村庄状态，并可选择显示解除围困提示。"
+  ],
+  "process_alarms": [
+    "# process_alarms：分相位扫描中心周边部队，计算守军与敌军战力、触发出击并为玩家阵营生成敌情警报。"
+  ],
+  "allow_vassals_to_join_indoor_battle": [
+    "# allow_vassals_to_join_indoor_battle：让正在支援领主或围攻的封臣部队转而加入其指挥官参与的室内战斗。"
+  ],
+  "party_set_ai_state": [
+    "# party_set_ai_state：设置部队AI状态与目标，配置对应AI行为、侵略性、勇气、主动性、城市交互与帮助性。"
+  ],
+  "cf_party_under_player_suggestion": [
+    "# cf_party_under_player_suggestion：检查部队是否仍在执行玩家12小时内下达的建议指令（AI状态与目标一致）时返回真。"
+  ],
+  "troop_does_business_in_center": [
+    "# troop_does_business_in_center：英雄进入中心时记录到访时间、收取封地租税、接收村庄志愿者并处理求爱事件。"
+  ],
+  "process_kingdom_parties_ai": [
+    "# process_kingdom_parties_ai：遍历各王国领主的部队并调用其AI处理脚本。"
+  ],
+  "process_hero_ai": [
+    "# process_hero_ai：按英雄部队AI状态推进围城、选择劫掠目标、开始劫掠以及进攻、驻扎等行为。"
+  ],
+  "begin_assault_on_center": [
+    "# begin_assault_on_center：令正在围攻或跟随指挥官围攻某中心的领主部队转入强攻状态。"
+  ],
+  "select_faction_marshall": [
+    "# select_faction_marshall：空占位脚本，当前不执行任何操作，元帅选择交由阵营AI决策流程处理。"
+  ],
+  "get_center_faction_relation_including_player": [
+    "# get_center_faction_relation_including_player：返回中心所属阵营与目标阵营关系，若中心领主为玩家则按玩家阵营计算到reg0。"
+  ],
+  "update_report_to_army_quest_note": [
+    "# update_report_to_army_quest_note：玩家阵营AI状态变化时，向随军报告任务日志追加元帅动向描述。"
+  ],
+  "decide_faction_ai": [
+    "# decide_faction_ai：决定阵营AI：处理元帅罢免、政治议题投票与封地授予，调用决策脚本设定新AI状态与目标，并更新任务、宴会与屏卫部队安排。"
+  ],
+  "check_and_finish_active_army_quests_for_faction": [
+    "# check_and_finish_active_army_quests_for_faction：玩家阵营进攻结束时取消或结束随军任务，并按出兵时长发放经验与关系奖励。"
+  ],
+  "troop_get_player_relation": [
+    "# troop_get_player_relation：计算领主对玩家的关系值（考虑声望类型与玩家荣誉修正并限制在-100到100），结果返回reg0。"
+  ],
+  "change_troop_renown": [
+    "# change_troop_renown：调整角色声望，高声望时增幅递减；更新槽位、玩家提示与成就，并刷新本派系领主的角色笔记。"
+  ],
+  "change_player_relation_with_troop": [
+    "# change_player_relation_with_troop：改变玩家对某领主的关系，限制范围、提示变化，若正在交谈则同步对话关系并更新角色笔记。"
+  ],
+  "change_player_relation_with_center": [
+    "# change_player_relation_with_center：改变玩家与城镇/村庄的关系（-100到100），显示提示并刷新村庄志愿兵与正在对话的村长/商人关系。"
+  ],
+  "change_player_relation_with_faction": [
+    "# change_player_relation_with_faction：调整玩家与某派系的关系，同步写入玩家派系关系、解锁成就并更新全部笔记。"
+  ],
+  "set_player_relation_with_faction": [
+    "# set_player_relation_with_faction：将玩家与某派系的关系设为指定目标值，通过差值调用关系变更脚本。"
+  ],
+  "change_player_relation_with_faction_ex": [
+    "# change_player_relation_with_faction_ex：调整玩家与某派系关系，并按原关系比例带动其他活跃派系对玩家关系的连锁变化，随后刷新派系笔记。"
+  ],
+  "cf_get_random_active_faction_except_player_faction_and_faction": [
+    "# cf_get_random_active_faction_except_player_faction_and_faction：条件检查是否存在除玩家及指定派系外的活跃派系，随机选取一个返回reg0，不存在则失败。"
+  ],
+  "make_kingdom_hostile_to_player": [
+    "# make_kingdom_hostile_to_player：当关系惩罚为负时，将王国对玩家的关系压到0或以下再加惩罚，使其转为敌对。"
+  ],
+  "change_player_honor": [
+    "# change_player_honor：增减$player_honor并显示获得或失去荣誉的消息提示。"
+  ],
+  "change_player_party_morale": [
+    "# change_player_party_morale：调整主队士气到0至100区间，并显示士气上升或下降的具体数值。"
+  ],
+  "cf_player_has_item_without_modifier": [
+    "# cf_player_has_item_without_modifier：条件检查玩家背包是否持有指定物品且其修饰符不等于排除值（如非腐烂食物）。"
+  ],
+  "get_player_party_morale_values": [
+    "# get_player_party_morale_values：综合人数、统御技能、食物、欠薪、虎符与玉玺等计算玩家队伍士气并更新相关修正全局变量，返回reg0。"
+  ],
+  "diplomacy_start_war_between_kingdoms": [
+    "# diplomacy_start_war_between_kingdoms：宣布两国开战：记录日志、调整关系、设置停战与挑衅槽、发通知、重算边境AI并中止挑衅任务。"
+  ],
+  "diplomacy_party_attacks_neutral": [
+    "# diplomacy_party_attacks_neutral：处理队伍攻击中立方引发的后果：记录日志、触发或完成挑衅任务、调整挑衅槽并执行争议政策。"
+  ],
+  "party_calculate_and_set_nearby_friend_enemy_follower_strengths": [
+    "# party_calculate_and_set_nearby_friend_enemy_follower_strengths：遍历领主队伍，统计其跟随者、邻近友军与邻近敌军战力（按距离折减）写入目标队伍槽位。"
+  ],
+  "init_ai_calculation": [
+    "# init_ai_calculation：重算全体领主队、主队与据点的战力缓存，并计算其周边友敌跟随强度，为AI决策做准备。"
+  ],
+  "recalculate_ais": [
+    "# recalculate_ais：整体重算AI：刷新战力缓存，令各活跃派系重新决策并更新所有领主的队伍AI状态。"
+  ],
+  "calculate_troop_ai": [
+    "# calculate_troop_ai：对未入狱且拥有活跃队伍的领主运行队伍AI决策脚本并设置其AI状态与目标。"
+  ],
+  "diplomacy_start_peace_between_kingdoms": [
+    "# diplomacy_start_peace_between_kingdoms：两国议和：关系抬到非负、交换俘虏、解除相关围城、发通知并设定停战期及清零战争损失。"
+  ],
+  "event_kingdom_make_peace_with_kingdom": [
+    "# event_kingdom_make_peace_with_kingdom：两国议和事件处理：取消相关战争任务，并对作为一方领袖的玩家调整统治权。"
+  ],
+  "randomly_start_war_peace_new": [
+    "# randomly_start_war_peace_new：每日依据外交决策与随机阈值在诸国间随机触发宣战或议和，并维护玩家王国和平天数。"
+  ],
+  "exchange_prisoners_between_factions": [
+    "# exchange_prisoners_between_factions：释放并移除两国及玩家相关队伍中可交换的俘虏（英雄同时解除囚禁）以模拟交换战俘。"
+  ],
+  "add_notification_menu": [
+    "# add_notification_menu：把通知菜单及其两个参数追加到通知队列中（无限营地模式下跳过）。"
+  ],
+  "finish_quest": [
+    "# finish_quest：按完成度比例结算任务奖励（经验、金币与关系），随后结束该任务。"
+  ],
+  "get_information_about_troops_position": [
+    "# get_information_about_troops_position：查询并生成目标领主所在据点、行军目的地或被囚地点的说明文本写入s1，返回是否找到。"
+  ],
+  "recruit_troop_as_companion": [
+    "# recruit_troop_as_companion：将英雄招募为同伴：更新职业、招募日期与占用槽，处理活动奖励、专属装备、入队及成就统计。"
+  ],
+  "bf_add_and_equip_item_to_troop": [
+    "# bf_add_and_equip_item_to_troop：为指定角色补充目标物品并将其交换到指定的装备槽位。"
+  ],
+  "setup_random_scene": [
+    "# setup_random_scene：按主队所在地形、河流及长城塔楼距离随机挑选战场场景并跳转。"
+  ],
+  "enter_dungeon": [
+    "# enter_dungeon：进入据点地牢：设置潜入时的侠客装备、布置囚犯为访客并跳转到监狱任务场景。"
+  ],
+  "enter_court": [
+    "# enter_court：进入据点城堡庭院：布置守卫、领主、配偶、大臣、同伴、贵妇与VIP访客，处理朝服切换并跳转场景。"
+  ],
+  "setup_meet_lady": [
+    "# setup_meet_lady：布置与贵妇私下会面的城堡场景，设置对话上下文与相关角色访客。"
+  ],
+  "find_high_ground_around_pos1": [
+    "# find_high_ground_around_pos1：以队伍领袖为中心在指定范围内网格采样，找到最高地面位置写入pos52。"
+  ],
+  "bf_find_high_ground_around_pos_with_range": [
+    "# bf_find_high_ground_around_pos_with_range：以给定位置为中心在指定范围内网格采样，找到最高地面点写入pos52。"
+  ],
+  "bf_find_global_high_ground_reg1_pos52": [
+    "# bf_find_global_high_ground_reg1_pos52：对全场景按网格采样查找最高地面点写入pos52，并将最高高度返回reg1。"
+  ],
+  "select_battle_tactic": [
+    "# select_battle_tactic：为战场中的AI队伍选定战斗战术，分别写入$ai_team_1与$ai_team_2的战术全局。"
+  ],
+  "select_battle_tactic_aux": [
+    "# select_battle_tactic_aux：依据兵种比例、是否为领主战、FieldAI是否接管及随机数选择队伍战术并返回reg0。"
+  ],
+  "battle_tactic_init": [
+    "# battle_tactic_init：初始化各AI队伍的战术布置，并清除所有士兵的逃跑标记。"
+  ],
+  "battle_tactic_init_aux": [
+    "# battle_tactic_init_aux：在未启用FieldAI时按战术执行初始命令：占领高地、骑兵突进或远程部队推进。"
+  ],
+  "calculate_team_powers": [
+    "# calculate_team_powers：以参考士兵所属方为基准，统计双方存活人类战力（骑兵按2计）返回reg0与reg1。"
+  ],
+  "apply_effect_of_other_people_on_courage_scores": [
+    "# apply_effect_of_other_people_on_courage_scores：遍历所有存活士兵，按附近同/敌军的血量、距离与逃跑状态累加其勇气分数存入槽位。"
+  ],
+  "apply_death_effect_on_courage_scores": [
+    "# apply_death_effect_on_courage_scores：士兵阵亡后按距离和周围同方人数影响附近单位的勇气分数，击杀者获得额外加成。"
+  ],
+  "decide_run_away_or_not": [
+    "# decide_run_away_or_not：根据勇气分数、血量惩罚与任务时间决定非英雄士兵是否开始或停止逃跑。"
+  ],
+  "battle_tactic_apply": [
+    "# battle_tactic_apply：周期性对各AI队伍应用战术更新，并回写变化后的战术编号全局。"
+  ],
+  "battle_tactic_apply_aux": [
+    "# battle_tactic_apply_aux：战斗中按敌我距离、平均敌距、任务时间与兵力对比动态调整队伍战术指令与移动。"
+  ],
+  "team_get_class_percentages": [
+    "# team_get_class_percentages：统计指定队伍（或敌军）中步兵、弓兵、骑兵的占比并返回reg0到reg2。"
+  ],
+  "get_closest3_distance_of_enemies_at_pos1": [
+    "# get_closest3_distance_of_enemies_at_pos1：计算pos1位置处最近三名敌人的距离及平均值，返回reg0到reg3。"
+  ],
+  "team_get_average_position_of_enemies": [
+    "# team_get_average_position_of_enemies：计算指定队伍所有存活敌人的平均位置写入pos0，并返回敌人数量reg0。"
+  ],
+  "search_troop_prisoner_of_party": [
+    "# search_troop_prisoner_of_party：查找关押指定角色的队伍（主队或据点）并将队伍ID返回reg0。"
+  ],
+  "change_debt_to_troop": [
+    "# change_debt_to_troop：调整玩家欠某角色的债务槽位数值并显示当前欠款消息。"
+  ],
+  "abort_quest": [
+    "# abort_quest：中止任务：按任务类型施加关系、债务或政治后果，判定失败并结束任务。"
+  ],
+  "cf_is_quest_troop": [
+    "# cf_is_quest_troop：条件检查指定角色是否作为目标、对象或发布者出现在任一活跃任务中。"
+  ],
+  "check_friendly_kills": [
+    "# check_friendly_kills：检测玩家新增的误伤友军击杀数，并据此扣减玩家队伍士气。"
+  ],
+  "simulate_retreat": [
+    "# simulate_retreat：撤退模拟：按等级估算双方强度，模拟伤亡对话框并计算撤退造成的士气损失。"
+  ],
+  "simulate_battle_with_agents_aux": [
+    "# simulate_battle_with_agents_aux：撤退时逐单位模拟该方士兵攻击最近敌人，按兵种、等级与距离结算伤害并记录伤亡。"
+  ],
+  "map_get_random_position_around_position_within_range": [
+    "# map_get_random_position_around_position_within_range：在pos2周围指定半径内随机取样，返回距中心不小于最小距离的位置到pos1。"
+  ],
+  "get_number_of_unclaimed_centers_by_player": [
+    "# get_number_of_unclaimed_centers_by_player：统计玩家派系中未认领且有驻军的据点数量，返回reg0及最后一个据点reg1。"
+  ],
+  "cf_troop_check_troop_is_enemy": [
+    "# cf_troop_check_troop_is_enemy：条件检查两角色之间的关系值是否低于-10，即判定为敌对。"
+  ],
+  "troop_get_leaded_center_with_index": [
+    "# troop_get_leaded_center_with_index：返回指定角色按其拥有据点顺序索引的据点ID到reg0。"
+  ],
+  "cf_troop_get_random_leaded_walled_center_with_less_strength_priority": [
+    "# cf_troop_get_random_leaded_walled_center_with_less_strength_priority：条件检查并随机选取该领主未被围城的据点，指定据点被大幅降权，返回reg0。"
+  ],
+  "cf_troop_get_random_leaded_town_or_village_except_center": [
+    "# cf_troop_get_random_leaded_town_or_village_except_center：条件检查并随机选取该领主拥有的非城堡据点（排除指定据点），返回reg0。"
+  ],
+  "troop_write_owned_centers_to_s2": [
+    "# troop_write_owned_centers_to_s2：将角色拥有的据点列表或所属派系信息拼成描述文本写入s2。"
+  ],
+  "troop_write_family_relations_to_s1": [
+    "# troop_write_family_relations_to_s1：清空字符串s1（家庭关系文本的占位实现，暂无实际内容）。"
+  ],
+  "troop_get_family_relation_to_troop": [
+    "# troop_get_family_relation_to_troop：根据父母、配偶、监护人及姻亲关系判断两角色亲属称谓写入s11，并返回关系分reg0。"
+  ],
+  "collect_friendly_parties": [
+    "# collect_friendly_parties：将主队附属队伍与友军集结到集合队伍供遭遇战计算使用。"
+  ],
+  "encounter_calculate_fit": [
+    "# encounter_calculate_fit：统计主队、友军与敌军可参战人数，写入$g_friend_fit_for_battle与$g_enemy_fit_for_battle。"
+  ],
+  "encounter_init_variables": [
+    "# encounter_init_variables：遭遇战初始化：重置战斗结果与状态全局，备份双方队伍并计算起始战力与贡献比例。"
+  ],
+  "calculate_renown_value": [
+    "# calculate_renown_value：按敌我战力比计算本场战斗声望价值存入$battle_renown_value并显示提示。"
+  ],
+  "cf_get_first_agent_with_troop_id": [
+    "# cf_get_first_agent_with_troop_id：条件查找战场上第一个兵种ID为指定值的agent返回reg0，找到则为真。"
+  ],
+  "cf_team_get_average_position_of_agents_with_type_to_pos1": [
+    "# cf_team_get_average_position_of_agents_with_type_to_pos1：条件计算指定队伍某分队（9为全部）存活士兵平均位置写入pos1，至少两人有效。"
+  ],
+  "cf_turn_windmill_fans": [
+    "# cf_turn_windmill_fans：递归旋转场景中所有风车叶片实例的动画，使其持续转动。"
+  ],
+  "print_party_members": [
+    "# print_party_members：把队伍中的英雄名字用“和”或逗号连接后写入s51，无人时写无。"
+  ],
+  "round_value": [
+    "# round_value：按数值大小分段四舍五入到5、50或100的近似值并返回reg0。"
+  ],
+  "change_banners_and_chest": [
+    "# change_banners_and_chest：根据据点领主替换场景中的旗帜，并将非玩家领主的玩家箱子替换为锁定状态。"
+  ],
+  "remove_siege_objects": [
+    "# remove_siege_objects：恢复被摧毁的城墙道具，并移除云梯、攻城塔、投石机等攻城器械的场景道具。"
+  ],
+  "describe_relation_to_s63": [
+    "# describe_relation_to_s63：将关系值分段映射为对应的关系描述文本写入s63。"
+  ],
+  "describe_center_relation_to_s3": [
+    "# describe_center_relation_to_s3：将据点关系值分段映射为对应的据点关系描述文本写入s3。"
+  ],
+  "center_ambiance_sounds": [
+    "# center_ambiance_sounds：根据当前据点类型和昼夜随机播放村庄或城镇的环境音效。"
+  ],
+  "center_set_walker_to_type": [
+    "# center_set_walker_to_type：设置据点某行人的类型与兵种、随机DNA；间谍类型时复制文化模板装备并随机替换物品。"
+  ],
+  "cf_center_get_free_walker": [
+    "# cf_center_get_free_walker：条件检查据点是否存在空闲行人槽位，若有则随机返回一个槽位索引reg0。"
+  ],
+  "center_remove_walker_type_from_walkers": [
+    "# center_remove_walker_type_from_walkers：将据点内所有指定类型的行人槽位重置为空闲。"
+  ],
+  "init_town_walkers": [
+    "# init_town_walkers：白昼进入城镇时按据点类型、繁荣度与行人类型计算并设置各入口的访客兵种和数量。"
+  ],
+  "cf_enter_center_location_bandit_check": [
+    "# cf_enter_center_location_bandit_check：条件检查是否在夜间进入有盗贼的据点，若是则布置盗贼伏兵、设陷阱并进入战斗场景。"
+  ],
+  "init_town_agent": [
+    "# init_town_agent：按城镇agent的兵种身份设置其站姿动画与动画进度。"
+  ],
+  "init_town_walker_agents": [
+    "# init_town_walker_agents：为城镇行人agent匹配附近入口点作为目标槽位，并设置其移动目的地。"
+  ],
+  "agent_get_town_walker_details": [
+    "# agent_get_town_walker_details：根据agent入口编号读取所在据点的行人类型、DNA与索引，返回reg0到reg2。"
+  ],
+  "town_walker_occupation_string_to_s14": [
+    "# town_walker_occupation_string_to_s14：按行人类型与据点产物生成职业介绍对话文本写入s14，并补充高价交易城镇提示。"
+  ],
+  "tick_town_walkers": [
+    "# tick_town_walkers：周期性检查城镇行人是否接近目标入口，按概率为其重设新的目的地。"
+  ],
+  "set_town_walker_destination": [
+    "# set_town_walker_destination：随机挑选入口点作为行人的新目的地，设置目标槽位、scripted移动与速度。"
+  ],
+  "town_init_doors": [
+    "# town_init_doors：根据强制开关与昼夜状态，将场景中城门左右门扇动画旋开。"
+  ],
+  "siege_init_ai_and_belfry": [
+    "# siege_init_ai_and_belfry：初始化攻城战AI与攻城塔：收集攻城塔各部件实例存入场景槽位并重置移动与推塔状态。"
+  ],
+  "cf_siege_move_belfry": [
+    "# cf_siege_move_belfry：条件检查并推进攻城塔沿路点移动，按推塔人数计算移动时长并同步各部件动画。"
+  ],
+  "cf_siege_rotate_belfry_platform": [
+    "# cf_siege_rotate_belfry_platform：条件检查攻城塔到位后，旋转放下其攻城平台并更新到位状态。"
+  ],
+  "cf_siege_assign_men_to_belfry": [
+    "# cf_siege_assign_men_to_belfry：条件为攻城塔分配并引导士兵占据六个推塔位，到位后解除脚本模式并按弹药重新分队。"
+  ],
+  "siege_move_archers_to_archer_positions": [
+    "# siege_move_archers_to_archer_positions：守城弓兵按脚本移动到随机箭塔入口点，到达后解除脚本模式并标记为非增援。"
+  ],
+  "store_movement_order_name_to_s1": [
+    "# store_movement_order_name_to_s1：将队伍的移动命令代码转换为英文名称写入s1。"
+  ],
+  "store_riding_order_name_to_s1": [
+    "# store_riding_order_name_to_s1：将队伍的骑乘命令代码转换为英文名称写入s1。"
+  ],
+  "store_weapon_usage_order_name_to_s1": [
+    "# store_weapon_usage_order_name_to_s1：将队伍的武器使用与停火命令代码转换为英文名称写入s1。"
+  ],
+  "team_give_order_from_order_panel": [
+    "# team_give_order_from_order_panel：把命令面板选择的命令下发给所有已勾选编队，命令0时同时设定各编队目标位置。"
+  ],
+  "update_order_panel": [
+    "# update_order_panel：刷新战斗命令面板中各国编队的移动、骑乘、武器文本并垂直排布按钮。"
+  ],
+  "update_agent_position_on_map": [
+    "# update_agent_position_on_map：在战场小地图上更新每个士兵标记的显隐、颜色、朝向与位置，并标记选中FieldAI小组。"
+  ],
+  "convert_3d_pos_to_map_pos": [
+    "# convert_3d_pos_to_map_pos：将场景三维坐标按小地图比例换算为叠加层坐标写入pos0。"
+  ],
+  "update_order_flags_on_map": [
+    "# update_order_flags_on_map：在小地图上显示或隐藏步、弓、骑的移动命令旗标位置，FieldAI接管时隐藏。"
+  ],
+  "update_order_panel_checked_classes": [
+    "# update_order_panel_checked_classes：同步命令面板各编队勾选框与选中状态，依据是否有兵及是否监听命令设置。"
+  ],
+  "update_order_panel_statistics_and_map": [
+    "# update_order_panel_statistics_and_map：刷新战场各兵种与双方就绪、受伤、逃跑、阵亡统计，更新小地图士兵标记与命令旗。"
+  ],
+  "set_town_picture": [
+    "# set_town_picture：根据据点所属派系阵营与据点类型设置进入城镇、村庄或城堡时的背景图。"
+  ],
+  "consume_food": [
+    "# consume_food：消耗玩家背包中指定数量的食物，跳过标记物品并按槽位扣除数量。"
+  ],
+  "calculate_troop_score_for_center": [
+    "# calculate_troop_score_for_center：根据持有据点权重、声望、随机因子与玩家关系计算领主竞逐据点的得分。"
+  ],
+  "assign_lords_to_empty_centers": [
+    "# assign_lords_to_empty_centers：为各派系按得分把空置据点分配给无封地领主，并处理玩家保留据点与村庄归属。"
+  ],
+  "create_village_farmer_party": [
+    "# create_village_farmer_party：在村庄对应的市场城镇生成农夫商队队伍，并同步派系、目的与价格槽位。"
+  ],
+  "do_party_center_trade": [
+    "# do_party_center_trade：按交易比例让队伍与据点相互影响各商品价格，返回本次交易量reg0。"
+  ],
+  "player_join_faction": [
+    "# player_join_faction：玩家加入或效忠某派系：设置玩家王国、调整各国关系、转移玩家领地、中止敌对任务并清理被囚英雄与更新笔记"
+  ],
+  "player_leave_faction": [
+    "# player_leave_faction：玩家离开当前王国：按参数决定是否没收领地、调整与各国关系及配偶归属、清理职位并更新笔记"
+  ],
+  "deactivate_player_faction": [
+    "# deactivate_player_faction：停用玩家自立派系：清空玩家王国与誓言相关全局、收回大臣、设置初始军衔并弹出通知菜单"
+  ],
+  "activate_player_faction": [
+    "# activate_player_faction：激活玩家自立派系并指定领袖：设置派系状态名称、与旧主宣战并记录背弃誓言、转移配偶与领地"
+  ],
+  "agent_reassign_team": [
+    "# agent_reassign_team：战场回调：将非玩家队伍的人类友军按条件改换到玩家阵营队伍，避免友军队伍控制冲突"
+  ],
+  "start_quest": [
+    "# start_quest：启动任务通用入口：记录给予者与日期、添加任务笔记和限时提示、设置重复间隔并更新报告军队任务笔记"
+  ],
+  "conclude_quest": [
+    "# conclude_quest：将任务置为已结束待交付状态，并写入找给予者交任务的任务笔记"
+  ],
+  "succeed_quest": [
+    "# succeed_quest：标记任务成功完成，并添加提示找给予者领取奖励的任务笔记"
+  ],
+  "fail_quest": [
+    "# fail_quest：标记任务失败，并添加提示向给予者解释情况的任务笔记"
+  ],
+  "report_quest_troop_positions": [
+    "# report_quest_troop_positions：查询指定部队位置并写入任务笔记指定索引，同时更新该角色的位置笔记"
+  ],
+  "end_quest": [
+    "# end_quest：结束并完成任务：清空各任务笔记、累计完成任务数、标记完成并重置商人任务报价状态"
+  ],
+  "cancel_quest": [
+    "# cancel_quest：取消任务：清空任务笔记、取消任务并重置商人任务相关全局变量"
+  ],
+  "update_village_market_towns": [
+    "# update_village_market_towns：为每个村庄计算同阵营或友好阵营的最近城镇，并写入村庄市场城镇槽位"
+  ],
+  "update_mercenary_units_of_towns": [
+    "# update_mercenary_units_of_towns：刷新城镇可招募佣兵：随机选择江湖好汉或雇佣兵模板与数量，非汉朝城镇改用原阵营一级兵种"
+  ],
+  "update_volunteer_troops_in_village": [
+    "# update_volunteer_troops_in_village：按村庄玩家关系与城镇文化决定志愿者兵种升级层级与数量，并写入志愿者槽位"
+  ],
+  "update_npc_volunteer_troops_in_village": [
+    "# update_npc_volunteer_troops_in_village：按村庄文化随机升级并计算 NPC 村庄志愿者兵种类型与数量，写入 NPC 志愿者槽位"
+  ],
+  "update_companion_candidates_in_taverns": [
+    "# update_companion_candidates_in_taverns：把符合条件的盟友英雄随机安置到各大城镇酒馆，并清理其当前地点槽位"
+  ],
+  "update_ransom_brokers": [
+    "# update_ransom_brokers：重置各城镇赎金经纪人槽位并随机分配，固定城市安置奴隶商人拉蒙"
+  ],
+  "update_tavern_travellers": [
+    "# update_tavern_travellers：重置城镇酒馆旅行者槽位，随机分配旅行者并选择其提供情报的其他活跃派系"
+  ],
+  "update_villages_infested_by_bandits": [
+    "# update_villages_infested_by_bandits：更新村庄被匪徒盘踞状态：推进相关任务计数或随机生成匪患并降低繁荣度"
+  ],
+  "update_booksellers": [
+    "# update_booksellers：重置城镇书店老板槽位并随机分配，刷新其出售的随机书籍物品"
+  ],
+  "update_tavern_minstrels": [
+    "# update_tavern_minstrels：清空并随机分配各大城镇酒馆吟游诗人的所在城镇槽位"
+  ],
+  "update_other_taverngoers": [
+    "# update_other_taverngoers：随机安置角斗赞助人与好斗醉汉到城镇，并写入其当前城镇槽位"
+  ],
+  "update_faction_notes": [
+    "# update_faction_notes：根据派系状态设置派系笔记是否可用，已灭或玩家初始派系隐藏笔记"
+  ],
+  "update_faction_political_notes": [
+    "# update_faction_political_notes：评估派系稳定度并添加包含领主不满与动荡信息的派系政治笔记"
+  ],
+  "update_faction_traveler_notes": [
+    "# update_faction_traveler_notes：统计派系所有队伍总兵力并添加旅行者情报笔记"
+  ],
+  "update_troop_notes": [
+    "# update_troop_notes：空脚本占位，默认不执行任何角色笔记更新逻辑"
+  ],
+  "update_troop_location_notes": [
+    "# update_troop_location_notes：根据是否亲见或听闻，将角色最后已知位置写入角色位置笔记"
+  ],
+  "update_troop_location_notes_prisoned": [
+    "# update_troop_location_notes_prisoned：将角色被某阵营俘虏的状态写入角色位置笔记"
+  ],
+  "update_troop_political_notes": [
+    "# update_troop_political_notes：计算角色与领主关系、对手、家族等政治信息并写入政治笔记，含作弊模式详情"
+  ],
+  "update_center_notes": [
+    "# update_center_notes：空脚本占位，默认不执行任何据点笔记更新逻辑"
+  ],
+  "update_center_recon_notes": [
+    "# update_center_recon_notes：为城镇或城堡写入侦察笔记：守军人数与粮草可支撑天数"
+  ],
+  "update_all_notes": [
+    "# update_all_notes：遍历刷新角色、据点与活跃派系的百科笔记，跳过未启用或已灭阵营"
+  ],
+  "agent_troop_get_banner_mesh": [
+    "# agent_troop_get_banner_mesh：根据战场代理、角色、队伍、阵营或玩家旗号决定返回的旗帜网格，结果写入 reg0"
+  ],
+  "shield_item_set_banner": [
+    "# shield_item_set_banner：获取角色或代理的旗帜网格并设置到物品悬浮表材质上"
+  ],
+  "troop_agent_set_banner": [
+    "# troop_agent_set_banner：获取角色或代理的旗帜网格并设置到代理旗帜表材质上"
+  ],
+  "add_troop_to_cur_tableau": [
+    "# add_troop_to_cur_tableau：在展示场景中添加角色模型及其自定义旗帜，并设置相机与光照"
+  ],
+  "add_troop_to_cur_tableau_for_character": [
+    "# add_troop_to_cur_tableau_for_character：为角色属性界面布置角色模型、相机角度和太阳光"
+  ],
+  "add_troop_to_cur_tableau_for_inventory": [
+    "# add_troop_to_cur_tableau_for_inventory：为物品界面按角色编号旋转角度布置模型、相机与光照"
+  ],
+  "add_troop_to_cur_tableau_for_profile": [
+    "# add_troop_to_cur_tableau_for_profile：为个人资料界面添加角色模型、玩家旗帜、相机与光照"
+  ],
+  "add_troop_to_cur_tableau_for_retirement": [
+    "# add_troop_to_cur_tableau_for_retirement：按背景编号为退休或结局场景添加玩家模型、服装覆盖、姿势与相机光照"
+  ],
+  "add_troop_to_cur_tableau_for_party": [
+    "# add_troop_to_cur_tableau_for_party：为部队界面添加角色可能的骑马模型、相机与光照，支持变体覆盖标志"
+  ],
+  "get_prosperity_text_to_s50": [
+    "# get_prosperity_text_to_s50：把据点繁荣度分级为很穷、贫穷、一般、富有、很富有并写入 s50"
+  ],
+  "spawn_bandits": [
+    "# spawn_bandits：定期生成各类匪徒、掠夺者、逃兵及匪窝，按天数控制数量上限并清理靠近城镇或地形不符的匪窝"
+  ],
+  "count_mission_casualties_from_agents": [
+    "# count_mission_casualties_from_agents：任务结束后统计战场伤亡与溃逃：记录击杀数、伤亡队伍、溃逃人数并更新相关全局与槽位"
+  ],
+  "get_max_skill_of_player_party": [
+    "# get_max_skill_of_player_party：返回玩家队伍指定技能等级及未受伤英雄中技能最高者"
+  ],
+  "upgrade_hero_party": [
+    "# upgrade_hero_party：让指定队伍按给定经验值尝试升级兵种"
+  ],
+  "get_improvement_details": [
+    "# get_improvement_details：返回村庄改良设施的名称、说明与造价，涵盖庄园、磨坊、望塔、学校、驿站、监狱塔"
+  ],
+  "cf_troop_agent_is_alive": [
+    "# cf_troop_agent_is_alive：条件脚本：检查场景中是否存在指定兵种 ID 的存活代理，为真表示至少有一名存活"
+  ],
+  "cf_village_recruit_volunteers_cond": [
+    "# cf_village_recruit_volunteers_cond：条件脚本：检查当前村庄是否可招募志愿者，含村庄状态、关系、兵种库存与队伍容量"
+  ],
+  "village_recruit_volunteers_recruit": [
+    "# village_recruit_volunteers_recruit：从当前村庄招募志愿者：按队伍空位与金钱上限计算数量，扣钱并入队"
+  ],
+  "get_troop_item_amount": [
+    "# get_troop_item_amount：统计并返回指定角色物品栏中某物品的数量"
+  ],
+  "get_name_from_dna_to_s50": [
+    "# get_name_from_dna_to_s50：由数值 DNA 按名称与姓氏表取模生成姓名并写入 s50"
+  ],
+  "change_center_prosperity": [
+    "# change_center_prosperity：调整据点繁荣度并限制在 0 到 100，跨档时提示领主并更新笔记，同时累计全局增减统计"
+  ],
+  "get_center_ideal_prosperity": [
+    "# get_center_ideal_prosperity：按据点物资供应与鱼塘计算理想繁荣度并返回"
+  ],
+  "good_price_affects_good_production": [
+    "# good_price_affects_good_production：根据据点商品价格与投入系数调整商品产量并返回"
+  ],
+  "get_poorest_village_of_faction": [
+    "# get_poorest_village_of_faction：返回指定派系繁荣度最低的村庄"
+  ],
+  "troop_add_gold": [
+    "# troop_add_gold：给指定角色加钱，若为玩家则播放收钱音效"
+  ],
+  "initialize_npcs": [
+    "# initialize_npcs：初始化 NPC 道德、冲突、家乡、争论等槽位及对话字符串映射，并设置领主与王位宣称者默认数据"
+  ],
+  "objectionable_action": [
+    "# objectionable_action：针对玩家不当行为按 NPC 道德类型与状态累计不满惩罚，并选出最不满的 NPC 触发抱怨"
+  ],
+  "post_battle_personality_clash_check": [
+    "# post_battle_personality_clash_check：战后检查队内未受伤同伴的性格冲突或契合，设置全局并触发地图对话"
+  ],
+  "event_player_defeated_enemy_party": [
+    "# event_player_defeated_enemy_party：玩家击败敌方队伍的回调：推进劫掠商队挑起战争任务的进度并可能宣战成功"
+  ],
+  "event_player_captured_as_prisoner": [
+    "# event_player_captured_as_prisoner：玩家被俘回调：使劫掠商队任务失败，解除追击玩家的领主 AI 并处理被征召部队"
+  ],
+  "npc_morale": [
+    "# npc_morale：计算并返回同伴士气，综合队伍士气、道德与冲突惩罚和加成，设置显示字符串与回归值"
+  ],
+  "retire_companion": [
+    "# retire_companion：让指定同伴离队退休，清除士气惩罚、记录返回声望并标记退休状态"
+  ],
+  "reduce_companion_morale_for_clash": [
+    "# reduce_companion_morale_for_clash：根据冲突状态给冲突双方同伴增加性格冲突不满惩罚"
+  ],
+  "calculate_ransom_amount_for_troop": [
+    "# calculate_ransom_amount_for_troop：根据角色身份、家族领地权重与声望计算其赎金金额并返回"
+  ],
+  "offer_ransom_amount_to_player_for_prisoners_in_party": [
+    "# offer_ransom_amount_to_player_for_prisoners_in_party：随机检查队伍中的贵族俘虏是否由敌国赎买，触发时跳转赎金报价菜单"
+  ],
+  "event_hero_taken_prisoner_by_player": [
+    "# event_hero_taken_prisoner_by_player：玩家俘获英雄的回调：更新谈判任务并刷新该英雄的位置笔记"
+  ],
+  "cf_check_hero_can_escape_from_player": [
+    "# cf_check_hero_can_escape_from_player：条件脚本：判断被玩家关押的英雄能否逃跑，含任务锁定、强盗首领规则与概率判定"
+  ],
+  "cf_party_remove_random_regular_troop": [
+    "# cf_party_remove_random_regular_troop：条件脚本：若队伍中有普通兵则随机移除一名并返回其 ID，否则返回 -1"
+  ],
+  "place_player_banner_near_inventory": [
+    "# place_player_banner_near_inventory：在物品栏场景中把玩家旗帜和旗杆放到玩家面前，无旗时移至地下隐藏"
+  ],
+  "place_player_banner_near_inventory_bms": [
+    "# place_player_banner_near_inventory_bms：将场景中默认旗帜道具替换为玩家的旗号道具"
+  ],
+  "stay_captive_for_hours": [
+    "# stay_captive_for_hours：让玩家被动休整指定小时数并推进自动检查时间点"
+  ],
+  "set_parties_around_player_ignore_player": [
+    "# set_parties_around_player_ignore_player：让玩家指定半径内的活跃队伍在一段时间内忽略玩家"
+  ],
+  "randomly_make_prisoner_heroes_escape_from_party": [
+    "# randomly_make_prisoner_heroes_escape_from_party：按概率让队伍中非任务目标的被俘领主越狱，并提示消息"
+  ],
+  "fill_tournament_participants_troop": [
+    "# fill_tournament_participants_troop：填充竞技大会参赛者：加入玩家队伍英雄、城镇驻军、钟离及 VIP 武者，再补随机战士至 64 人"
+  ],
+  "get_num_tournament_participants": [
+    "# get_num_tournament_participants：统计并返回当前竞技大会参赛者数量"
+  ],
+  "get_random_tournament_participant": [
+    "# get_random_tournament_participant：随机抽取并移除一名参赛者，返回其角色 ID"
+  ],
+  "add_tournament_participant": [
+    "# add_tournament_participant：将指定角色加入竞技大会参赛者列表的首个空位"
+  ],
+  "get_random_tournament_team_amount_and_size": [
+    "# get_random_tournament_team_amount_and_size：按参赛人数与城镇限制随机返回竞技大会分队数量与每队人数"
+  ],
+  "get_troop_priority_point_for_tournament": [
+    "# get_troop_priority_point_for_tournament：计算角色在竞技大会中的优先级分值，含玩家、英雄、领主与等级加成，返回 reg0"
+  ],
+  "sort_tournament_participant_troops": [
+    "# sort_tournament_participant_troops：按竞技大会优先级分值对参赛者槽位降序排序"
+  ],
+  "remove_tournament_participants_randomly": [
+    "# remove_tournament_participants_randomly：按等级越低权重越高的方式随机淘汰指定数量的参赛者"
+  ],
+  "end_tournament_fight": [
+    "# end_tournament_fight：竞技比赛结束结算：淘汰一半参赛者、按队伍胜负与击杀等选晋级者并返回城镇竞技菜单"
+  ],
+  "get_win_amount_for_tournament_bet": [
+    "# get_win_amount_for_tournament_bet：按当前竞技阶段和赔率计算下注回报百分比并返回"
+  ],
+  "tournament_place_bet": [
+    "# tournament_place_bet：记录玩家下注金额与可赢净额、扣除金币并保存下注阶段"
+  ],
+  "calculate_amount_of_cattle_can_be_stolen": [
+    "# calculate_amount_of_cattle_can_be_stolen：按队伍最高掠夺技能与可战人数计算可偷牛数量并返回，受村庄上限限制"
+  ],
+  "draw_banner_to_region": [
+    "# draw_banner_to_region：在展示画布中按参数绘制自定义旗帜背景与最多四面纹章"
+  ],
+  "get_troop_custom_banner_num_positionings": [
+    "# get_troop_custom_banner_num_positionings：根据角色自定义旗帜纹章数量返回可选布局数"
+  ],
+  "get_custom_banner_charge_type_position_scale_color": [
+    "# get_custom_banner_charge_type_position_scale_color：按纹章数量与布局设置四面纹章的位置、缩放及颜色回归值"
+  ],
+  "get_random_custom_banner": [
+    "# get_random_custom_banner：为角色随机生成自定义旗帜：纹章数量、可见配色、纹章类型与颜色、旗形和布局"
+  ],
+  "get_custom_banner_color_from_index": [
+    "# get_custom_banner_color_from_index：由调色板索引与亮度档生成 ARGB 颜色值并返回"
+  ],
+  "cf_check_color_visibility": [
+    "# cf_check_color_visibility：条件脚本：检查两种颜色 RGB 最大通道差是否不小于 64，为真表示可区分"
+  ],
+  "get_next_active_kingdom": [
+    "# get_next_active_kingdom：从指定派系起循环查找下一个处于活跃状态的王国并返回"
+  ],
+  "remove_cattles_if_herd_is_close_to_party": [
+    "# remove_cattles_if_herd_is_close_to_party：移除目标队伍附近牛群中所需数量的牛，目标为村庄则增加存栏并提示"
+  ],
+  "get_rumor_to_s61": [
+    "# get_rumor_to_s61：按种子与当前时间生成比赛、领主八卦或商品价格传闻写入 s61，成功返回 1"
+  ],
+  "lord_comment_to_s43": [
+    "# lord_comment_to_s43：根据领主声望类型与基数把对应评论字符串写入 s43 并返回索引"
+  ],
+  "add_log_entry": [
+    "# add_log_entry：向世界事件日志追加记录，含类型、时间、行为者、据点、角色与派系，并标记在场英雄"
+  ],
+  "get_relevant_comment_for_log_entry": [
+    "# get_relevant_comment_for_log_entry：根据事件日志类型及对话领主的性格、关系与声望，匹配评论、应答、权重和关系变化并返回"
+  ],
+  "get_relevant_comment_to_s42": [
+    "# get_relevant_comment_to_s42：遍历未读日志，按权重与时间衰减选择最相关评论写入 s42 并返回是否找到"
+  ],
+  "merchant_road_info_to_s42": [
+    "# merchant_road_info_to_s42：根据日志汇总据点的商路袭击与贸易情报，写入 s42、s32、s47 并返回最近袭击者与路线信息"
+  ],
+  "get_manhunt_information_to_s15": [
+    "# get_manhunt_information_to_s15：查询日志中观察者对任务目标匪徒队伍的最近目击，生成追捕情报写入 s15"
+  ],
+  "rebellion_arguments": [
+    "# rebellion_arguments：按领主性格与论点类型计算叛乱劝说论点的吸引力与说服强度，写入 s14、s15 并返回数值"
+  ],
+  "get_culture_with_party_faction_for_music": [
+    "# get_culture_with_party_faction_for_music：根据队伍所属派系（玩家派系取玩家王国、据点取原始文化）确定音乐文化并转交派系文化查询"
+  ],
+  "get_culture_with_faction_for_music": [
+    "# get_culture_with_faction_for_music：将各王国、土匪与玩家派系映射为音乐文化编号并返回"
+  ],
+  "music_set_situation_with_culture": [
+    "# music_set_situation_with_culture：根据音乐情境位标志与遭遇方、玩家队伍、最近城镇或多人阵营确定文化，设置音乐情境与文化，512情境时播放酒馆曲目。"
+  ],
+  "combat_music_set_situation_with_culture": [
+    "# combat_music_set_situation_with_culture：统计战斗中双方存活人类单位的等级战力，若敌方不弱于友方加成的1.33倍则用4096情境，调用音乐脚本设置战斗音乐。"
+  ],
+  "play_victorious_sound": [
+    "# play_victorious_sound：调用音乐情境脚本以8388608标志播放胜利音效。"
+  ],
+  "set_items_for_tournament": [
+    "# set_items_for_tournament：按传入的马匹概率、各武器权重及护甲/头盔基物品，为竞技场32个参赛槽位随机生成坐骑、武器、盾牌和阵营护甲装备。"
+  ],
+  "custom_battle_end": [
+    "# custom_battle_end：自定义战斗结算：统计玩家队与敌方队阵亡人数并写入全局变量。"
+  ],
+  "remove_troop_from_prison": [
+    "# remove_troop_from_prison：将指定士兵的囚禁方槽位清为-1，并在未禁用取消任务时取消以该人为目标的营救或送信任务。"
+  ],
+  "debug_variables": [
+    "# debug_variables：仅读取两个参数并空操作，调试用占位脚本。"
+  ],
+  "troop_describes_troop_to_s15": [
+    "# troop_describes_troop_to_s15：把目标士兵的名字或对你、我自己、亲属、朋友等称谓写入s15，供对话中描述人物。"
+  ],
+  "troop_describes_quarrel_with_troop_to_s14": [
+    "# troop_describes_quarrel_with_troop_to_s14：将两领主的争吵描述写入s14；若一方为当前对话对象则调用不兼容测试生成专属台词，否则使用通用争吵文本。"
+  ],
+  "cf_test_lord_incompatibility_to_s17": [
+    "# cf_test_lord_incompatibility_to_s17：按双方领主声望类型与亲属关系计算不兼容分数并生成s17台词，条件成立表示分值非零，同时准备s18称呼。"
+  ],
+  "troop_get_romantic_chemistry_with_troop": [
+    "# troop_get_romantic_chemistry_with_troop：基于双方士兵ID、全局浪漫吸引种子与魅力属性计算恋爱化学反应值并返回reg0。"
+  ],
+  "cf_troop_get_romantic_attraction_to_troop": [
+    "# cf_troop_get_romantic_attraction_to_troop：检查贵妇与男性求爱者性别匹配，真值时综合化学值、声望和不兼容惩罚按女方声望类型加权计算吸引力分数返回reg0。"
+  ],
+  "cf_random_political_event": [
+    "# cf_random_political_event：随机抽两名领主推进政治事件：处理同阵营和解、争端求见、新对手生成、跨阵营拉拢改换阵营，并更新关系与统计。"
+  ],
+  "evaluate_realm_stability": [
+    "# evaluate_realm_stability：统计阵营领主政治态度，将不满与不安领主占比折算为不稳定度写入slot_faction_instability并返回百分比。"
+  ],
+  "battle_political_consequences": [
+    "# battle_political_consequences：处理战斗政治后果：记录商队农民遇袭，给胜方同阵营领主加关系，令败方领主对统帅和胜者降关系并累计战争伤害。"
+  ],
+  "faction_inflict_war_damage_on_faction": [
+    "# faction_inflict_war_damage_on_faction：累加攻方对守方阵营的战争伤害槽位，据此提高守方统帅、降低攻方统帅的争议度。"
+  ],
+  "calculate_troop_political_factors_for_liege": [
+    "# calculate_troop_political_factors_for_liege：计算领主效忠某君主时的政治得分：综合领地安全、人脉关系、叛乱论点与说服、改换阵营惩罚，返回总分。"
+  ],
+  "cf_troop_can_intrigue": [
+    "# cf_troop_can_intrigue：检查领主队伍活跃、未在战斗、未被俘且附近无同阵营其他领主，满足时返回真表示可进行密谋。"
+  ],
+  "troop_change_relation_with_troop": [
+    "# troop_change_relation_with_troop：修改两领主或玩家间关系并双向写入槽位，关系大降时增加争议度，并累计调试统计。"
+  ],
+  "troop_get_relation_with_troop": [
+    "# troop_get_relation_with_troop：读取两士兵关系值，玩家走玩家关系接口，否则读对方ID对应槽位，钳制在-100到100后返回reg0。"
+  ],
+  "appoint_faction_marshall": [
+    "# appoint_faction_marshall：任命阵营元帅：更新阵营槽位与双方队伍元帅标记，并按新元帅与诸领主关系调整关系、触发抗议日志。"
+  ],
+  "center_get_item_consumption": [
+    "# center_get_item_consumption：空脚本，未实现任何逻辑。"
+  ],
+  "locate_player_minister": [
+    "# locate_player_minister：在玩家支持者阵营城镇中选择无领主的中心作为玩家大臣所在地，更新槽位并在变更时提示。"
+  ],
+  "lord_get_home_center": [
+    "# lord_get_home_center：依次查领主拥有的中心、附属村庄绑定城镇、玩家宫廷、派系领袖家乡或阵营任意中心作为家乡，返回reg0。"
+  ],
+  "get_kingdom_lady_social_determinants": [
+    "# get_kingdom_lady_social_determinants：为贵妇确定社会依托人物与所在中心，综合宴会状态、玩家婚姻和亲属关系评分，返回依托人物reg0与中心reg1。"
+  ],
+  "age_troop_one_year": [
+    "# age_troop_one_year：将士兵年龄与外貌年龄增长一岁，45岁后按概率降低力量或敏捷，并更新年龄槽位与模型年龄。"
+  ],
+  "add_lady_items": [
+    "# add_lady_items：为贵妇装备物品，并按声望类型与随机结果可能添加特定女性服装后重新装备。"
+  ],
+  "init_troop_age": [
+    "# init_troop_age：按目标年龄初始化士兵年龄槽位（上限15岁起算），并通过反复调用增龄脚本推进外貌年龄。"
+  ],
+  "assign_troop_love_interests": [
+    "# assign_troop_love_interests：为领主随机挑选同阵营、未婚、无亲属关系且关系为0的贵妇填入三个爱慕对象槽位。"
+  ],
+  "faction_conclude_feast": [
+    "# faction_conclude_feast：结束阵营宴会：清除锦标赛标记，处理已订婚女性婚嫁，按宴会评分给主人声望并提升在场领主关系。"
+  ],
+  "lady_evaluate_troop_as_suitor": [
+    "# lady_evaluate_troop_as_suitor：从贵妇角度评价求爱者：综合恋爱化学值、受声望加权的求爱者声望及不兼容惩罚返回总分reg0。"
+  ],
+  "courtship_event_troop_court_lady": [
+    "# courtship_event_troop_court_lady：求爱事件：处理求爱者与贵妇前任或情敌冲突，按评价增长关系，并依关系阈值触发订婚、私奔、拒绝或决裂。"
+  ],
+  "courtship_event_lady_break_relation_with_suitor": [
+    "# courtship_event_lady_break_relation_with_suitor：解除求爱者与贵妇关系：清空其爱慕对象槽位、重新分配并清除双方订婚状态。"
+  ],
+  "courtship_event_bride_marry_groom": [
+    "# courtship_event_bride_marry_groom：执行婚礼：记录日志、结为配偶、清理其他追求者与订婚，调整亲属关系、玩家统治权、任务和阵营，并播放婚礼过场。"
+  ],
+  "npc_decision_checklist_party_ai": [
+    "# npc_decision_checklist_party_ai：领主队伍AI决策清单：按兵力、围城、元帅命令、社交活动、俘虏比例、防御弱点、掠夺、求爱、边境等条件选择新AI状态与目标并填写对话理由。"
+  ],
+  "npc_decision_checklist_troop_follow_or_not": [
+    "# npc_decision_checklist_troop_follow_or_not：判断领主是否跟随元帅出征：依据元帅有无、阵营战役状态、双方关系、性格阈值、战役时长、距离与玩家AI缩减返回reg0。"
+  ],
+  "find_total_prosperity_score": [
+    "# find_total_prosperity_score：计算中心繁荣度分数：城镇按繁荣归一化乘15并累加下辖村庄分数，村庄按5计，最终除以10返回reg0。"
+  ],
+  "calculate_center_assailability_score": [
+    "# calculate_center_assailability_score：评估敌方中心可攻击性：综合守军与援军强度比、距离与繁荣、进攻准备度、刚攻击目标限制和玩家阵营扩张修正，返回分数与强度比。"
+  ],
+  "find_center_to_defend": [
+    "# find_center_to_defend：为阵营挑选最需防守的中心：扫描本方被围或被劫村庄的威胁等级、繁荣与元帅距离，计算防御分并返回最佳中心、分数和敌军强度。"
+  ],
+  "npc_decision_checklist_peace_or_war": [
+    "# npc_decision_checklist_peace_or_war：评估两阵营和战意向：综合实力对比、外交关系与伤害、领袖关系、可收复领土、第三方战争等条件输出决议等级与理由。"
+  ],
+  "npc_decision_checklist_male_guardian_assess_suitor": [
+    "# npc_decision_checklist_male_guardian_assess_suitor：男性监护人评估求爱者：按求爱者声望、与家族和阵营关系、竞争者存在与否返回评估结果与对应台词。"
+  ],
+  "npc_decision_checklist_marry_female_pc": [
+    "# npc_decision_checklist_marry_female_pc：男领主评估是否迎娶女玩家：依据订婚、双方关系、恋爱化学值、女方财产、阵营、情敌及领袖态度返回决议和台词。"
+  ],
+  "courtship_poem_reactions": [
+    "# courtship_poem_reactions：按贵妇声望类型与所选诗歌编号返回反应评分及s11台词，用于求爱对话。"
+  ],
+  "diplomacy_faction_get_diplomatic_status_with_faction": [
+    "# diplomacy_faction_get_diplomatic_status_with_faction：查询两阵营外交状态：敌对返回-2，停战期返回1及天数，挑衅期返回-1及天数，否则0。"
+  ],
+  "faction_follows_controversial_policy": [
+    "# faction_follows_controversial_policy：应用争议政策影响：按政策编号调整玩家荣誉，并分别给两类性格领主降低或提升与领袖的关系并统计。"
+  ],
+  "internal_politics_rate_feast_to_s9": [
+    "# internal_politics_rate_feast_to_s9：统计宴会库存中食物、酒、香料、油的数量与种类，计算宴会评分写入s9描述文本，可选按人数消耗补给。"
+  ],
+  "faction_get_adjective_to_s10": [
+    "# faction_get_adjective_to_s10：将阵营转为其形容词写入s10：玩家支持者阵营为叛军，盗匪类阵营为匪徒，否则读取阵营形容词槽位。"
+  ],
+  "setup_tavern_attacker": [
+    "# setup_tavern_attacker：根据斗殴者或受雇刺客当前所在中心是否匹配，将对应角色放入指定酒馆访客槽位。"
+  ],
+  "activate_tavern_attackers": [
+    "# activate_tavern_attackers：开启队伍战斗模式，将逃犯、醉酒斗殴者或受雇刺客设为敌方队伍与最高攻击性，并记录主攻击者。"
+  ],
+  "deactivate_tavern_attackers": [
+    "# deactivate_tavern_attackers：结束队伍战斗模式，将上述酒馆攻击者改回队伍0并重置攻击性。"
+  ],
+  "activate_town_guard": [
+    "# activate_town_guard：开启城镇战斗模式：士兵类平民设为防守方并解除待机动作，城镇闲逛者与商人等设为另一队伍并清除脚本模式。"
+  ],
+  "cf_prisoner_offered_parole": [
+    "# cf_prisoner_offered_parole：检查俘虏是否符合假释条件：囚禁方为活跃城镇、双方性格及与镇长关系达标，但开头恒假条件使当前总返回假。"
+  ],
+  "neutral_behavior_in_fight": [
+    "# neutral_behavior_in_fight：控制战斗中非参战中立平民：远离交战或主角倒下时原地待命，否则寻找远离玩家的入口点逃离并缓存入口槽位。"
+  ],
+  "party_inflict_attrition": [
+    "# party_inflict_attrition：按百分比对队伍非英雄兵种随机扣减兵力，从原队伍移除并生成调试通知。"
+  ],
+  "add_rumor_string_to_troop_notes": [
+    "# add_rumor_string_to_troop_notes：把当前对话者所述传闻按日期格式化后追加到一或两位领主的传闻笔记槽位并提示。"
+  ],
+  "character_can_wed_character": [
+    "# character_can_wed_character：空脚本，未实现任何逻辑。"
+  ],
+  "troop_change_career": [
+    "# troop_change_career：空脚本，未实现任何逻辑。"
+  ],
+  "center_get_goods_availability": [
+    "# center_get_goods_availability：根据中心乡村或城市商品需求与各商品价格系数高出基准程度计算物资紧缺指数返回reg0。"
+  ],
+  "lord_find_alternative_faction": [
+    "# lord_find_alternative_faction：为领主寻找替代阵营：按阵营中心与领主数、与候选领袖关系、玩家阵营惩罚等评分选最佳阵营，并随机挑优势阵营及调整玩家王权。"
+  ],
+  "set_up_duel_with_troop": [
+    "# set_up_duel_with_troop：设置与指定士兵的决斗：记录目标、解锁成就并跳转到竞技场决斗菜单结束当前任务。"
+  ],
+  "test_player_for_career_and_marriage_incompatability": [
+    "# test_player_for_career_and_marriage_incompatability：空脚本，未实现任何逻辑。"
+  ],
+  "deduct_casualties_from_garrison": [
+    "# deduct_casualties_from_garrison：根据战场阵亡驻军兵种从遭遇队伍扣减成员；若该兵种不在队伍则按阵营槽位代扣。"
+  ],
+  "npc_decision_checklist_take_stand_on_issue": [
+    "# npc_decision_checklist_take_stand_on_issue：领主对阵营政治议题选边：对封地或元帅任命按声望、关系、曾夺取者、玩家身份与可用天数评分选出支持对象及理由。"
+  ],
+  "npc_decision_checklist_evaluate_faction_strategy": [
+    "# npc_decision_checklist_evaluate_faction_strategy：空脚本，未实现任何逻辑。"
+  ],
+  "process_player_enterprise": [
+    "# process_player_enterprise：计算玩家企业单次净收益：用产出数、本地成品与原料价格、输入数、维护费及次要原料成本返回利润和各明细。"
+  ],
+  "replace_scene_items_with_spawn_items_before_ms": [
+    "# replace_scene_items_with_spawn_items_before_ms：任务开始前扫描场景物品实例，记录位置到物品槽位并用空气道具替换，避免原生物品重复。"
+  ],
+  "replace_scene_items_with_spawn_items_after_ms": [
+    "# replace_scene_items_with_spawn_items_after_ms：任务开始后按记录的位置槽位逐个生成对应物品实例，与556配合延迟生成。"
+  ],
+  "cf_is_melee_weapon_for_tutorial": [
+    "# cf_is_melee_weapon_for_tutorial：检查传入物品是否为木棍或练习剑，是则返回真表示教程用近战武器。"
+  ],
+  "iterate_pointer_arrow": [
+    "# iterate_pointer_arrow：按任务时间更新场景指针箭头实例的位置与旋转，使其上下浮动并指向目标。"
+  ],
+  "find_center_to_attack_alt": [
+    "# find_center_to_attack_alt：遍历所有中心，开启封堵时先做相邻领土检查再调用敌方中心评估脚本，返回攻击评分最高的中心与分数。"
+  ],
+  "npc_decision_checklist_evaluate_enemy_center_for_attack": [
+    "# npc_decision_checklist_evaluate_enemy_center_for_attack：评估敌方中心是否值得进攻：排除友方、已围、已劫、性格不合、过远、守军过强等情况，结合距离与繁荣计算攻击分及原因。"
+  ],
+  "npc_decision_checklist_faction_ai_alt": [
+    "# npc_decision_checklist_faction_ai_alt：阵营AI决策：综合元帅强度、攻防目标评分、领主集结度与休整时间，输出新AI状态与目标到reg0/reg1。"
+  ],
+  "faction_last_reconnoitered_center": [
+    "# faction_last_reconnoitered_center：计算某阵营上次侦察该据点到现在的间隔小时数并返回reg0，同时返回记录时间戳reg1，未侦察时按1000计。"
+  ],
+  "reduce_exact_number_to_estimate": [
+    "# reduce_exact_number_to_estimate：把精确兵力数按500、1000、2000等阈值粗略取整为估算值输出到reg0，用于NPC对兵力规模的模糊估计。"
+  ],
+  "calculate_castle_prosperities_by_using_its_villages": [
+    "# calculate_castle_prosperities_by_using_its_villages：遍历各城堡统计其附属村庄数量与繁荣度，目前为占位实现：统一把城堡繁荣度槽设为50。"
+  ],
+  "initialize_tavern_variables": [
+    "# initialize_tavern_variables：重置酒馆冲突相关全局变量：主攻击者、拔武器标记、醉汉斗殴与刺客战斗、醉汉离开标记。"
+  ],
+  "prepare_alley_to_fight": [
+    "# prepare_alley_to_fight：准备城镇小巷战斗：重置小巷场景访客，放置玩家与强盗，设置任务mt_alley_fight并跳转场景。"
+  ],
+  "prepare_town_to_fight": [
+    "# prepare_town_to_fight：准备城镇守卫战斗任务：启动qst_save_town_from_bandits，填装访客与强盗/商人兵种，跳转到mt_town_fight任务。"
+  ],
+  "change_player_right_to_rule": [
+    "# change_player_right_to_rule：按参数增减玩家统治权变量$player_right_to_rule（限制在0~100）并显示获得或失去统治权的提示。"
+  ],
+  "indict_lord_for_treason": [
+    "# indict_lord_for_treason：以叛国罪审判领主：剥夺封地、按关系与家族亲疏影响领主对国王态度、改换阵营或流放并移除其部队。"
+  ],
+  "give_center_to_faction_while_maintaining_lord": [
+    "# give_center_to_faction_while_maintaining_lord：将据点转给新阵营同时保留原领主：记录前阵营、同步农民队伍，递归处理附属村庄并更新阵营与据点笔记。"
+  ],
+  "check_concilio_calradi_achievement": [
+    "# check_concilio_calradi_achievement：检查玩家作为自立阵营领袖是否拥有至少3名封臣，满足条件则解锁成就54。"
+  ],
+  "refresh_center_inventories": [
+    "# refresh_center_inventories：刷新城镇与中立据点商人库存：按繁荣度与产地计算商品概率，加入地方特产与特殊物品并补足商人金币。"
+  ],
+  "refresh_center_armories": [
+    "# refresh_center_armories：刷新各城盔甲商库存：按据点原阵营生成护甲并随机加入稀有与势力特色装备，确保容量并补足金币。"
+  ],
+  "refresh_center_weaponsmiths": [
+    "# refresh_center_weaponsmiths：刷新各城武器商库存：按据点原阵营生成武器并随机加入稀有装备与绊马索，确保容量并补足金币。"
+  ],
+  "refresh_center_stables": [
+    "# refresh_center_stables：刷新各城马商库存：按据点原阵营生成马匹，特定城镇概率追加驯鹿，并确保空间与补足金币。"
+  ],
+  "player_get_value_of_original_items": [
+    "# player_get_value_of_original_items：统计玩家代理原有未拾取装备与旧坐骑的物品价值累加到reg0并清理坐骑槽，用于重生时折算金钱。"
+  ],
+  "multiplayer_ccoop_prepare_spawn_wave": [
+    "# multiplayer_ccoop_prepare_spawn_wave：服务端准备合作模式下一波敌人：按在线玩家数与波次算规模、等级上限和首领波，随机选兵写入波次组槽并通知客户端。"
+  ],
+  "multiplayer_ccoop_calculate_round_duration": [
+    "# multiplayer_ccoop_calculate_round_duration：服务端计算合作模式敌人重生冷却秒数（随波次增长并后期加倍）并广播倒计时与当前波次给玩家。"
+  ],
+  "multiplayer_ccoop_send_troop_data_to_client": [
+    "# multiplayer_ccoop_send_troop_data_to_client：把合作模式波次组数量、兵种、入口点等槽位数据分批通过事件48(7~12)同步给指定客户端玩家。"
+  ],
+  "multiplayer_ccoop_spawn_wave": [
+    "# multiplayer_ccoop_spawn_wave：服务端按波次组在当前场景入口点生成敌人（按请求数量缩减），更新各组剩余数量并同步所有活跃客户端。"
+  ],
+  "multiplayer_ccoop_check_reinforcement": [
+    "# multiplayer_ccoop_check_reinforcement：服务端检查场上存活敌人数，若缺口达50或缺口不小于波次剩余未生成数，则调用生成波次补兵。"
+  ],
+  "multiplayer_get_balance_dif": [
+    "# multiplayer_get_balance_dif：统计两队活跃玩家人数差，超过自动平衡阈值时返回差值的一半作为平衡调整量到reg0，否则返回0。"
+  ],
+  "multiplayer_server_play_sound_at_position": [
+    "# multiplayer_server_play_sound_at_position：在pos60位置播放指定声音；服务端会同时把坐标与声音ID通过事件117广播给所有客户端。"
+  ],
+  "mp_set_coop_companions": [
+    "# mp_set_coop_companions：将合作模式两名同伴及其职业模板的展示对象ID写入玩家槽位343~346，供界面展示使用。"
+  ],
+  "mp_get_player_alive_troop_count": [
+    "# mp_get_player_alive_troop_count：统计指定玩家组内、同队伍且兵种ID匹配的存活非玩家人类代理数量并返回reg0。"
+  ],
+  "mp_get_player_total_alive_troop_count": [
+    "# mp_get_player_total_alive_troop_count：统计指定玩家组内同队伍的存活非玩家人类代理总数（不限兵种）并返回reg0。"
+  ],
+  "multiplayer_spawn_player_bot_squad_at_point": [
+    "# multiplayer_spawn_player_bot_squad_at_point：若玩家当前机器人不足2个，则在指定入口点为尚未存活的合作同伴槽位生成机器人小队。"
+  ],
+  "multiplayer_get_spawn_point_close_to_bots": [
+    "# multiplayer_get_spawn_point_close_to_bots：计算指定玩家同队存活机器人的平均坐标，并在64个入口点中返回距离最近的一个入口编号。"
+  ],
+  "multiplayer_get_spawn_point_close_to_player": [
+    "# multiplayer_get_spawn_point_close_to_player：取指定玩家代理位置（无则用原点），在64个入口点中返回距离最近的入口编号到reg0。"
+  ],
+  "multiplayer_get_bots_count": [
+    "# multiplayer_get_bots_count：统计指定玩家所在队伍中属于其组的存活非玩家人类机器人数量并返回reg0。"
+  ],
+  "multiplayer_get_selected_squad_slot_id": [
+    "# multiplayer_get_selected_squad_slot_id：遍历玩家小队类型槽位区间，返回值为1的已选小队槽位ID到reg0。"
+  ],
+  "cf_multiplayer_event_team_change": [
+    "# cf_multiplayer_event_team_change：条件脚本：队长游戏模式下玩家换队时，移除该玩家所属组内同队伍的所有存活非玩家机器人代理。"
+  ],
+  "team_get_attack_readying_ranged_agent_percentage": [
+    "# team_get_attack_readying_ranged_agent_percentage：统计目标队伍（或按标志统计敌方）存活人类代理中处于准备攻击状态的远程代理比例，返回百分比到reg0。"
+  ],
+  "multiplayer_get_requested_squad_count": [
+    "# multiplayer_get_requested_squad_count：累加玩家槽位343~344中的已请求小队值，返回请求小队总数到reg0。"
+  ],
+  "multiplayer_update_cost_labels": [
+    "# multiplayer_update_cost_labels：计算玩家当前所选装备花费并更新购买界面总价文本，金币不足时显示为红色。"
+  ],
+  "multiplayer_ccoop_give_round_bonus_gold": [
+    "# multiplayer_ccoop_give_round_bonus_gold：合作模式波次大于0时，按波次给所有活跃玩家发放400+波次×100金币并刷新购买装备界面。"
+  ],
+  "multiplayer_ccoop_destroy_prison_cart": [
+    "# multiplayer_ccoop_destroy_prison_cart：服务端销毁合作模式囚车：专用服务器把囚车与车门道具移至地下，重置坐标并通过事件48/6通知客户端。"
+  ],
+  "multiplayer_ccoop_spawn_prison_cart": [
+    "# multiplayer_ccoop_spawn_prison_cart：服务端在70~75号入口点随机生成囚车及两扇300生命车门，设置可见性、提示并广播位置给客户端。"
+  ],
+  "multiplayer_ccoop_get_alive_enemy_count": [
+    "# multiplayer_ccoop_get_alive_enemy_count：统计1队中活跃且存活的人类代理数量，作为合作模式存活敌人数返回reg0。"
+  ],
+  "add_troop_to_cur_tableau_for_multiplayer": [
+    "# add_troop_to_cur_tableau_for_multiplayer：在界面展示台(tableau)中按骑乘或步行参数摆放指定兵种模型，并设置相机与灯光用于多人装备预览。"
+  ],
+  "mp_set_player_troop_id": [
+    "# mp_set_player_troop_id：设置玩家兵种ID；为空时清空已选装备，否则载入该兵种默认装备，可按标志上报服务器。"
+  ],
+  "mp_set_player_team_no": [
+    "# mp_set_player_team_no：设置玩家队伍编号，可选通过事件19上报服务器，并清空该玩家的兵种与装备选择。"
+  ],
+  "multiplayer_ccoop_set_prison_cart_visibility": [
+    "# multiplayer_ccoop_set_prison_cart_visibility：按状态淡入或淡出合作模式囚车与车门并开关物理，隐藏时记录移动延迟并更新上一位置。"
+  ],
+  "multiplayer_ccoop_spawn_player_and_bots": [
+    "# multiplayer_ccoop_spawn_player_and_bots：生成合作模式玩家代理与随从机器人：校验兵种、虎符与装备，按囚车或入口点重生并返回是否成功到reg0。"
+  ],
+  "multiplayer_set_g_multiplayer_is_game_type_captain": [
+    "# multiplayer_set_g_multiplayer_is_game_type_captain：根据当前多人游戏类型是否为8（队长模式）设置全局标记$g_multiplayer_is_game_type_captain。"
+  ],
+  "cf_multiplayer_can_buy_squad": [
+    "# cf_multiplayer_can_buy_squad：条件脚本：当处于队长游戏模式时条件为真，表示允许购买小队。"
+  ],
+  "avarage_of_two_points": [
+    "# avarage_of_two_points：计算位置pos1与pos2三维坐标的平均值并写回pos1，用于求两点中点。"
+  ],
+  "multiplayer_ccoop_start_player_and_squad_respawn_period": [
+    "# multiplayer_ccoop_start_player_and_squad_respawn_period：服务端设置合作模式玩家首次重生标记，并把玩家与小队重生倒计时重置为11。"
+  ],
+  "multiplayer_upgrade_player_equipment": [
+    "# multiplayer_upgrade_player_equipment：调整玩家装备使其不超金币：折算旧装备退款，循环降级超预算槽位，成功后扣钱并把换装结果同步到代理与客户端。"
+  ],
+  "cf_multiplayer_upgrade_companion_equipment": [
+    "# cf_multiplayer_upgrade_companion_equipment：条件脚本：校验代理属于某玩家同伴，按同伴等级与职业模板替换升级装备并同步客户端，满足条件时为真。"
+  ],
+  "mp_spawn_coop_companion": [
+    "# mp_spawn_coop_companion：为指定玩家在入口点生成合作同伴代理：暂存并重排其装备，按场景是否禁马及职业模板决定是否装备坐骑。"
+  ],
+  "coop_generate_item_drop": [
+    "# coop_generate_item_drop：从合作模式物品池随机抽取一件掉落物，写入全局变量及指定玩家的掉落物槽位。"
+  ],
+  "coop_drop_item": [
+    "# coop_drop_item：以传入参数(reg0~reg2)启动合作模式掉落物品分配展示界面prsnt_coop_assign_drop_to_group_member。"
+  ],
+  "cf_coop_give_item_to_assigned_group_member": [
+    "# cf_coop_give_item_to_assigned_group_member：条件脚本：把玩家待掉落物分配给目标代理或其所属玩家，检查槽位、换装或放地面、应用特殊效果并同步客户端。"
+  ],
+  "add_player_to_cur_tableau_for_coop": [
+    "# add_player_to_cur_tableau_for_coop：在界面展示台用当前玩家代理的装备、性别与面容摆放模型并设置相机灯光，用于合作模式装备预览。"
+  ],
+  "add_troop_to_cur_tableau_for_coop": [
+    "# add_troop_to_cur_tableau_for_coop：在展示台摆放指定合作同伴兵种模型：优先取场上代理装备，否则按同伴职业等级与槽位装备生成并设置相机。"
+  ],
+  "bf_randomly_add_items_with_upper_limit": [
+    "# bf_randomly_add_items_with_upper_limit：给指定兵种库存随机添加0到上限数量的指定物品，用于按地区补充商人货物。"
+  ],
+  "bf_deduct_item_with_percentage": [
+    "# bf_deduct_item_with_percentage：按给定百分比从指定兵种库存中扣除指定物品，扣除数量不超过当前持有数。"
+  ],
+  "soldier_way_start": [
+    "# soldier_way_start：开始小兵之路模式：选定随行领主、加入阵营、替换玩家装备并设为俘虏跟随状态，初始化相关全局变量。"
+  ],
+  "check_player_update_contribution": [
+    "# check_player_update_contribution：按士兵之路兵种等级L计算所需贡献值10*(L+1)+3*(L+1)^2并返回reg0。"
+  ],
+  "get_archer_ratio_of_agents": [
+    "# get_archer_ratio_of_agents：统计盟友(1)或敌方(0)存活人类代理中保证远程兵种所占百分比并返回reg0。"
+  ],
+  "get_soldiers": [
+    "# get_soldiers：按玩家的士兵之路编码（文化索引与选项）及所属阵营，从各势力兵种表中批量向主部队添加对应配置的士兵。"
+  ],
+  "cf_get_provender": [
+    "# cf_get_provender：检查玩家所属阵营为37时，按玩家兵种路线槽的兵种选项与文化索引，在背包容量足够时向主部队添加肉类、面包等口粮并显示容量不足提示。"
+  ],
+  "cf_get_equipments": [
+    "# cf_get_equipments：检查玩家兵种路线槽中的选项与文化索引，在背包空格充足或开启兵种路线修改模式时，按对应文化向玩家部队发放整套武器、盔甲、马匹与配饰装备。"
+  ],
+  "assign_random_center_to_player": [
+    "# assign_random_center_to_player：遍历属于玩家阵营的城镇与城堡，排除若干指定城池后随机选取一个中心，并将其城镇领主槽设为-2。"
+  ],
+  "han_positions_4": [
+    "# han_positions_4：按玩家力量、敏捷、统御与领袖关系等属性加权随机返回reg0为0至2的汉朝职位类别。"
+  ],
+  "han_positions_3": [
+    "# han_positions_3：按玩家力量、骑术、武器熟练度及领袖关系等条件加权随机返回reg0为0至5的汉朝职位类别。"
+  ],
+  "han_positions_2": [
+    "# han_positions_2：按玩家骑术、强击、弓弩熟练度及领袖关系等条件加权随机返回reg0为0至3的汉朝职位类别。"
+  ],
+  "nanyue_positions_2": [
+    "# nanyue_positions_2：供南越及汉军（贡献100，第9等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "nanyue_positions_1": [
+    "# nanyue_positions_1：供南越及汉军（贡献40，第10等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "hun_positions_5": [
+    "# hun_positions_5：匈奴第二等军职（贡献2900）晋升选用，按骑射7、弓熟320、强击7达标情况加权随机，返回0/1对应左/右谷蠡王。"
+  ],
+  "hun_positions_4": [
+    "# hun_positions_4：匈奴第三等军职（贡献2100）晋升选用，按骑射7、弓熟300、强击7达标情况加权随机，返回0/1对应左/右大将军。"
+  ],
+  "hun_positions_3": [
+    "# hun_positions_3：匈奴第四等军职（贡献1500）晋升选用，按骑射7、弓熟280、强击7、魅力15达标情况加权随机，返回0/1/2对应左/右大都尉等职。"
+  ],
+  "hun_positions_2": [
+    "# hun_positions_2：匈奴第五等军职（贡献1000）晋升选用，按骑射6、弓熟250、强击6、弩熟200达标情况加权随机，返回0/1/2对应左/右大当户等职。"
+  ],
+  "donghu_positions_2": [
+    "# donghu_positions_2：供东胡（贡献100，第9等）晋升选用，按骑射4、弓熟150、强击5达标情况加权随机，返回0/1对应铁鹰射手或破阵骑兵。"
+  ],
+  "donghu_positions_1": [
+    "# donghu_positions_1：供东胡（贡献40，第10等）晋升选用，按骑射3、弓熟120、强击4达标情况加权随机，返回0/1对应弓骑兵或枪骑兵。"
+  ],
+  "fuyu_positions_2": [
+    "# fuyu_positions_2：供夫余（贡献100，第7等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "fuyu_positions_1": [
+    "# fuyu_positions_1：供夫余（贡献40，第8等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "sushen_positions_2": [
+    "# sushen_positions_2：供肃慎（贡献100，第7等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "sushen_positions_1": [
+    "# sushen_positions_1：供肃慎（贡献40，第8等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "chaoxian_positions_2": [
+    "# chaoxian_positions_2：供卫满朝鲜（贡献100，第9等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "chaoxian_positions_1": [
+    "# chaoxian_positions_1：供卫满朝鲜（贡献40，第10等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "samhan_positions_2": [
+    "# samhan_positions_2：供三韩（贡献100，第7等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "samhan_positions_1": [
+    "# samhan_positions_1：供三韩（贡献40，第8等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "minyue_positions_2": [
+    "# minyue_positions_2：供闽越（贡献100，第9等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "minyue_positions_1": [
+    "# minyue_positions_1：供闽越（贡献40，第10等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "yelang_positions_2": [
+    "# yelang_positions_2：供夜郎（贡献100，第7等）晋升选用，按弓熟150、强击5、骑术7达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "yelang_positions_1": [
+    "# yelang_positions_1：供夜郎（贡献40，第8等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "dian_positions_2": [
+    "# dian_positions_2：供滇国（贡献100，第7等）晋升选用，按弓熟150、强击5、骑术7达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "dian_positions_1": [
+    "# dian_positions_1：供滇国（贡献40，第8等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "qiang_positions_2": [
+    "# qiang_positions_2：供氐羌（贡献100，第7等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "qiang_positions_1": [
+    "# qiang_positions_1：供氐羌（贡献40，第8等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "pyu_positions_2": [
+    "# pyu_positions_2：供孟-高棉诸邦（贡献100，第7等）晋升选用，按弓熟150、强击5、骑术7达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "pyu_positions_1": [
+    "# pyu_positions_1：供孟-高棉诸邦（贡献40，第8等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "loulan_positions_2": [
+    "# loulan_positions_2：供楼兰（贡献100，第8等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "loulan_positions_1": [
+    "# loulan_positions_1：供楼兰（贡献40，第9等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "gushi_positions_2": [
+    "# gushi_positions_2：供姑师（贡献100，第8等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "gushi_positions_1": [
+    "# gushi_positions_1：供姑师（贡献40，第9等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "yanqi_positions_2": [
+    "# yanqi_positions_2：供焉耆（贡献100，第8等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "yanqi_positions_1": [
+    "# yanqi_positions_1：供焉耆（贡献40，第9等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "qiuci_positions_2": [
+    "# qiuci_positions_2：供龟兹（贡献100，第8等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "qiuci_positions_1": [
+    "# qiuci_positions_1：供龟兹（贡献40，第9等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "shule_positions_2": [
+    "# shule_positions_2：供疏勒（贡献100，第8等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "shule_positions_1": [
+    "# shule_positions_1：供疏勒（贡献40，第9等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "yutian_positions_2": [
+    "# yutian_positions_2：供于阗（贡献100，第8等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "yutian_positions_1": [
+    "# yutian_positions_1：供于阗（贡献40，第9等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "dawan_positions_2": [
+    "# dawan_positions_2：供大宛（贡献100，第8等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "dawan_positions_1": [
+    "# dawan_positions_1：供大宛（贡献40，第9等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "dayuezhi_positions_2": [
+    "# dayuezhi_positions_2：供月氏（贡献100，第8等）晋升选用，按骑射4、弓熟150、强击5达标情况加权随机，返回0/1对应铁鹰射手或破阵骑兵。"
+  ],
+  "dayuezhi_positions_1": [
+    "# dayuezhi_positions_1：供月氏（贡献40，第9等）晋升选用，按骑射3、弓熟120、强击4达标情况加权随机，返回0/1对应弓骑兵或枪骑兵。"
+  ],
+  "wusun_positions_2": [
+    "# wusun_positions_2：供乌孙（贡献100，第8等）晋升选用，按骑射4、弓熟150、强击5达标情况加权随机，返回0/1对应铁鹰射手或破阵骑兵。"
+  ],
+  "wusun_positions_1": [
+    "# wusun_positions_1：供乌孙（贡献40，第9等）晋升选用，按骑射3、弓熟120、强击4达标情况加权随机，返回0/1对应弓骑兵或枪骑兵。"
+  ],
+  "kangju_positions_2": [
+    "# kangju_positions_2：供康居（贡献100，第8等）晋升选用，按骑射4、弓熟150、强击5达标情况加权随机，返回0/1对应铁鹰射手或破阵骑兵。"
+  ],
+  "kangju_positions_1": [
+    "# kangju_positions_1：供康居（贡献40，第9等）晋升选用，按骑射3、弓熟120、强击4达标情况加权随机，返回0/1对应弓骑兵或枪骑兵。"
+  ],
+  "jibin_positions_2": [
+    "# jibin_positions_2：供罽宾（贡献100，第8等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "jibin_positions_1": [
+    "# jibin_positions_1：供罽宾（贡献40，第9等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "chengbang_positions_2": [
+    "# chengbang_positions_2：供城邦势力（贡献100，第8等）晋升选用，按弓熟150、强击5、骑术5达标情况加权随机，返回0/1/2对应老兵弓手、老兵步兵或骑兵。"
+  ],
+  "chengbang_positions_1": [
+    "# chengbang_positions_1：供城邦势力（贡献40，第9等）晋升选用，按弓熟120、强击4达标情况加权随机，返回0/1对应弓手或步兵。"
+  ],
+  "get_current_rank_zhangong": [
+    "# get_current_rank_zhangong：根据玩家所属势力编号、军职等级段与职位索引，返回该军职对应的战功门槛值到 reg0。"
+  ],
+  "bf_count_members_in_party_reg10": [
+    "# bf_count_members_in_party_reg10：统计指定队伍所有成员兵种堆叠人数，将总人数写入 reg10。"
+  ],
+  "bf_modified_get_soldiers": [
+    "# bf_modified_get_soldiers：按玩家势力与军职向新生成的已认领部队填充对应兵种编制，复制影子队伍并统计人数；有人则授予通行并下达军令，无人则解散并清空认领状态。"
+  ],
+  "bf_change_gz": [
+    "# bf_change_gz：修改玩家战功值并保证不低于零，同步累加增量、写入玩家功勋槽位，同时把本次变化量放入 reg2。"
+  ],
+  "bf_turn_in_claimed_troops": [
+    "# bf_turn_in_claimed_troops：结算上交认领部队：按俘虏与保留兵力评估增减战功，发放奖励或扣罚，随后移除认领队伍、清空认领标志并设置解散冷却。"
+  ],
+  "bf_jg_apply_order": [
+    "# bf_jg_apply_order：根据已认领部队的指令标志配置其 AI 行为：原地待命、环绕影子队伍驻守、跟随玩家、前往最近所属城镇或抵达后上交。"
+  ],
+  "hanhun_initialize_civilian_clothes": [
+    "# hanhun_initialize_civilian_clothes：根据传入的便服物品在汉魂平民情景模型材质中随机选择对应款式，设置为当前物品画面并返回变体编号到 reg1。"
+  ],
+  "setup_weiyang_conversation": [
+    "# setup_weiyang_conversation：布置微阳城对话场景访客位置，设置会话任务并跳转至该城堡场景，与指定人物开始地图对话。"
+  ],
+  "borr_util_distance_btw_parties_cm": [
+    "# borr_util_distance_btw_parties_cm：计算两支队伍之间的厘米级距离，将结果写入全局变量 $borr_distance_cm。"
+  ],
+  "borr_report_party_ai": [
+    "# borr_report_party_ai：调试输出指定队伍的 AI 状态、目标按槽位/行为模式记入的编号及链接名称到消息栏。"
+  ],
+  "bf_troop_is_prisoner": [
+    "# bf_troop_is_prisoner：在指定队伍的俘虏堆叠中查找某兵种数量，将数量写入 $bf_prisoner_num，不存在则为 0。"
+  ],
+  "bf_troop_inside_party": [
+    "# bf_troop_inside_party：在指定队伍同伴堆叠中查找某兵种数量，将数量写入 $bf_troop_num，不存在则为 0。"
+  ],
+  "bf_remove_troop_inside_party": [
+    "# bf_remove_troop_inside_party：从指定队伍中移除某兵种的全部同伴，并在通知标志大于零时提示其离队人数与名称。"
+  ],
+  "bf_troop_in_which_party": [
+    "# bf_troop_in_which_party：遍历所有队伍查找某兵种所在的第一个队伍，写入 $bf_troop_is_in_party，未找到为 -1，可输出调试信息。"
+  ],
+  "bf_find_closest_town_of_faction_reg0": [
+    "# bf_find_closest_town_of_faction_reg0：在己方城镇中查找距离指定来源队伍最近、且属于给定势力的城镇，返回队伍编号到 reg0。"
+  ],
+  "bf_duplicate_party": [
+    "# bf_duplicate_party：清空目标队伍后，将源队伍的同伴与俘虏逐堆叠完整复制到目标队伍。"
+  ],
+  "borr_service": [
+    "# borr_service：采集主队坐标、AI 行为与目标、关隘队伍距离及势力关系等调试信息并写入多个寄存器。"
+  ],
+  "bf_battle_kill_stat": [
+    "# bf_battle_kill_stat：统计敌方与己方伤亡队伍总人数，分别写入 $bf_enemy_down 与 $bf_us_down。"
+  ],
+  "borr_get_party_troop_num": [
+    "# borr_get_party_troop_num：统计指定队伍所有同伴堆叠总人数，写入 $borr_party_troop_count。"
+  ],
+  "bf_get_num_of_item_from_troop": [
+    "# bf_get_num_of_item_from_troop：扫描指定角色背包中目标物品，统计占用格数写入 $bf_item_num、总堆叠数量写入 $bf_item_pileup。"
+  ],
+  "bf_pos1_point2_pos2": [
+    "# bf_pos1_point2_pos2：计算 pos1 到 pos2 的方位角，将 pos0 置于 pos1 坐标并旋转使其朝向 pos2。"
+  ],
+  "bf_get_pos_line_of_sight_stretch": [
+    "# bf_get_pos_line_of_sight_stretch：计算 pos1 指向 pos2 的朝向，并将 pos0 沿该方向前移至两点距离加额外距离处。"
+  ],
+  "bf_agent_look_toward_agent": [
+    "# bf_agent_look_toward_agent：计算指定角色面向目标角色的位置朝向，并将该角色摆放到计算出的 pos0。"
+  ],
+  "bf_pos0_advance": [
+    "# bf_pos0_advance：将 pos0 沿其本地 Y 轴向前移动指定距离。"
+  ],
+  "bf_agent_follow_agent": [
+    "# bf_agent_follow_agent：让指定角色以脚本目的地方式跟随目标角色，每帧移到目标当前位置。"
+  ],
+  "bf_count_alive_agent_of_team_within_radius_to_agent": [
+    "# bf_count_alive_agent_of_team_within_radius_to_agent：统计距中心角色指定米数内、指定队伍中存活的人类角色数量，写入全局变量。"
+  ],
+  "bf_count_alive_enemy_agent_within_radius_to_agent": [
+    "# bf_count_alive_enemy_agent_within_radius_to_agent：统计距目标角色指定米数内，对不同阵营且徒步的存活人类敌人数量，写入全局变量。"
+  ],
+  "bf_count_alive_agent_of_team_reg1": [
+    "# bf_count_alive_agent_of_team_reg1：统计指定队伍中存活、未溃逃的人类角色数量，将结果写入 reg1。"
+  ],
+  "bf_fade_human_agents_of_team": [
+    "# bf_fade_human_agents_of_team：使指定队伍中存活且未溃逃的人类角色淡出战场。"
+  ],
+  "bf_trample_damage_front": [
+    "# bf_trample_damage_front：处理战马冲撞伤害：对前方范围内徒步与骑乘单位按距离和随机概率造成伤害，可击退或使玩家受运气影响。"
+  ],
+  "bf_hold_nearby_elephants": [
+    "# bf_hold_nearby_elephants：将指定范围内大象坐骑的 AI 状态槽随机设为负值，使其原地停留。"
+  ],
+  "bf_military_troops_become_enemy_within_radius": [
+    "# bf_military_troops_become_enemy_within_radius：使玩家附近未敌对且在兵种区间内的部队角色转为敌方队伍并提高攻击性、警觉，有时注视玩家。"
+  ],
+  "bf_generic_troops_become_enemy_within_radius_from_target_agent": [
+    "# bf_generic_troops_become_enemy_within_radius_from_target_agent：使目标角色半径内非玩家且非己方英雄的存活人类角色转为敌方队伍并提高攻击性，按运气决定是否注视目标。"
+  ],
+  "bf_hourly_script": [
+    "# bf_hourly_script：每小时维护：递减各类冷却与通行证计时并检查通行证，处理向导囚禁、远离、薪资与关系，NPC 逗留倒计时，城镇会面、缺粮与中心关系缓冲结算，清理主队粒子。"
+  ],
+  "bf_ch_reward": [
+    "# bf_ch_reward：天马任务结算：按奖励等级发放金币、声望并提升军职等级，按前后状态调整城镇或布洛关系，必要时授予官职并完成天马任务。"
+  ],
+  "borr_blockage_init": [
+    "# borr_blockage_init：初始化关隘封锁系统：重置警告与通关检查计时、安放玩家影子队伍、绑定七处关隘及两侧队伍编号、计算基准距离并设置封锁开关与各势力通行标志。"
+  ],
+  "bf_pass_permit_check": [
+    "# bf_pass_permit_check：遍历28个王国，若其对玩家主队所属阵营关系为负，则清除对应$bf_pass_kingdomN通行许可并提示失效。"
+  ],
+  "bf_get_pass_offset": [
+    "# bf_get_pass_offset：按索引0-27从$bf_pass_kingdom1..28读取通行证许可值并写入$bf_pass_value。"
+  ],
+  "bf_set_pass_offset": [
+    "# bf_set_pass_offset：按索引0-27将传入值写入$bf_pass_kingdom1..28，设置某王国的通行许可。"
+  ],
+  "bf_pass_refresh_info": [
+    "# bf_pass_refresh_info：汇总所有已获许可的王国名称填入s1/s2显示字符串，供通行证信息界面使用。"
+  ],
+  "borr_teleportation_init": [
+    "# borr_teleportation_init：初始化传送相关全局：$dis_to_shade、禁用传送守卫、传送半径1、次数参数及次数上限。"
+  ],
+  "borr_blockage_master": [
+    "# borr_blockage_master：关卡主循环：处理影子与玩家距离超限时的传送计数与后果，回移影子，并更新最近关卡与守卫AI。"
+  ],
+  "bf_mark_closest_pass": [
+    "# bf_mark_closest_pass：为指定队伍在7个关卡中找到最近者写入最近关卡槽并刷新接近侧，非玩家且距离近时登记。"
+  ],
+  "borr_blockage_ai_master": [
+    "# borr_blockage_ai_master：遍历登记在预留物品槽中的活跃野外小队，为每队找最近关卡并在距离小于10时激活关卡逻辑。"
+  ],
+  "borr_blockage_teleport_consequences": [
+    "# borr_blockage_teleport_consequences：传送越界惩罚：按距离扣减$bf_luck_30、清空$bf_luck_5、显示提示并把玩家队传送回影子处。"
+  ],
+  "borr_blockage_set_checked_hours": [
+    "# borr_blockage_set_checked_hours：按关卡队伍ID（pass1-7）把检查小时数写入对应的$blockage_checked_hours_pass_N全局。"
+  ],
+  "borr_blockage_active": [
+    "# borr_blockage_active：关卡核心判定：按通行阵营关系、队伍模板与围城状态处理放行、收费或关系惩罚、AI改道，并触发守卫检查。"
+  ],
+  "borr_get_guard_troop_id_from_fac": [
+    "# borr_get_guard_troop_id_from_fac：按关卡所属阵营或文化选取守卫兵种，写入$blockage_fac_guard_troop_id。"
+  ],
+  "borr_spawn_guard_party_with_member": [
+    "# borr_spawn_guard_party_with_member：在玩家附近生成10名该阵营守卫的中立队伍，设置其AI跟随玩家并记录守卫队伍与阵营。"
+  ],
+  "borr_blockage_guard_check": [
+    "# borr_blockage_guard_check：将守卫对话编号设为1，并生成本关卡所属阵营的守卫队伍。"
+  ],
+  "borr_blockage_guard_check_case2": [
+    "# borr_blockage_guard_check_case2：敌对关系下的关卡拦截：按是否有围城者及玩家阵营设置守卫对话编号并生成对应守卫队伍。"
+  ],
+  "borr_blockage_guard_check_case3": [
+    "# borr_blockage_guard_check_case3：关卡围攻场景的守卫判定：识别围攻者与玩家关系，按条件生成关卡方或围攻方守卫并设对话编号。"
+  ],
+  "borr_blockage_remove_guards": [
+    "# borr_blockage_remove_guards：若守卫队伍已生成则移除它，并清空$blockage_guard_party_spawned与$blockage_guard_pid。"
+  ],
+  "borr_blockage_relocate_party": [
+    "# borr_blockage_relocate_party：将指定队伍传送到目标队伍附近，玩家远距传送时累加$skip_teleport_count，可选调试输出。"
+  ],
+  "borr_blockage_change_party_ai_neutral_peace": [
+    "# borr_blockage_change_party_ai_neutral_peace：中立和平关系下，将接近关卡的商队、匪徒、农民或军队改派回巢穴景点或最近中心侧并传送到侧标。"
+  ],
+  "borr_blockage_change_party_ai_hostile": [
+    "# borr_blockage_change_party_ai_hostile：敌对关系下处理接近关卡的队伍：弱者、匪徒、围攻相关队伍改道归队或撤离，并传送到侧标。"
+  ],
+  "borr_blockage_change_party_ai_siege_nonhostile": [
+    "# borr_blockage_change_party_ai_siege_nonhostile：关卡被围时对非敌对队伍区分援军、弱者和普通队，调整其援关、攻击围攻者或撤离的AI并传送。"
+  ],
+  "borr_find_nearest_center_oneside": [
+    "# borr_find_nearest_center_oneside：在关卡一侧查找最近的非敌对、友好、敌对中心，结果写入$bf_nearest_nonhostile/friendly/hostile。"
+  ],
+  "borr_set_ai_return_to_nest_or_attraction": [
+    "# borr_set_ai_return_to_nest_or_attraction：为匪徒类队伍寻找关卡侧最近的巢穴或匪徒聚集点设置AI返回巡逻，找不到则原地驻留。"
+  ],
+  "borr_set_ai_maneuver_to_center": [
+    "# borr_set_ai_maneuver_to_center：按巡逻半径参数设置队伍AI状态为前往或驻扎指定中心（4或14）并设定目标点。"
+  ],
+  "borr_blockage_conv_str": [
+    "# borr_blockage_conv_str：按玩家队伍人数选择关卡守卫盘问台词s1、称谓s2及队长标记$borr_cap_on。"
+  ],
+  "bf_find_nearest_outlaw_attraction_point": [
+    "# bf_find_nearest_outlaw_attraction_point：在匪徒聚集点队伍中查找离指定队伍最近者，写入$bf_nearest_outlaw_attraction_point。"
+  ],
+  "bf_send_deserter_to_attraction_points": [
+    "# bf_send_deserter_to_attraction_points：让逃亡者与掠夺者队伍前往最近匪徒聚集点巡逻，并让海上劫掠者按位置随机传送到指定城镇。"
+  ],
+  "bf_adjacent_centers_reset": [
+    "# bf_adjacent_centers_reset：清空并硬编码初始化各城池城堡的相邻中心槽1..7，最后统计相邻中心数量。"
+  ],
+  "borr_check_adjacent_to_territory": [
+    "# borr_check_adjacent_to_territory：统计指定中心相邻中心相对参考阵营的敌、中、友、己方数量写入$bf_adjacent_to_*全局。"
+  ],
+  "bf_give_pass": [
+    "# bf_give_pass：给予玩家某王国通行许可（设置对应许可槽）并确保玩家持有itm_bf_passes。"
+  ],
+  "bf_tourism_init": [
+    "# bf_tourism_init：初始化观光菜单标志、计数、场景ID及观光点区间起止等$bf_tourism_*全局。"
+  ],
+  "bf_tourism_gen_menu": [
+    "# bf_tourism_gen_menu：根据传入观光点队伍填充描述s0、入口文本与菜单可用标志，并累计该点访问次数。"
+  ],
+  "bf_update_capital": [
+    "# bf_update_capital：检查各阵营首都归属，失效时选取首个所属城市更新首都要塞槽并提示迁都或无首都。"
+  ],
+  "bf_enter_ministry": [
+    "# bf_enter_ministry：检查衣着、官职、任务与道具条件决定能否进入某衙门，满足则准备进入，否则提示或跳转。"
+  ],
+  "bf_prepare_ministry": [
+    "# bf_prepare_ministry：解析衙门代码确定阵营与场景，布置部长、官员、NPC访客并换装后跳转到衙门任务场景。"
+  ],
+  "bf_who_is_minister": [
+    "# bf_who_is_minister：由衙门代码与阵营查出任职部长及备用、副手、仆从兵种ID，写入$bf_trp_minister*全局。"
+  ],
+  "bf_ministries_get_intro_text": [
+    "# bf_ministries_get_intro_text：按衙门代码所属阵营和职位拼接衙门介绍文本到s15。"
+  ],
+  "bf_get_ministry_title": [
+    "# bf_get_ministry_title：按衙门代码所属阵营与职位查表取官职名称写入s14与$bf_title_tmp。"
+  ],
+  "bf_ministry_rank_can_meet": [
+    "# bf_ministry_rank_can_meet：依据双方等级差与玩家声望判断能否会见该人物，结果写入$bf_ministry_can_meet。"
+  ],
+  "bf_ministry_can_enter_town_hall": [
+    "# bf_ministry_can_enter_town_hall：判断玩家能否进入某城镇议事厅（首都看阵营领袖，否则城镇领主），写入$bf_can_enter_town_hall。"
+  ],
+  "bf_get_rank_of_post": [
+    "# bf_get_rank_of_post：根据职位代码post_code映射其官阶等级到$bf_ministry_office_rank。"
+  ],
+  "bf_assign_post": [
+    "# bf_assign_post：为人物分配职位代码并设置等级槽，同步玩家官职相关全局，异常时给出调试警告。"
+  ],
+  "bf_assign_player_office": [
+    "# bf_assign_player_office：设置玩家官职代码、官阶与副阶，更新职位槽并提示任免，刷新头衔与玩家等级。"
+  ],
+  "set_player_rank_from_office_post": [
+    "# set_player_rank_from_office_post：由玩家当前官职与官阶推算$bf_player_rank并写回slot_troop_rank_level。"
+  ],
+  "bf_get_troop_ministry_info": [
+    "# bf_get_troop_ministry_info：读取人物职位代码与等级，组装其官职头衔与部衙名称到s17/s18及reg11/reg12。"
+  ],
+  "bf_get_ministry_office_title": [
+    "# bf_get_ministry_office_title：按职位代码、官阶与副阶查表设置玩家官职头衔字符串$str_player_office_title及s14。"
+  ],
+  "borr_beifeng_altitude_effect_init": [
+    "# borr_beifeng_altitude_effect_init：初始化北风高海拔效果参数：阈值高度、参照城、免疫等级等全局。"
+  ],
+  "borr_beifeng_altitude_effect_loop": [
+    "# borr_beifeng_altitude_effect_loop：遍历野外队伍，取海拔高度超阈值的队伍按医疗技能调用高海拔削弱脚本。"
+  ],
+  "borr_beifeng_altitude_weaken": [
+    "# borr_beifeng_altitude_weaken：对高海拔队伍逐兵种计算英雄掉血与士兵伤亡负伤，按医疗技能和等级免疫削减并输出报告。"
+  ],
+  "bf_exploration_hide_all": [
+    "# bf_exploration_hide_all：将所有城市、观光点和渡口设为不可见并标记未探索，同时重置观光点区间终点。"
+  ],
+  "bf_exploration_init": [
+    "# bf_exploration_init：按出生阵营与距离初始化各中心和观光点的可见性及未探索标记，并清零探索计数与进度变量。"
+  ],
+  "bf_exploration_update": [
+    "# bf_exploration_update：检测玩家靠近未发现中心、景点或渡口时揭示并计数，景点按距最近已发现中心奖励声望。"
+  ],
+  "bf_mark_party_on_map": [
+    "# bf_mark_party_on_map：若指定队伍尚未探索则改为已发现并设为常显，同时提示已标记到地图。"
+  ],
+  "bf_currecy_string_2_s4": [
+    "# bf_currecy_string_2_s4：根据数量和当前遭遇方阵营把货币单位名称写入s4。"
+  ],
+  "bf_explorer_map_search": [
+    "# bf_explorer_map_search：在特定任务阶段访问首山、居延或欧山探索点时发放对应矿石道具并刷新任务进度。"
+  ],
+  "bf_update_guest_text_trials": [
+    "# bf_update_guest_text_trials：依据已找齐的探索物品更新任务清单勾选标记s10..s14、进度阶段及任务说明。"
+  ],
+  "bf_update_guest_altai": [
+    "# bf_update_guest_altai：占位脚本：仅检查阿尔泰探索标记$bf_explorer_altai是否不小于1，无实际处理。"
+  ],
+  "bf_romance_init": [
+    "# bf_romance_init：初始化恋爱剧情状态、地点ID、NPC关系槽及各类剧情标志全局。"
+  ],
+  "borr_romances_master_script": [
+    "# borr_romances_master_script：恋爱剧情主循环：触发初见、地图交谈钟离或徐，并定期刷新钟离出没城镇与离队对话。"
+  ],
+  "borr_romance1_first_encounter": [
+    "# borr_romance1_first_encounter：将恋爱1状态置1并跳转到初见剧情菜单。"
+  ],
+  "bf_romance1_zhongli_change_items": [
+    "# bf_romance1_zhongli_change_items：按loadout_index清空并重建钟离的装备与物品套装。"
+  ],
+  "bf_romance1_zhongli_battle_comment": [
+    "# bf_romance1_zhongli_battle_comment：按战场优劣、钟离击杀数与血量选择战后评语，并增减其对玩家关系值。"
+  ],
+  "bf_change_rela": [
+    "# bf_change_rela：调整指定人物的slot_troop_player_relation并显示关系上升或下降提示。"
+  ],
+  "bf_calc_witnesses": [
+    "# bf_calc_witnesses：统计战场中玩家附近max_distance内敌方存活代理数量到$bf_witnesses。"
+  ],
+  "bf_vip_init": [
+    "# bf_vip_init：初始化VIP人物分组区间、驻地、官职代码与等级槽，设标记并启用VIP系统。"
+  ],
+  "bf_vip_update": [
+    "# bf_vip_update：更新首都并确保VIP初始化，为VIP刷新人气可见度并纠正官员驻地到目标阵营首都。"
+  ],
+  "bf_get_vip_talks": [
+    "# bf_get_vip_talks：按VIP所属分组与特定人物设置其默认回应与闲谈文本ID全局。"
+  ],
+  "bf_update_player_luck": [
+    "# bf_update_player_luck：初始化并逐日更新玩家幸运：随机波动、周期正弦项、相位、道具加成，算出$bf_luck和$g_player_luck。"
+  ],
+  "bf_luck_to_strings": [
+    "# bf_luck_to_strings：将各项幸运值加随机抖动映射为文本ID s10..s15，并给出变动累积惩罚等级。"
+  ],
+  "bf_luck_check_reg11": [
+    "# bf_luck_check_reg11：掷骰加上$bf_luck与阈值比较，判定结果1或0写入reg11。"
+  ],
+  "bf_change_luck": [
+    "# bf_change_luck：改变玩家幸运：置强制相位变化标记、加幸运增量、刷新幸运并累加变动惩罚计数。"
+  ],
+  "bf_refresh_fangshi_inventory": [
+    "# bf_refresh_fangshi_inventory：重置方士物品栏：清空物品与金币后随机给予金1-5及随机东方坐骑道具。"
+  ],
+  "bf_check_gj_conditions_reg11": [
+    "# bf_check_gj_conditions_reg11：检查汉朝三城及trp_knight_1_1均属汉阵营的条件，满足则reg11置1。"
+  ],
+  "bf_check_lb_conditions_reg11": [
+    "# bf_check_lb_conditions_reg11：检查汉城归属、人物关系、阵营关系、城镇关系、荣誉与声望条件，满足则reg11置1。"
+  ],
+  "bf_wanted_init": [
+    "# bf_wanted_init：设定lb、gj、jsg的home_faction为汉阵营并标记wanted系统已初始化。"
+  ],
+  "bf_wanted_check_fac_rela": [
+    "# bf_wanted_check_fac_rela：按某阵营与玩家支持阵营的关系及$bf_luck随机判定通缉触发，结果写$bf_wanted_fac_check。"
+  ],
+  "bf_wanted_check_town_rela": [
+    "# bf_wanted_check_town_rela：按某城镇与玩家关系及$bf_luck随机判定通缉触发，结果写$bf_wanted_town_check。"
+  ],
+  "bf_wanted_check_bandit_involvement": [
+    "# bf_wanted_check_bandit_involvement：把$bf_wanted_bandit_check置0的占位脚本，无进一步判定。"
+  ],
+  "bf_wanted_civilian_defeat_loot": [
+    "# bf_wanted_civilian_defeat_loot：被通缉平民战败时按幸运扣罚金币，并按物品类别概率随机移除玩家物品。"
+  ],
+  "bf_wanted_set_reentry_cd": [
+    "# bf_wanted_set_reentry_cd：综合酒馆冲突、战斗与幸运计算重新入场冷却小时数并写入当前城镇槽。"
+  ],
+  "bf_wanted_change_rela_with_nearby_centers": [
+    "# bf_wanted_change_rela_with_nearby_centers：按事件来源阵营和队伍模板调整玩家与附近7格内城镇、城堡、村庄的关系。"
+  ],
+  "bf_wanted_bystanders_to_team7": [
+    "# bf_wanted_bystanders_to_team7：将战场中的店主、商人、领主等中立平民代理改到7队。"
+  ],
+  "bf_troop_clear_horses": [
+    "# bf_troop_clear_horses：借助临时容器过滤并移除指定人物物品栏中的坐骑区间物品后重新装备。"
+  ],
+  "bf_troop_refill_inv_from_temp": [
+    "# bf_troop_refill_inv_from_temp：从临时士兵容器把非空物品槽回填到指定人物背包，整理并装备后恢复自动装备。"
+  ],
+  "bf_everyone_dismount": [
+    "# bf_everyone_dismount：空脚本，无任何操作，当前不执行全员下马逻辑。"
+  ],
+  "bf_zg_clear": [
+    "# bf_zg_clear：清零战功、试炼与汉魂等级及玩家功勋槽，重置兵役相关全局并收回已分配城镇。"
+  ],
+  "bf_zg_calc_pos": [
+    "# bf_zg_calc_pos：按战功与所属势力推算军衔职位：传0试算写$trial_rank/$trial_pos及提示串，传1写入$hanhun_new_*、更新职位编码并发军衔奖励。"
+  ],
+  "bf_store_pos_name_s22": [
+    "# bf_store_pos_name_s22：解析传入官职编码中的军衔与职位索引，结合$players_kingdom查各势力官职文本写入s22，并回填reg10~reg12供界面显示。"
+  ],
+  "bf_update_pos_slot": [
+    "# bf_update_pos_slot：按$players_kingdom、军衔与职位索引查表，将编码写入玩家slot_troop_soldier_way_code(保留高位)并输出reg14。"
+  ],
+  "bf_take_back_assigned_towns": [
+    "# bf_take_back_assigned_towns：遍历城池与城堡，收回曾授予玩家的封地：领主重置为-1、授予标记清零，提示玩家并刷新城镇、势力和玩家笔记。"
+  ],
+  "bf_remove_anyone_from_official_post": [
+    "# bf_remove_anyone_from_official_post：遍历trp_player至trp_bf_temp间的武将，将slot_troop_post_code等于指定官职编号者清零，用于更换任职者前腾出该官职。"
+  ],
+  "bf_zg_rank_benefit": [
+    "# bf_zg_rank_benefit：收回封地后按$players_kingdom与军衔、职位授予对应官职，或赐予指定城池并调整$bf_player_rank。"
+  ],
+  "bf_calc_sui_xy": [
+    "# bf_calc_sui_xy：按当前天数计算太阳角度与经纬度，结合时辰修正并加入随机抖动，换算为世界坐标$sui_x/$sui_y，同时写reg4/5/8/9。"
+  ],
+  "bf_calc_dis_sq_to_sui_reg5": [
+    "# bf_calc_dis_sq_to_sui_reg5：调用bf_calc_sui_xy取$sui_x/$sui_y，计算主队到该点距离平方写入reg5(并回填reg6/reg7坐标)供邻近触发判定。"
+  ],
+  "bf_sui_consequence": [
+    "# bf_sui_consequence：岁星灾异命中后果处理：设$bf_luck_base为-15、岁星命中计数加1并跳转岁星命中菜单。"
+  ],
+  "bf_plague_hourly_loop": [
+    "# bf_plague_hourly_loop：每小时遍历全部活跃部队推进鼠疫状态，对玩家及城镇等易感部队做接触传染检查，并对AI部队更新鼠疫行为。"
+  ],
+  "bf_plague_party_contact_check": [
+    "# bf_plague_party_contact_check：检查指定部队是否被3格内爆发鼠疫的部队传染，按免疫等级和幸运掷骰，命中则使其感染。"
+  ],
+  "bf_plague_advance_status": [
+    "# bf_plague_advance_status：推进单支部队的鼠疫计时器（潜伏/发病/恢复），按医疗技能与幸运掷骰，触发爆发、治愈、每小时伤害并处理全灭判负。"
+  ],
+  "bf_plague_weigh_bursted_parties_within_radius_reg17": [
+    "# bf_plague_weigh_bursted_parties_within_radius_reg17：统计指定部队半径内处于发病期鼠疫的邻近部队权重（距离、交战、从属加权，据点被围与否调整），结果写入reg17。"
+  ],
+  "bf_plague_onto_party": [
+    "# bf_plague_onto_party：使符合条件且未免疫的玩家/据点类部队进入鼠疫潜伏，按据点或玩家部队规模算48至144小时负计时写入槽位。"
+  ],
+  "bf_plague_burst": [
+    "# bf_plague_burst：令符合条件的部队进入鼠疫爆发阶段，按据点或玩家部队规模设较长爆发计时并显示疫病图标与玩家提示。"
+  ],
+  "bf_plague_heal": [
+    "# bf_plague_heal：治愈部队鼠疫：免疫等级加1，清除疫病图标与计时器，玩家部队时显示痊愈消息。"
+  ],
+  "bf_find_closest_nonhostile_center_reg0": [
+    "# bf_find_closest_nonhostile_center_reg0：在据点中查找与部队阵营关系非敌对且距离最近的据点，结果写入reg0，无则-1。"
+  ],
+  "bf_find_closest_same_faction_center_reg0": [
+    "# bf_find_closest_same_faction_center_reg0：取部队所属阵营并按阵营查找最近的城镇，结果写入reg0。"
+  ],
+  "bf_find_nearest_party_under_plague_within_radius_reg0": [
+    "# bf_find_nearest_party_under_plague_within_radius_reg0：查找指定半径内最近且处于发病期（计时>=1）的其他部队，结果写入reg0，无则-1。"
+  ],
+  "bf_count_companions_reg17": [
+    "# bf_count_companions_reg17：统计部队所有兵种栈的总人数并写入reg17。"
+  ],
+  "bf_count_companion_heroes_reg17": [
+    "# bf_count_companion_heroes_reg17：统计部队中英雄兵种栈的数量并写入reg17。"
+  ],
+  "bf_get_max_relative_hero_health_reg18": [
+    "# bf_get_max_relative_hero_health_reg18：取部队中英雄的最高血量并写入reg18。"
+  ],
+  "bf_plague_hourly_damage": [
+    "# bf_plague_hourly_damage：对处于发病期的部队按所在据点、城内或地形计算鼠疫伤害修正值，并调用伤害结算脚本。"
+  ],
+  "bf_plague_loop_trim": [
+    "# bf_plague_loop_trim：按修正系数逐兵种栈施加鼠疫每小时伤害：英雄掉血、士兵减员与受伤，以及囚犯英雄掉血和囚犯损失。"
+  ],
+  "bf_plague_update_ai": [
+    "# bf_plague_update_ai：按模式更新AI部队鼠疫行为：病患撤往友方据点，未感染者回避疫区或前往探查患病部队。"
+  ],
+  "bf_plague_last_resort_check": [
+    "# bf_plague_last_resort_check：冷却结束后若某王国据点不超过2个且被围，则在该据点引发鼠疫爆发并向远离的玩家弹窗提示，随后重置冷却。"
+  ],
+  "bf_count_centers_of_factions_reg17": [
+    "# bf_count_centers_of_factions_reg17：统计属于指定阵营的据点数量并写入reg17。"
+  ],
+  "bf_plague_explosion_around_party_with_radius": [
+    "# bf_plague_explosion_around_party_with_radius：在指定部队处引发鼠疫爆发，并使半径内其他未免疫部队按几率感染或爆发。"
+  ],
+  "bf_plague_center_daily_prosperity_update": [
+    "# bf_plague_center_daily_prosperity_update：每日对曾遭瘟疫的据点降低繁荣度：高繁荣减1，5至20时25%概率减1。"
+  ],
+  "bf_plague_clear_all": [
+    "# bf_plague_clear_all：清空所有部队的鼠疫计时器与免疫等级，并重置鼠疫爆发次数计数。"
+  ],
+  "bf_plague_check_player_after_battle": [
+    "# bf_plague_check_player_after_battle：玩家战后若未免疫且未染疫、对手处于发病期，按伤亡比例算几率使玩家部队感染鼠疫。"
+  ],
+  "bf_plague_check_generic_with_given_chance": [
+    "# bf_plague_check_generic_with_given_chance：按给定几率与免疫等级掷骰判定部队是否感染鼠疫，玩家受幸运修正。"
+  ],
+  "bf_plague_check_all_tagged_or_helpers_with_fixed_chance": [
+    "# bf_plague_check_all_tagged_or_helpers_with_fixed_chance：对与源头交战或标记为同阵营助战的部队按固定几率进行鼠疫感染判定。"
+  ],
+  "bf_plague_check_other_after_battle": [
+    "# bf_plague_check_other_after_battle：战后依据伤亡部队规模为其他参战部队计算感染几率并做鼠疫判定。"
+  ],
+  "bf_plague_compute_std_chance_reg17": [
+    "# bf_plague_compute_std_chance_reg17：按基部队与伤亡部队人数加权计算标准感染几率（上限75）写入reg17。"
+  ],
+  "bf_plague_clear_out_tags": [
+    "# bf_plague_clear_out_tags：清除所有部队的参战阵营标记槽位slot_party_battle_join_side_tag。"
+  ],
+  "bf_plague_auto_outburst": [
+    "# bf_plague_auto_outburst：每周第4天若已有爆发记录，则从免疫低于8的未发病据点中随机选一个引发半径5的自动鼠疫爆发并弹窗。"
+  ],
+  "bf_dress_prepare_merchant_reg18": [
+    "# bf_dress_prepare_merchant_reg18：为城镇准备服饰商人：按阵营分配商人troop，并在换城或隔日时刷新其货架，结果写入reg18。"
+  ],
+  "bf_assign_merchant_reg18_dialog_s11": [
+    "# bf_assign_merchant_reg18_dialog_s11：按阵营映射到对应服饰商人troop与问候语，分别写入reg18和s11。"
+  ],
+  "bf_refresh_dresser_inventory": [
+    "# bf_refresh_dresser_inventory：刷新服饰商人库存：按据点繁荣增加商人财富，清空并依商人类型重新添加对应朝服与常服商品。"
+  ],
+  "bf_dresser_init": [
+    "# bf_dresser_init：初始化王国1、6、8拥有宫廷服饰系统的阵营标记槽位。"
+  ],
+  "bf_dresser_get_greeting_s11": [
+    "# bf_dresser_get_greeting_s11：按服饰商人troop取对应问候语写入s11。"
+  ],
+  "bf_dress_restore_default_dresses": [
+    "# bf_dress_restore_default_dresses：清空并恢复服饰商人的默认装备服饰套装后自动穿戴。"
+  ],
+  "bf_clear_inventory_after_nth": [
+    "# bf_clear_inventory_after_nth：清空指定troop背包中第n格之后的所有物品槽。"
+  ],
+  "bf_add_item_after_nth": [
+    "# bf_add_item_after_nth：在第n格之后的第一个空背包槽放入指定物品。"
+  ],
+  "bf_duplicate_troop_inventory_from_troop": [
+    "# bf_duplicate_troop_inventory_from_troop：清理目标troop库存并从源troop复制其装备到目标troop。"
+  ],
+  "bf_fill_troop_inventory_from_troop_starting_threshold": [
+    "# bf_fill_troop_inventory_from_troop_starting_threshold：从指定起始格起复制源troop背包物品及修饰到目标troop，并整理与自动装备。"
+  ],
+  "bf_troop_thoroughly_clear_inventory": [
+    "# bf_troop_thoroughly_clear_inventory：清空指定troop的全部背包槽位及物品修饰。"
+  ],
+  "bf_give_troop_inventory_to_troop": [
+    "# bf_give_troop_inventory_to_troop：在目标troop空余槽位范围内，把源troop的物品及修饰复制给目标troop。"
+  ],
+  "bf_dress_check_dress_reg10": [
+    "# bf_dress_check_dress_reg10：以玩家为对象检查其在指定据点与官职下的着装合规性，结果写入reg10。"
+  ],
+  "bf_dress_check_troop_dress_reg10": [
+    "# bf_dress_check_troop_dress_reg10：检查troop在据点与官职下的朝服合规性（公民、外宾、官员三类），记录匹配槽位并写入reg10结果。"
+  ],
+  "bf_swap_troop_inventory_id1_id2": [
+    "# bf_swap_troop_inventory_id1_id2：交换指定troop两个背包槽位的物品及修饰。"
+  ],
+  "bf_suggest_dress_reg1_to_reg3": [
+    "# bf_suggest_dress_reg1_to_reg3：依据据点阵营、官职与身份推荐应穿的头部、身部、足部服饰，写入reg1至reg3。"
+  ],
+  "bf_search_citizen_dress_head_reg1": [
+    "# bf_search_citizen_dress_head_reg1：搜索troop背包中符合公民头饰第4装备位的物品槽，结果写入reg1。"
+  ],
+  "bf_search_citizen_dress_body_reg1": [
+    "# bf_search_citizen_dress_body_reg1：搜索troop背包中符合公民身饰第5装备位的物品槽，结果写入reg1。"
+  ],
+  "bf_search_citizen_dress_foot_reg1": [
+    "# bf_search_citizen_dress_foot_reg1：搜索troop背包中符合公民足饰第6装备位的物品槽，结果写入reg1。"
+  ],
+  "bf_search_foreigner_dress_head_reg1": [
+    "# bf_search_foreigner_dress_head_reg1：搜索troop背包中符合外宾头饰第4装备位的物品槽，结果写入reg1。"
+  ],
+  "bf_search_foreigner_dress_body_reg1": [
+    "# bf_search_foreigner_dress_body_reg1：搜索troop背包中符合外宾身饰第5装备位的物品槽，结果写入reg1。"
+  ],
+  "bf_search_foreigner_dress_foot_reg1": [
+    "# bf_search_foreigner_dress_foot_reg1：搜索troop背包中符合外宾足饰第6装备位的物品槽，结果写入reg1。"
+  ],
+  "bf_search_ministry_dress_head_reg1": [
+    "# bf_search_ministry_dress_head_reg1：搜索troop背包中符合官员头饰第4装备位的物品槽，结果写入reg1。"
+  ],
+  "bf_search_ministry_dress_body_reg1": [
+    "# bf_search_ministry_dress_body_reg1：搜索troop背包中符合官员身饰第5装备位的物品槽，结果写入reg1。"
+  ],
+  "bf_search_ministry_dress_foot_reg1": [
+    "# bf_search_ministry_dress_foot_reg1：搜索troop背包中符合官员足饰第6装备位的物品槽，结果写入reg1。"
+  ],
+  "check_citizen_dress_reg1": [
+    "# check_citizen_dress_reg1：判断物品是否符合公民头、身、足饰要求（按性别与槽位），结果写入reg1。"
+  ],
+  "check_foreigner_dress_reg1": [
+    "# check_foreigner_dress_reg1：判断物品是否符合外宾服饰要求（非本阵营，按槽位与性别排除特定头饰），结果写入reg1。"
+  ],
+  "check_ministry_dress_reg1": [
+    "# check_ministry_dress_reg1：按官职post_code判断物品是否匹配对应朝服的头、身、足部要求，结果写入reg1。"
+  ],
+  "bf_get_troop_equipped_items_reg10_onward": [
+    "# bf_get_troop_equipped_items_reg10_onward：遍历troop已装备物品，按类型12头、13身、14足取当前装备写入reg10至reg12。"
+  ],
+  "bf_dress_debug_update_trp_s9_itm_s10_onward": [
+    "# bf_dress_debug_update_trp_s9_itm_s10_onward：调试用：把当前调试troop的名称及其头、身、足装备名写入s9至s12。"
+  ],
+  "bf_count_party_template_reg10": [
+    "# bf_count_party_template_reg10：统计场景中指定模板的活跃部队数量并写入reg10。"
+  ],
+  "bf_count_party_template_around_party_within_radius_reg10": [
+    "# bf_count_party_template_around_party_within_radius_reg10：统计指定据点半径内模板匹配的活跃部队数量并写入reg10。"
+  ],
+  "bf_find_closest_town_reg10": [
+    "# bf_find_closest_town_reg10：在城镇中查找离指定部队最近的城镇，结果写入reg10，无则-1。"
+  ],
+  "bf_disaster_init": [
+    "# bf_disaster_init：初始化天灾开关：山岚、沙暴、大雪开启，鼠疫关闭。"
+  ],
+  "bf_repopulate_shanlan": [
+    "# bf_repopulate_shanlan：遍历全部山岚部队，随机分配到某据点附近3至8格位置。"
+  ],
+  "bf_assign_random_shanlan_center_reg10": [
+    "# bf_assign_random_shanlan_center_reg10：按权重从若干城镇或城市范围中随机选取一个据点写入reg10，用于山岚刷新。"
+  ],
+  "bf_apply_generic_damage": [
+    "# bf_apply_generic_damage：对部队施加百分比通用伤害：英雄血量封顶、士兵减员与受伤、囚犯英雄掉血与囚犯损失。"
+  ],
+  "bf_disaster_counter": [
+    "# bf_disaster_counter：遍历部队将其天灾冷却计时减1。"
+  ],
+  "bf_get_closest_distance_to_center": [
+    "# bf_get_closest_distance_to_center：求部队到最近据点的距离并写入reg0。"
+  ],
+  "bf_season_calc": [
+    "# bf_season_calc：按当前天数计算年内日序$bf_day_mod与季节$bf_season（0至3）。"
+  ],
+  "bf_find_closest_agent_to_target_reg10": [
+    "# bf_find_closest_agent_to_target_reg10：在战场中查找离目标agent最近的其他存活人类agent，结果写入reg10。"
+  ],
+  "bf_spawn_troops_with_radii_around_pos1": [
+    "# bf_spawn_troops_with_radii_around_pos1：以pos1为中心在给定半径环形范围内随机生成指定数量troop。"
+  ],
+  "bf_spawn_horses_with_radii_around_pos1": [
+    "# bf_spawn_horses_with_radii_around_pos1：以pos1为中心在给定半径环形范围内随机生成指定数量马匹。"
+  ],
+  "add_warlord": [
+    "# add_warlord：把自定义兵种转为督军：转移成员、学习编队路线、继承属性技能熟练度与装备并清零原设置。"
+  ],
+  "cf_agent_be_found_by_agent_in_mission": [
+    "# cf_agent_be_found_by_agent_in_mission：条件检查：观察者在不同朝向、蹲伏距离与视线范围内能否发现目标agent，返回真值。"
+  ],
+  "totle_numbers_selected": [
+    "# totle_numbers_selected：训练界面刷新：统计已选人数、计算招募装备费用与训练天数并更新界面文本及金币显示。"
+  ],
+  "equip_warehouse_set_inv": [
+    "# equip_warehouse_set_inv：自定义兵种取装界面：扣除仓库库存或对低级装备付费定制，设置装备槽并刷新展示。"
+  ],
+  "renew_custom_troop_num": [
+    "# renew_custom_troop_num：每日重算自定义兵种人数：清理非玩家部队中的自定义兵与督军，回收至玩家并归零已退役兵种数据。"
+  ],
+  "totle_weight_remew_for_sprint": [
+    "# totle_weight_remew_for_sprint：重置冲刺负重与体力：清零场景时间与负重点数，把玩家体力槽设为4000。"
+  ],
+  "monan_hide_troop_mesh": [
+    "# monan_hide_troop_mesh：隐藏漠南界面中所有兵种立绘与提示层。"
+  ],
+  "monan_renew_troop_mesh": [
+    "# monan_renew_troop_mesh：重置漠南界面：隐藏立绘并清空名称、文本与F键提示。"
+  ],
+  "monan_player_mesh": [
+    "# monan_player_mesh：漠南界面显示玩家名称并只展示玩家立绘。"
+  ],
+  "monan_hanjun_mesh": [
+    "# monan_hanjun_mesh：漠南界面显示汉军精锐立绘及对应兵种名。"
+  ],
+  "monan_xiongnujun_mesh": [
+    "# monan_xiongnujun_mesh：漠南界面显示匈奴骑手立绘及对应兵种名。"
+  ],
+  "monan_xiaowei_mesh": [
+    "# monan_xiaowei_mesh：漠南界面显示汉屯骑校尉立绘及对应兵种名。"
+  ],
+  "monan_sujian_mesh": [
+    "# monan_sujian_mesh：漠南界面显示苏建立绘及对应兵种名。"
+  ],
+  "monan_yulin_mesh": [
+    "# monan_yulin_mesh：漠南界面显示汉羽林骑立绘及对应兵种名。"
+  ],
+  "monan_huoqubing_mesh": [
+    "# monan_huoqubing_mesh：漠南界面显示霍去病立绘及对应兵种名。"
+  ],
+  "custom_troop_order_button": [
+    "# custom_troop_order_button：自定义兵种界面按钮：处理整装、解散、训练（不高于50级）与改名，复制到训练兵种并切换界面。"
+  ],
+  "wuyan_party_wuku_add_items": [
+    "# wuyan_party_wuku_add_items：向部队仓库槽位（601起）添加物品：已有则累加数量，否则占用空槽写入物品与数量。"
+  ],
+  "num_oil_and_nail_before_mission": [
+    "# num_oil_and_nail_before_mission：统计任务前玩家背包中油与铁蒺藜数量，分别写入$oil_num和$nail_num。"
+  ],
+  "lay_oil_and_nail": [
+    "# lay_oil_and_nail：战场中按O或P键布置油火或铁蒺藜陷阱，检查敌人距离与使用次数，生成场景道具并扣减数量。"
+  ],
+  "activate_oil_and_nail": [
+    "# activate_oil_and_nail：遍历油陷阱道具，将未激活者淡出并点燃生成大火，标记激活状态槽。"
+  ],
+  "fire_duration": [
+    "# fire_duration：推进烈火道具的燃烧计时，达到阈值后下沉并淡出消失。"
+  ],
+  "dive_soldier": [
+    "# dive_soldier：检测所有士兵与坐骑是否沉入水底阈值以下，将其溺毙或呛晕并播放音效；铁蒺藜伤害非人类单位并计数。"
+  ],
+  "dive_player": [
+    "# dive_player：处理玩家潜水憋气与溺水扣血、提升憋气上限，并对火焰范围内的agent按护甲扣血与播报灼伤。"
+  ],
+  "soldoer_way_troop_level_upgrade": [
+    "# soldoer_way_troop_level_upgrade：依据士兵之路贡献与等级，校验贡献后补足玩家部队中的汉材料官与功兵等兵种至目标人数。"
+  ],
+  "update_battle_map": [
+    "# update_battle_map：战场小地图刷新：更新各agent位置图标，统计己方、友军、敌军存活伤亡数、击杀与马血并更新文本。"
+  ],
+  "wuyan_update_agent_position_on_map": [
+    "# wuyan_update_agent_position_on_map：为战场agent创建并更新小地图圆点叠加层，按玩家、阵营或分队着色并依朝向定位。"
+  ],
+  "bf_add_shubing_to_party": [
+    "# bf_add_shubing_to_party：按玩家所属王国与自定义兵种方案(文化编号+选项)，向指定部队批量添加对应阵营的各级兵种。"
+  ],
+  "hx_no_wall": [
+    "# hx_no_wall：将所有城市标记为有城墙后，把指定城池与城镇的免城墙标记置1，用于无城墙判定。"
+  ],
+  "arctan": [
+    "# arctan：用枚举角度逼近输入正切值，返回0~89度的整数反正切角度到reg0。"
+  ],
+  "bf_count_members_in_party_reg11_with_attached": [
+    "# bf_count_members_in_party_reg11_with_attached：统计指定部队及其所有附属部队的总人数，结果写入reg11。"
+  ],
+  "bf_fieldai_init": [
+    "# bf_fieldai_init：初始化战场AI全局参数、各兵种已学路线与阵型，并设置各势力的兵营兵种槽位。"
+  ],
+  "bf_restore_fieldai_selection_from_backup": [
+    "# bf_restore_fieldai_selection_from_backup：若存在有效且不同的选择备份，则恢复战场AI选择值并清空备份。"
+  ],
+  "bf_fieldai_update_strategy": [
+    "# bf_fieldai_update_strategy：重新分配兵种类型并分析各队敌我构成，依已知阵型与兵力对比为各队选定策略、提示并处理战车调整。"
+  ],
+  "bf_reassign_heroes_troop_type": [
+    "# bf_reassign_heroes_troop_type：为非玩家队的英雄队长按其所在队兵种占比和武器盾牌特长设置战场AI单位类型。"
+  ],
+  "bf_fieldai_assign_team_strategy_adjustment": [
+    "# bf_fieldai_assign_team_strategy_adjustment：当队伍策略为3且无调整状态时，检查队长是否携带战车物品并据此设置战车状态槽。"
+  ],
+  "bf_fieldai_count_item_in_troop_inventory_reg1": [
+    "# bf_fieldai_count_item_in_troop_inventory_reg1：遍历指定角色的物品栏，统计某一物品的数量并写入reg1。"
+  ],
+  "bf_fieldai_get_leader_agent_reg1_of_team": [
+    "# bf_fieldai_get_leader_agent_reg1_of_team：查询指定队伍对应的队长角色ID写入reg1，找不到部队时回退为测试指挥官。"
+  ],
+  "bf_fieldai_lay_out_chariots_around_pos_with_radius": [
+    "# bf_fieldai_lay_out_chariots_around_pos_with_radius：以给定中心点与半径环形布置指定数量的战车场景道具，按地形法线定向并绑定所属队伍。"
+  ],
+  "bf_fieldai_push_out_chariots_of_team": [
+    "# bf_fieldai_push_out_chariots_of_team：将属于指定队伍的战车场景道具沿地形法线向后移动指定距离并播放动画。"
+  ],
+  "bf_rotate_pos_to_terrain_normal_direction_pos1": [
+    "# bf_rotate_pos_to_terrain_normal_direction_pos1：采样地面高度计算坡度与方向，把输入位置旋转到贴合地形法线的姿态并输出到pos1。"
+  ],
+  "bf_fieldai_assign_team_control": [
+    "# bf_fieldai_assign_team_control：按战场AI选择模式及各队是否知晓战术，设置各队是否启用AI控制并禁用分组按钮。"
+  ],
+  "bf_fieldai_team_get_percentages": [
+    "# bf_fieldai_team_get_percentages：按范围模式(敌方/己方/友方)汇总各队兵种数量并计算步兵、弓兵、骑兵、战象等占比到reg9~16。"
+  ],
+  "bf_fieldai_team_make_groups": [
+    "# bf_fieldai_team_make_groups：清空队伍编组后按所选策略将部队登记为多个兵种小组，填充整理小组、更新战术并设置重整冷却。"
+  ],
+  "bf_fieldai_register_group": [
+    "# bf_fieldai_register_group：校验队伍、路线与小组数上限后，在队伍槽位中登记一个新小组并初始化路线参数与冷却。"
+  ],
+  "bf_fieldai_get_existing_group_num_of_group_type_reg10": [
+    "# bf_fieldai_get_existing_group_num_of_group_type_reg10：统计指定队伍中某兵种类型小组的数量并输出到reg10。"
+  ],
+  "bf_fieldai_get_existing_group_num_of_route_type_reg10": [
+    "# bf_fieldai_get_existing_group_num_of_route_type_reg10：统计指定队伍中某路线类型小组的数量并输出到reg10。"
+  ],
+  "bf_fieldai_update_route_parameters": [
+    "# bf_fieldai_update_route_parameters：根据小组人数与路线类型(横线/方阵/环形/锥形/骑射)计算并写入各路线参数槽位。"
+  ],
+  "bf_update_pos_relative2_pos_with_scale": [
+    "# bf_update_pos_relative2_pos_with_scale：保持相对位置的朝向，按缩放百分比调整它与锚点位置之间的距离。"
+  ],
+  "bf_fieldai_update_group_tactic": [
+    "# bf_fieldai_update_group_tactic：战场AI小组战术主更新：依据威胁、边线、阵型、序列与跟随目标计算新战术及参数，更新移动目标并广播指令变化。"
+  ],
+  "bf_fieldai_print_command_change": [
+    "# bf_fieldai_print_command_change：按敌我/友方显示开关与颜色，输出小组切换指令时的战场提示消息。"
+  ],
+  "bf_fieldai_get_worthy_enemy_locations_pos20_pos21_pos22": [
+    "# bf_fieldai_get_worthy_enemy_locations_pos20_pos21_pos22：为小组挑选评分最高的敌方关键位置及跟随目标位置，写入pos20~22并记录主目标队伍编号。"
+  ],
+  "bf_fieldai_should_cavalry_free_attack_reg1": [
+    "# bf_fieldai_should_cavalry_free_attack_reg1：根据小组周围敌方兵种构成与友方骑兵数量，判断该骑兵或弓骑小组是否应转为自由攻击并写入reg1。"
+  ],
+  "bf_fieldai_analyse_enemy_composition_from_pos_with_radius": [
+    "# bf_fieldai_analyse_enemy_composition_from_pos_with_radius：统计指定位置半径内敌方存活未溃逃单位的总数与各类兵种数量到reg10~16。"
+  ],
+  "bf_fieldai_get_largest_infantry_team_group_reg10_reg11": [
+    "# bf_fieldai_get_largest_infantry_team_group_reg10_reg11：在敌方队伍中找出人数最多的步兵或弓兵小组，返回队伍与小组编号到reg10、reg11。"
+  ],
+  "bf_fieldai_get_immediate_threat_reg10_from_pos": [
+    "# bf_fieldai_get_immediate_threat_reg10_from_pos：统计指定位置2000范围内的敌方单位与骑兵数，超过阈值时返回敌人数到reg10，否则为0。"
+  ],
+  "bf_fieldai_get_enemy_cavalry_entanglement_reg10_from_pos_within_radius": [
+    "# bf_fieldai_get_enemy_cavalry_entanglement_reg10_from_pos_within_radius：根据指定半径内敌方骑兵的数量、密集程度与离散度，计算其纠缠/聚集等级0~2写入reg10。"
+  ],
+  "bf_fieldai_get_immediate_threat_reg10_from_pos_within_radius": [
+    "# bf_fieldai_get_immediate_threat_reg10_from_pos_within_radius：统计指定位置半径内敌方存活未溃逃人数与骑兵数，当敌兵加骑兵超过15或敌兵超过5时把敌兵数写入reg10，否则置0，用于即时威胁判断。"
+  ],
+  "bf_fieldai_count_enemy_reg10_from_pos_with_radius": [
+    "# bf_fieldai_count_enemy_reg10_from_pos_with_radius：统计指定位置半径内敌方存活且未溃逃的人类士兵数量，结果写入reg10，用于范围敌军数量检测。"
+  ],
+  "bf_fieldai_count_ranged_enemy_percentage_reg1_around_pos_with_radius": [
+    "# bf_fieldai_count_ranged_enemy_percentage_reg1_around_pos_with_radius：统计指定位置半径内敌方弓手、骑射手及玩家的加权分（玩家额外加9），结果写入reg1，用于远程威胁评估。"
+  ],
+  "bf_fieldai_count_living_group_members_reg10": [
+    "# bf_fieldai_count_living_group_members_reg10：统计指定队伍中属于该编组的存活未溃逃成员数，结果写入reg10。"
+  ],
+  "bf_fieldai_count_total_enemy_reg10": [
+    "# bf_fieldai_count_total_enemy_reg10：统计与指定队伍为敌的存活未溃逃人类士兵总数，结果写入reg10。"
+  ],
+  "bf_fieldai_count_total_enemy_infantry_reg10": [
+    "# bf_fieldai_count_total_enemy_infantry_reg10：统计敌方存活未溃逃且AI类型为10至19或0的步兵数量，结果写入reg10。"
+  ],
+  "bf_fieldai_count_total_enemy_archer_reg10": [
+    "# bf_fieldai_count_total_enemy_archer_reg10：统计敌方存活未溃逃且AI类型为30至39或0的单位数量，结果写入reg10，用于兵种统计。"
+  ],
+  "bf_fieldai_agent_exec": [
+    "# bf_fieldai_agent_exec：FieldAI主循环：重置编组轨道标记，统计玩家附近友军与敌军追击压力，并按路线类型与战术为存活士兵设置脚本化目的地或解除脚本控制。"
+  ],
+  "bf_fieldai_get_cone_row_num_reg10_reg11_reg12": [
+    "# bf_fieldai_get_cone_row_num_reg10_reg11_reg12：按编组内序号与每行增量推算锥形阵的行号、行内序号和该行宽度，分别写入reg10、reg11、reg12，增量非法时输出提示。"
+  ],
+  "bf_fieldai_get_cover_radius_from_position_reg10": [
+    "# bf_fieldai_get_cover_radius_from_position_reg10：根据队伍存储的位置聚类中心与指定位置索引，求该位置上存活友军到中心的最大距离并写入reg10，最小200。"
+  ],
+  "bf_fieldai_get_cover_radius_for_group_reg10": [
+    "# bf_fieldai_get_cover_radius_for_group_reg10：计算指定队伍指定编组内存活成员到编组平均位置的最大距离并写入reg10，用于掩护半径估算。"
+  ],
+  "bf_fieldai_get_initial_position_pos1": [
+    "# bf_fieldai_get_initial_position_pos1：根据编组平均位置与场景中心计算初始集结点pos1，按兵种向前偏移，并为队伍2以上添加横向站位偏移。"
+  ],
+  "bf_fieldai_get_group_destination": [
+    "# bf_fieldai_get_group_destination：读取编组的集结点坐标与朝向写入指定位置；坐标均为0时改用编组平均位置朝场景中心前进一步，并贴地。"
+  ],
+  "bf_fieldai_get_group_average_location": [
+    "# bf_fieldai_get_group_average_location：计算指定队伍指定编组内所有存活未溃逃成员的平均坐标，写入给定位置并贴地，人数不足2时不更新。"
+  ],
+  "bf_fieldai_get_group_alive_size_reg1": [
+    "# bf_fieldai_get_group_alive_size_reg1：统计指定队伍指定编组中存活且未溃逃的成员数，结果写入reg1。"
+  ],
+  "bf_fieldai_get_scene_center_location": [
+    "# bf_fieldai_get_scene_center_location：读取场景边界并计算场景中心坐标，写入给定位置参数。"
+  ],
+  "bf_fieldai_check_on_boundary_reg10": [
+    "# bf_fieldai_check_on_boundary_reg10：检查给定位置是否落在场景边界指定容差内，reg10返回0无、1左、2下、3右、4上。"
+  ],
+  "bf_fieldai_check_outside_boundary_reg10": [
+    "# bf_fieldai_check_outside_boundary_reg10：检查给定位置是否超出场景边界，reg10返回0未超出、1左、2下、3右、4上。"
+  ],
+  "bf_fieldai_bring_pos_back_to_boundary": [
+    "# bf_fieldai_bring_pos_back_to_boundary：将给定位置限制回场景边界内，越界时按边界内缩200单位修正坐标。"
+  ],
+  "bf_fieldai_bring_pos_back_to_boundary_with_margin": [
+    "# bf_fieldai_bring_pos_back_to_boundary_with_margin：先把位置限制回场景边界内缩200单位，再朝场景中心推进指定距离并贴地。"
+  ],
+  "bf_fieldai_get_tp_reg1": [
+    "# bf_fieldai_get_tp_reg1：根据编组编号计算该编组在队伍槽位中的起始偏移，结果写入reg1。"
+  ],
+  "bf_fieldai_fill_groups": [
+    "# bf_fieldai_fill_groups：为队伍补齐11/12类步兵编组缺口，并把未编组的存活非玩家士兵按类型推荐编入编组，更新成员计数。"
+  ],
+  "bf_pos_point_towards_pos_into_pos1": [
+    "# bf_pos_point_towards_pos_into_pos1：计算从源位置指向目标位置的朝向，将源位置原点与朝向写入pos1，使其Y轴指向目标。"
+  ],
+  "bf_advance_pos_towards_pos_into_pos1": [
+    "# bf_advance_pos_towards_pos_into_pos1：让源位置朝向目标位置后沿Y轴前进指定距离，结果写入pos1。"
+  ],
+  "bf_advance_pos_towards_pos_into_pos1_capped": [
+    "# bf_advance_pos_towards_pos_into_pos1_capped：让源位置朝目标前进，但前进距离不超过两点实际距离，结果写入pos1并贴地。"
+  ],
+  "bf_fieldai_recommand_group_num_reg10_for_agent_type": [
+    "# bf_fieldai_recommand_group_num_reg10_for_agent_type：为指定兵种在队伍中挑选类型匹配、目标人数未满且填充率最低的编组，编号写入reg10，无则-1。"
+  ],
+  "bf_fieldai_check_group_agent_type_reg11": [
+    "# bf_fieldai_check_group_agent_type_reg11：判断兵种类型是否可编入指定编组类型，支持混合编组、步兵和弓兵大类及骑兵弓兵合并规则，reg11返回0/1。"
+  ],
+  "bf_fieldai_attach_agent_to_group": [
+    "# bf_fieldai_attach_agent_to_group：把指定士兵加入队伍编组，写入其编组号、路线类型和组内序号，并递增编组人数与存活计数。"
+  ],
+  "bf_calc_desired_group_number_and_size_reg10_reg11": [
+    "# bf_calc_desired_group_number_and_size_reg10_reg11：根据编组类型和单位总数计算所需编组数量及每组人数上限，分别写入reg10和reg11。"
+  ],
+  "bf_fieldai_clear_groups": [
+    "# bf_fieldai_clear_groups：将指定队伍的编组数据区域槽位209至485全部清零，用于重置编组信息。"
+  ],
+  "bf_fieldai_clear_team_agent_associations": [
+    "# bf_fieldai_clear_team_agent_associations：清除指定队伍存活人类士兵的编组号、组内序号、路线类型及若干旧编组槽位标记。"
+  ],
+  "bf_fieldai_team_analysis": [
+    "# bf_fieldai_team_analysis：按AI类型统计队伍存活未溃逃非玩家成员，写入存活、步兵、盾兵、长柄兵、弓兵、骑兵、骑射和战象等队伍槽位并填reg9-17。"
+  ],
+  "bf_fieldai_get_agent_type_reg11": [
+    "# bf_fieldai_get_agent_type_reg11：综合兵种、英雄、坐骑、战象、远程弹药、盾牌和长柄武器判定单位AI类型并写入槽位、输出reg11。"
+  ],
+  "bf_agent_has_polearm_reg11": [
+    "# bf_agent_has_polearm_reg11：检查单位四个装备槽是否持有长柄武器（物品类型4），结果写入reg11。"
+  ],
+  "bf_agent_has_large_shield_reg11": [
+    "# bf_agent_has_large_shield_reg11：检查单位是否持有大盾（高度大于500或指定盾种，排除勾镶），结果写入reg11。"
+  ],
+  "bf_agent_has_shield_reg11": [
+    "# bf_agent_has_shield_reg11：检查单位四个装备槽中是否存在任意盾牌（物品类型7），结果写入reg11。"
+  ],
+  "bf_agent_has_ranged_and_ammo_reg11": [
+    "# bf_agent_has_ranged_and_ammo_reg11：检查单位是否同时拥有远程武器（类型8/9/16/17）且弹药大于0，结果写入reg11。"
+  ],
+  "bf_get_distance_between_agents_in_cm_reg12": [
+    "# bf_get_distance_between_agents_in_cm_reg12：取得两名单位的位置并计算间距，结果写入reg12。"
+  ],
+  "bf_fieldai_calc_positions": [
+    "# bf_fieldai_calc_positions：清空队伍位置聚类槽位后遍历存活人类士兵，把其归入指定半径内最近聚类或新建聚类，最多30个并更新中心。"
+  ],
+  "bf_fieldai_update_position_with_agent": [
+    "# bf_fieldai_update_position_with_agent：把士兵归入指定位置聚类，标记其位置索引，并按加权平均更新该聚类的坐标与权重。"
+  ],
+  "bf_fieldai_find_closest_position_from_agent_in_cm_reg10_reg11": [
+    "# bf_fieldai_find_closest_position_from_agent_in_cm_reg10_reg11：在队伍已记录的聚类位置中查找离目标士兵最近者，reg10返回距离、reg11返回索引（无则-1）。"
+  ],
+  "bf_fieldai_get_position_weight_reg10_pos": [
+    "# bf_fieldai_get_position_weight_reg10_pos：读取指定位置聚类的权重与平均坐标，把平均坐标写入给定位置并贴地，reg10返回权重。"
+  ],
+  "bf_fieldai_update_position_info_on_battle_map": [
+    "# bf_fieldai_update_position_info_on_battle_map：在战场地图上为队伍位置聚类创建或更新圆形标记，按敌我着色、按地图比例缩放，权重为0时隐藏。"
+  ],
+  "bf_fieldai_show_group_info_on_battle_map": [
+    "# bf_fieldai_show_group_info_on_battle_map：在战场地图上为编组目的地创建或更新旗帜标记，按兵种选择旗形，并依据可见性槽位显示或隐藏。"
+  ],
+  "bf_fieldai_print_out_team_position_wgts": [
+    "# bf_fieldai_print_out_team_position_wgts：调试输出指定队伍1至20号位置聚类的权重列表。"
+  ],
+  "bf_rescale_pos_from_old_fpscale": [
+    "# bf_rescale_pos_from_old_fpscale：把给定位置坐标按旧定点倍率换算到当前定点倍率。"
+  ],
+  "bf_fieldai_force_regroup_team": [
+    "# bf_fieldai_force_regroup_team：若队伍已启用FieldAI控制，则清空编组并按当前队伍策略重新生成编组。"
+  ],
+  "bf_fieldai_force_regroup": [
+    "# bf_fieldai_force_regroup：按队伍编号奇偶筛选已启用控制且有策略的队伍，发现未编组待命成员时补充玩家队伍编组或重建AI编组。"
+  ],
+  "bf_fieldai_get_command_string": [
+    "# bf_fieldai_get_command_string：把战术代码映射为本地化战术名称字符串并写入输出字符串寄存器。"
+  ],
+  "bf_fieldai_get_command_panel_string": [
+    "# bf_fieldai_get_command_panel_string：把战术代码映射为指挥面板使用的本地化战术名称并写入输出字符串寄存器。"
+  ],
+  "bf_fieldai_get_strategy_string": [
+    "# bf_fieldai_get_strategy_string：把阵型或策略编号0至7映射为本地化策略名称并写入输出字符串寄存器。"
+  ],
+  "bf_fieldai_get_type_string": [
+    "# bf_fieldai_get_type_string：把兵种类型编号映射为本地化兵种名称字符串并写入输出字符串寄存器。"
+  ],
+  "bf_fieldai_get_route_string": [
+    "# bf_fieldai_get_route_string：把路线编号1至5映射为本地化路线名称（线、方阵、环、锥、骑射环）并写入输出寄存器。"
+  ],
+  "bf_fieldai_count_battle_ready_group_members": [
+    "# bf_fieldai_count_battle_ready_group_members：统计指定队伍编组中存活未溃逃的成员数，并把结果写入该编组的存活计数槽位。"
+  ],
+  "bf_fieldai_count_troop_of_type_in_team_group_reg1": [
+    "# bf_fieldai_count_troop_of_type_in_team_group_reg1：统计指定队伍编组中指定AI类型的存活未溃逃成员数，结果写入reg1。"
+  ],
+  "bf_fieldai_count_friendly_ranged_reg1_from_pos_with_radius": [
+    "# bf_fieldai_count_friendly_ranged_reg1_from_pos_with_radius：统计指定位置半径内友方队伍（0至3队且非敌对）的远程兵AI类型20至29人数，结果写入reg1。"
+  ],
+  "bf_fieldai_check_if_team_knows_formation_reg1": [
+    "# bf_fieldai_check_if_team_knows_formation_reg1：判断队伍是否掌握指定阵型，按训练、演习对决、玩家/军师、队长英雄或势力兵种依次检查，reg1返回0/1。"
+  ],
+  "bf_fieldai_check_if_team_knows_route_reg1": [
+    "# bf_fieldai_check_if_team_knows_route_reg1：判断队伍是否掌握指定路线，按玩家与军师、演习对手、队长英雄、势力兵种及匪徒模板规则检查，reg1返回0/1。"
+  ],
+  "bf_fieldai_get_team_party_id_reg1": [
+    "# bf_fieldai_get_team_party_id_reg1：获取队伍关联的部队ID，处理玩家队、演习对手、训练队等特例，否则取队内士兵所属部队，结果写入reg1。"
+  ],
+  "bf_fieldai_check_troop_know_formation_reg1": [
+    "# bf_fieldai_check_troop_know_formation_reg1：读取兵种阵型知识掩码并检测指定阵型位，reg1返回是否已掌握。"
+  ],
+  "bf_fieldai_troop_learn_formation": [
+    "# bf_fieldai_troop_learn_formation：让兵种学习指定阵型，置位阵型知识掩码，并按条件显示学习提示。"
+  ],
+  "bf_fieldai_troop_unlearn_formation": [
+    "# bf_fieldai_troop_unlearn_formation：让兵种遗忘指定阵型，清除阵型知识掩码对应位，未掌握时输出错误提示。"
+  ],
+  "bf_fieldai_troop_unlearn_route": [
+    "# bf_fieldai_troop_unlearn_route：让兵种遗忘指定路线，转换路线编码后清除路线知识掩码对应位，未掌握时输出错误。"
+  ],
+  "bf_fieldai_check_troop_know_route_reg1": [
+    "# bf_fieldai_check_troop_know_route_reg1：检测兵种是否掌握指定路线，reg1返回0/1，同时把兵种名与路线名写入s10、s11。"
+  ],
+  "bf_fieldai_troop_learn_route": [
+    "# bf_fieldai_troop_learn_route：让兵种学习指定路线，置位路线知识掩码，并在条件满足时显示学习提示。"
+  ],
+  "bf_fieldai_translate_route_into_rcode_reg1": [
+    "# bf_fieldai_translate_route_into_rcode_reg1：把路线编号转换为路线知识掩码使用的编码，写入reg1。"
+  ],
+  "bf_fieldai_get_team_group_with_sequence_number_reg1": [
+    "# bf_fieldai_get_team_group_with_sequence_number_reg1：在队伍1至10号编组中查找序列状态等于目标序列号的已有编组，结果写入reg1，无则-1。"
+  ],
+  "bf_fieldai_get_team_group_sequence_status_reg10_reg11": [
+    "# bf_fieldai_get_team_group_sequence_status_reg10_reg11：读取编组序列状态的编码值，拆分为序列号reg10和子状态reg11。"
+  ],
+  "bf_fieldai_reassign_team_group_sequence": [
+    "# bf_fieldai_reassign_team_group_sequence：针对策略6重排队伍编组序列：取存活最多的10类编组为主组，其余依次赋予后续序列编号。"
+  ],
+  "bf_fieldai_get_gtype_icon_reg10": [
+    "# bf_fieldai_get_gtype_icon_reg10：把编组兵种类型映射为对应的FieldAI图标网格资源名，结果写入reg10。"
+  ],
+  "bf_fieldai_get_rtype_icon_reg10": [
+    "# bf_fieldai_get_rtype_icon_reg10：把路线类型映射为对应的FieldAI路线图标网格资源名，结果写入reg10。"
+  ],
+  "bf_fieldai_get_panel_sorted_serial_for_strategy_reg10": [
+    "# bf_fieldai_get_panel_sorted_serial_for_strategy_reg10：按阵型索引顺序统计兵种已掌握阵型数，返回目标策略在已学列表中的从0开始序号reg10。"
+  ],
+  "bf_fieldai_get_strategy_from_panel_sorted_serial_reg10": [
+    "# bf_fieldai_get_strategy_from_panel_sorted_serial_reg10：根据面板序号从兵种已掌握阵型列表中取回对应策略编号，结果写入reg10，未找到为0。"
+  ],
+  "bf_fieldai_panel_adjust_team_group_scale": [
+    "# bf_fieldai_panel_adjust_team_group_scale：按方向增减编组阵型缩放比例，步长20并限制在60至120范围，写回槽位并把编组号和比例存入reg2、reg3。"
+  ],
+  "bf_fieldai_update_order_panel": [
+    "# bf_fieldai_update_order_panel：刷新编组指挥面板文本与图标：更新控制方、命令、坐骑、武器、开火、人数、策略、冷却及文本与图标缩放。"
+  ],
+  "bf_scene_view_adjust_selected_agents_command": [
+    "# bf_scene_view_adjust_selected_agents_command：对场景视图中已选中且带标签的指定队伍士兵执行命令：1设置脚本目的地，2解除脚本控制。"
+  ],
+  "bf_fieldai_panel_adjust_selected_groups_command": [
+    "# bf_fieldai_panel_adjust_selected_groups_command：处理选中编组的指挥命令：校验可见性与就绪冷却，按代码设置固守、交战、跟随、自由、机动、对抗或AI控制并写目的地、冷却和音效。"
+  ],
+  "bf_fieldai_panel_adjust_strategy": [
+    "# bf_fieldai_panel_adjust_strategy：从面板序号取得新策略，冷却结束后写队伍策略并强制重组，切换离开策略3时处理战车状态与推出战车。"
+  ],
+  "bf_fieldai_panel_force_regroup": [
+    "# bf_fieldai_panel_force_regroup：在重组冷却结束后设置玩家主动重组标记，清空并重建当前策略下的队伍编组。"
+  ],
+  "bf_fieldai_agents_record_sub_class": [
+    "# bf_fieldai_agents_record_sub_class：记录指定队伍存活未溃逃人类士兵的原始division到单位槽位，供临时分组命令后恢复。"
+  ],
+  "bf_fieldai_agents_restore_sub_class": [
+    "# bf_fieldai_agents_restore_sub_class：从单位槽位恢复指定队伍存活人类士兵的division。"
+  ],
+  "bf_fieldai_send_order_to_selected_groups_via_tmp_sub_class": [
+    "# bf_fieldai_send_order_to_selected_groups_via_tmp_sub_class：把选中可见编组临时划入11分队统一下达命令，按命令码更新坐骑、开火、武器状态或阵型缩放，再恢复原分队并刷新面板。"
+  ],
+  "bf_fieldai_make_order_panel_addon": [
+    "# bf_fieldai_make_order_panel_addon：创建编组指挥面板附加界面：生成每组的选中高亮、复选框、兵种/路线图标、文本以及策略、重组和各类命令控件并刷新显示。"
+  ],
+  "bf_fieldai_battle_trigger_on_presentation_event_state_change": [
+    "# bf_fieldai_battle_trigger_on_presentation_event_state_change：响应指挥面板界面事件：切换编组勾选、下达坐骑/开火/武器/散开/靠拢命令、切换策略或强制重组，并把地图点击转为移动命令。"
+  ],
+  "bf_fieldai_count_ungrouped_ready_members_reg10_in_team": [
+    "# bf_fieldai_count_ungrouped_ready_members_reg10_in_team：统计指定队伍中存活未溃逃且尚未编组（编组号不大于0）的非玩家人类士兵数，写入reg10。"
+  ],
+  "bf_fieldai_rearrage_groups": [
+    "# bf_fieldai_rearrage_groups：对已设策略队伍中采用方阵路线的步兵编组执行成员重排，以优化前排配置。"
+  ],
+  "bf_fieldai_reorder_group_members": [
+    "# bf_fieldai_reorder_group_members：重排编组内士兵序号：模式1用临时物品槽记录并替换缺员，模式11把盾兵换到方阵外围、非盾兵换入内部。"
+  ],
+  "bf_get_team_number_of_ungroup_agents_reg1_reg2": [
+    "# bf_get_team_number_of_ungroup_agents_reg1_reg2：统计指定队伍存活未溃逃人类士兵中的未编组人数reg1及其占总人数百分比reg2。"
+  ],
+  "bf_appease_compiler": [
+    "# bf_appease_compiler：空操作占位：检查若干全局变量是否为0以引用这些变量，无实际游戏逻辑。"
+  ],
+  "get_type_of_the_troop": [
+    "# get_type_of_the_troop：根据坐骑、远程武器、长柄和盾牌装备判定兵种类型（步兵、近战骑、骑射、远程步、长柄、盾兵），玩家按实际装备特判，结果写入reg0。"
+  ],
+  "battle_team_objective_assigment": [
+    "# battle_team_objective_assigment：随机分配本场队伍目标并按敌我兵力平衡调整，计算坚守时长、伤亡上限、俘获数或击杀英雄等需求，写入队伍目标相关全局变量。"
+  ],
+  "battle_troop_objective_assigment": [
+    "# battle_troop_objective_assigment：统计敌方部队各兵种有效人数并排序，取人数最多兵种作为兵种目标，按士兵之路等级调整需求，写入兵种目标全局变量。"
+  ],
+  "cf_calculate_battle_objective_reward": [
+    "# cf_calculate_battle_objective_reward：检查战斗结果与目标有效且队伍或兵种目标达成时发放贡献值和金币奖励并显示提示，最后重置所有目标全局变量为-1。"
+  ],
+  "battle_objective_progress_data_update": [
+    "# battle_objective_progress_data_update：根据伤亡/受伤事件更新战场目标进度：累计敌方被俘、友军阵亡、敌将击杀，以及玩家击杀指定兵种的数量。"
+  ],
+  "bf_check_party_economic_type_reg1_to_reg6": [
+    "# bf_check_party_economic_type_reg1_to_reg6：评估聚落经济类型：计算农畜环境分、城市等级、文化组，并扫描附近产地取得特产物品和类别，结果写入reg1至reg6。"
+  ],
+  "bf_get_weighted_env_reg10": [
+    "# bf_get_weighted_env_reg10：对聚落中心及周围10个采样点地形评分加权，计算指定环境类型（畜牧或农业）的加权值写入reg10。"
+  ],
+  "bf_get_terrain_eval_reg10": [
+    "# bf_get_terrain_eval_reg10：根据地形类型和环境类型返回地形评分（畜牧或农业的适宜度），结果写入reg10。"
+  ],
+  "bf_produce_init": [
+    "# bf_produce_init：初始化区域性特产部队槽位，为马匹、玉石、绿松石、胭脂、雉羽、貂皮和珍珠等产地指定产物。"
+  ],
+  "bf_ministry_battle_aftermath": [
+    "# bf_ministry_battle_aftermath：处理朝堂遭遇战战后：触发外交敌对或开战，设置遭遇方敌友标记，清理朝堂会面全局变量并跳转到简单遭遇菜单。"
+  ],
+  "city_village_loot_result": [
+    "# city_village_loot_result：结算城镇村庄掠夺：降低关系与繁荣、记录日志、按产出和掠夺技能生成战利品、创建牛群并进入战利品界面。"
+  ],
+  "city_village_loot_icon_change": [
+    "# city_village_loot_icon_change：根据中心类型、所属势力和状态切换城镇/营地/长安的焚毁或正常地图图标。"
+  ],
+  "city_village_loot_party_exchange": [
+    "# city_village_loot_party_exchange：把来源部队的非英雄、非向导士兵及伤员转移给目标部队；目标为初始营地时补充20名当地向导并限制每堆转移数。"
+  ],
+  "cf_get_random_friendly_center_within_range": [
+    "# cf_get_random_friendly_center_within_range：在指定距离内随机挑选与来源部队同阵营或友好的中心，reg0返回选中的中心或-1。"
+  ],
+  "bf_check_faction_type_reg10": [
+    "# bf_check_faction_type_reg10：把势力或文化ID归入对应文化，再分类为势力类型编号写入reg10。"
+  ],
+  "bf_fieldai_check_center_formation_edu_type_reg1_to_reg3": [
+    "# bf_fieldai_check_center_formation_edu_type_reg1_to_reg3：判断中心是否提供步兵/骑兵阵型教育及战术教育等级，排除部分中心和势力，结果写入reg1至reg3。"
+  ],
+  "bf_fieldai_equip_trainer_for_center": [
+    "# bf_fieldai_equip_trainer_for_center：按中心所属势力文化取得城堡卫队兵种，复制其装备到测试指挥官并自动装备。"
+  ],
+  "bf_fieldai_check_troop_can_learn_route_reg1": [
+    "# bf_fieldai_check_troop_can_learn_route_reg1：检查兵种是否满足学习指定路线的参战次数、战术/骑术/骑射技能和智力或读书条件，reg1返回0/1。"
+  ],
+  "bf_fieldai_check_troop_can_learn_formation_reg1": [
+    "# bf_fieldai_check_troop_can_learn_formation_reg1：检查兵种是否满足学习指定阵型的参战/胜利次数、战术技能及已掌握路线前提，reg1返回0/1。"
+  ],
+  "bf_fieldai_get_formation_prereqs": [
+    "# bf_fieldai_get_formation_prereqs：根据阵型编号取得对应本地化先决条件字符串并写入输出寄存器。"
+  ],
+  "bf_fieldai_get_tactic_description_string": [
+    "# bf_fieldai_get_tactic_description_string：根据阵型/战术编号取得对应本地化说明字符串并写入输出寄存器。"
+  ],
+  "bf_fieldai_get_route_prereqs": [
+    "# bf_fieldai_get_route_prereqs：根据路线编号取得对应本地化先决条件字符串并写入输出寄存器。"
+  ],
+  "bf_fieldai_get_route_description_string": [
+    "# bf_fieldai_get_route_description_string：根据路线编号取得对应本地化说明字符串并写入输出寄存器。"
+  ],
+  "bf_troop_inventory_remove_items_of_type": [
+    "# bf_troop_inventory_remove_items_of_type：从兵种物品栏移除所有指定物品类型的物品，同时清空临时兵种trp_bf_temp2。"
+  ],
+  "bf_troop_inventory_remove_items_of_type_override_trp_temp2": [
+    "# bf_troop_inventory_remove_items_of_type_override_trp_temp2：保留兵种物品栏中非指定类型的物品：先存入trp_bf_temp2，清空后复制回来，从而移除指定物品类型。"
+  ],
+  "bf_troop_inventory_replace_items_of_same_type": [
+    "# bf_troop_inventory_replace_items_of_same_type：把兵种物品栏中与替换物品同类型的所有物品替换为指定替换物品。"
+  ],
+  "bf_troop_inventory_replace_weapons_with_wooden_counterparts": [
+    "# bf_troop_inventory_replace_weapons_with_wooden_counterparts：根据当前兵营势力类型，把兵种物品栏中的武器和弹药替换为练习用木制对应物。"
+  ],
+  "bf_global_controlled_spawn_troops_with_radii_around_pos1_override_pos11": [
+    "# bf_global_controlled_spawn_troops_with_radii_around_pos1_override_pos11：在pos1周围以随机角度和半径生成指定数量士兵，可覆盖同类型装备为木制武器、设置队伍与名称并恢复原装备。"
+  ],
+  "bf_spawn_troop_at_pos_override_weapons_with_item": [
+    "# bf_spawn_troop_at_pos_override_weapons_with_item：在指定位置生成兵种，生成前临时移除武器弹药并放入指定替换物品，生成后恢复原物品栏。"
+  ],
+  "bf_fieldai_training_signal_results": [
+    "# bf_fieldai_training_signal_results：根据训练结果全局变量淡化对应队伍人类士兵，显示成功或失败提示并在成功时播放胜利音效。"
+  ],
+  "bf_fieldai_training_aftermath": [
+    "# bf_fieldai_training_aftermath：处理FieldAI训练战后：成功则提示学会临时阵型，失败则移除该阵型，并重置训练全局变量与队伍信息。"
+  ],
+  "bf_fieldai_clear_team_info": [
+    "# bf_fieldai_clear_team_info：清空四个队伍的FieldAI初始化、存活计数、重组冷却、战车状态、编组、控制开关和预设策略，并重置保持全局标记。"
+  ],
+  "bf_fieldai_get_adjusted_major_battle_reqs_reg1_reg2": [
+    "# bf_fieldai_get_adjusted_major_battle_reqs_reg1_reg2：读取游戏平均难度，调用难度调整后的重大战役需求计算，结果写入reg1、reg2。"
+  ],
+  "bf_fieldai_get_adjusted_major_battle_reqs_with_given_diff_lvl_reg1_reg2": [
+    "# bf_fieldai_get_adjusted_major_battle_reqs_with_given_diff_lvl_reg1_reg2：按给定难度调整重大战役需求参数，最终把reg1固定为200、reg2至少为10。"
+  ],
+  "bf_fieldai_untag_party_heroes": [
+    "# bf_fieldai_untag_party_heroes：清除玩家主部队中所有英雄的重大战役参战标记槽位。"
+  ],
+  "bf_fieldai_update_major_battle_stats": [
+    "# bf_fieldai_update_major_battle_stats：为参与重大战役的玩家主部队英雄累加参战次数，胜利时累加胜利次数并清除参战标记；玩家累计伤亡达200时覆盖全部英雄。"
+  ],
+  "bf_fieldai_refresh_barrack_provider_inventory": [
+    "# bf_fieldai_refresh_barrack_provider_inventory：刷新兵营供给兵的金钱与物品栏，依据中心教育类型和势力类型配置汉军、草原或其他派系的装备与物资并排序。"
+  ],
+  "bf_fieldai_get_chariot_of_team_center_pos1_around_pos2_within_radius": [
+    "# bf_fieldai_get_chariot_of_team_center_pos1_around_pos2_within_radius：统计指定队伍在pos2半径内的武刚战车场景实例，将中心位置写入pos1，数量大于1时取平均坐标。"
+  ],
+  "bf_fieldai_get_chariot_radius_reg1_of_team": [
+    "# bf_fieldai_get_chariot_radius_reg1_of_team：计算指定队伍全部武刚战车到其平均中心的平均距离，结果写入reg1。"
+  ],
+  "bf_fieldai_get_infantry_array_geometric_center_to_pos": [
+    "# bf_fieldai_get_infantry_array_geometric_center_to_pos：根据步兵编组人数、每行人数和行距计算方阵纵深及居中偏移，把以编组目的地为基准的几何中心写入输出位置。"
+  ],
+  "bf_fieldai_find_a_known_tactic_reg1": [
+    "# bf_fieldai_find_a_known_tactic_reg1：在1至6号阵型中查找兵种最先掌握的阵型编号，结果写入reg1，无则0。"
+  ],
+  "bf_detach_all_non_aux_parties_from_player_party": [
+    "# bf_detach_all_non_aux_parties_from_player_party：遍历附着在玩家主部队上的活跃部队，分离不属特殊类型21且非已认领的非辅助部队。"
+  ],
+  "bf_fieldai_init_or_update_object_timer": [
+    "# bf_fieldai_init_or_update_object_timer：创建或更新战场目标计时进度条与文本，显示剩余小时、分钟、秒并更新进度值。"
+  ],
+  "bf_orientate_pos_y_axis_towards_pos_override_pos0": [
+    "# bf_orientate_pos_y_axis_towards_pos_override_pos0：调整目标位置朝向，使其Y轴指向另一位置（含偏航与俯仰旋转），并保留原点坐标。"
+  ],
+  "bf_orientate_pos_x_axis_towards_pos_override_pos0": [
+    "# bf_orientate_pos_x_axis_towards_pos_override_pos0：先使位置Y轴指向目标，再绕Z轴旋转90度，使其X轴指向目标位置。"
+  ],
+  "bf_orientate_pos_z_axis_towards_pos_override_pos0": [
+    "# bf_orientate_pos_z_axis_towards_pos_override_pos0：先使位置Y轴指向目标，再绕X轴旋转-90度，使其Z轴指向目标位置。"
+  ],
+  "bf_set_overlay_scale": [
+    "# bf_set_overlay_scale：按千分比定点倍率设置界面覆盖层的统一大小。"
+  ],
+  "bf_scene_view_env_summary_s10": [
+    "# bf_scene_view_env_summary_s10：汇总场景视图环境信息到s10：识别训练模拟、夜晚和雾天，无特殊情况显示普通环境，否则拼接标记和最大可视距离。"
+  ],
+  "bf_init_scene_view": [
+    "# bf_init_scene_view：初始化战场场景视图：创建消息、环境标签、小地图、命令/战术/跟随/改道/镜头面板及编组/武将标签卡片，并按侦察战术、夜晚和雾限定最大视野距离。"
+  ],
+  "bf_update_scene_view": [
+    "# bf_update_scene_view：每帧刷新场景视图：按选中状态更新武将和编组标签与卡片，刷新小地图统计、重整与改道冷却文本及跟随/对抗箭头。"
+  ],
+  "bf_clear_scene_view": [
+    "# bf_clear_scene_view：把初始化生成的调试旗杆和旗帜道具移到地下(z=-3000)，用于退出或清理场景视图时隐藏调试物件。"
+  ],
+  "bf_scene_view_assign_follow_oppose_parameters_to_selected_team_groups": [
+    "# bf_scene_view_assign_follow_oppose_parameters_to_selected_team_groups：对队伍中已选中且可见的编组写入对抗(11)或跟随(12/16)命令及面板距离、方向、朝向参数，并标记为玩家控制。"
+  ],
+  "bf_get_first_selected_team_group_of_fieldai_command_reg1": [
+    "# bf_get_first_selected_team_group_of_fieldai_command_reg1：在队伍编组1~N中查找首个已选中且当前命令等于给定ID的编组，编号写入reg1，未找到写0。"
+  ],
+  "bf_scene_view_init_team_follow_oppose_panel_parameters": [
+    "# bf_scene_view_init_team_follow_oppose_panel_parameters：展开跟随/对抗面板时，从首个处于对应命令的已选编组读取距离、方向和朝向参数；若无则使用对抗8000或跟随3000/180/1默认值。"
+  ],
+  "bf_scene_view_get_direction_distance_from_wheel": [
+    "# bf_scene_view_get_direction_distance_from_wheel：根据鼠标相对跟随轮盘中心的偏移计算距离与极角，写入面板距离和方向全局变量供跟随/对抗指令使用。"
+  ],
+  "bf_scene_view_update_follow_arrow_location_on_wheel": [
+    "# bf_scene_view_update_follow_arrow_location_on_wheel：依据面板方向、距离与朝向，用正弦余弦计算偏移并把跟随箭头覆盖层摆到轮盘对应位置并旋转。"
+  ],
+  "bf_scene_view_update_panel_layout": [
+    "# bf_scene_view_update_panel_layout：按各面板展开标志重排或显隐场景视图界面，依据所选编组状态刷新本地命令高亮及跟随/战术/镜头/改道/小地图显示。"
+  ],
+  "bf_scene_view_update_change_route_screen": [
+    "# bf_scene_view_update_change_route_screen：刷新改道界面：分析所选编组兵种构成，按比例和已学路线显示可选兵种与路线按钮，并展示冷却/禁止提示或确认按钮。"
+  ],
+  "bf_scene_view_group_composition_analysis": [
+    "# bf_scene_view_group_composition_analysis：统计队伍指定编组中存活未溃逃人形单位的兵种类型，输出总数及步兵、盾步、长柄、远程、骑兵、弓骑、象兵占比到reg10~reg17。"
+  ],
+  "bf_scene_view_check_team_selected_groups_blunt_use_reg1": [
+    "# bf_scene_view_check_team_selected_groups_blunt_use_reg1：检查已选编组的钝器使用状态是否一致：读取编组状态槽，一致则把该值写入reg1，否则/未选中写-1。"
+  ],
+  "bf_scene_view_check_team_selected_groups_mounted_reg1": [
+    "# bf_scene_view_check_team_selected_groups_mounted_reg1：检查已选编组的坐骑状态是否一致：读取编组坐骑状态槽，一致则把该值写入reg1，否则/未选中写-1，用于上下马按钮高亮。"
+  ],
+  "bf_scene_view_check_team_selected_groups_ranged_reg1": [
+    "# bf_scene_view_check_team_selected_groups_ranged_reg1：检查已选编组的远程射击状态是否一致：读取编组远程状态槽，一致则输出该值到reg1，否则/未选中输出-1。"
+  ],
+  "bf_scene_view_check_team_selected_groups_consistent_command_reg1": [
+    "# bf_scene_view_check_team_selected_groups_consistent_command_reg1：检查已选编组的当前命令是否一致：读取编组tactic槽，全部相同时返回该命令ID到reg1，否则或未选中返回-1。"
+  ],
+  "bf_relocate_overlay_on_value": [
+    "# bf_relocate_overlay_on_value：按可见性值0/1把覆盖层在原位与屏外(+2000)坐标间移动以显隐并保留位置，跟随滑条有特殊复位。"
+  ],
+  "bf_get_troop_banner_spr_reg1": [
+    "# bf_get_troop_banner_spr_reg1：读取兵种自定义旗帜道具槽，若未设置则回退到其所属阵营的旗帜道具槽，结果写入reg1供战场旗杆显示。"
+  ],
+  "bf_move_banner_to_pos_with_scale_override_pos0pos1": [
+    "# bf_move_banner_to_pos_with_scale_override_pos0pos1：按指定缩放设置旗杆与旗面道具并放到相机前方目标点，同时计算旗面相对旗杆的垂直和前后偏移。"
+  ],
+  "bf_scene_view_send_message": [
+    "# bf_scene_view_send_message：若战场场景视图演示处于激活状态，则设置顶部提示文本覆盖层并把显示倒计时设为给定毫秒时长。"
+  ],
+  "bf_scene_view_show_button_message": [
+    "# bf_scene_view_show_button_message：按被点击的覆盖层按钮显示对应提示（改道训练限制、本地面板说明、环境摘要等），并刷新改道界面冷却或右侧标签提示。"
+  ],
+  "bf_get_team_color_reg1": [
+    "# bf_get_team_color_reg1：按与玩家队伍的关系计算队伍颜色：玩家浅红、敌方(编号>1)深红、敌方1队蓝色、其他友方黄色，结果写入reg1。"
+  ],
+  "bf_get_team_highlight_color_reg1": [
+    "# bf_get_team_highlight_color_reg1：返回队伍高亮颜色，当前对所有非负队伍号恒定写入白色到reg1。"
+  ],
+  "bf_check_if_pos_visible_to_camera_reg1_override_reg2pos0pos1pos2": [
+    "# bf_check_if_pos_visible_to_camera_reg1_override_reg2pos0pos1pos2：判断目标点是否在窗口内、不超雾距且相机射线未被遮挡(命中点距目标≤5米)，可见性写reg1，射线命中写reg2。"
+  ],
+  "bf_scene_view_init_agent_right_tag": [
+    "# bf_scene_view_init_agent_right_tag：为武将创建右侧标签按钮与文本覆盖层，设置将领名和选中提示，写入该agent的场景视图标签槽并立即刷新。"
+  ],
+  "bf_scene_view_update_agent_right_tag": [
+    "# bf_scene_view_update_agent_right_tag：按武将是否存活有效以及是否被选中，切换右侧标签文本颜色为深灰、白色或黑色。"
+  ],
+  "bf_scene_view_init_team_group_right_tag": [
+    "# bf_scene_view_init_team_group_right_tag：按编组兵种选择四象旗帜网格，用天干名创建右侧标签按钮、文本和冷却条覆盖层并存入队伍槽位，随后刷新。"
+  ],
+  "bf_scene_view_update_team_group_right_tag": [
+    "# bf_scene_view_update_team_group_right_tag：刷新编组右侧标签：按可见性、存活数和选中/玩家控制状态着色文本，更新冷却最大值与进度条宽度颜色及显隐。"
+  ],
+  "bf_scene_view_arrange_team_right_tags": [
+    "# bf_scene_view_arrange_team_right_tags：把武将右侧标签纵向排列，并将最多10个编组标签按两列排布，设置按钮、文本与冷却状态条的位置。"
+  ],
+  "bf_scene_view_init_agent_card": [
+    "# bf_scene_view_init_agent_card：为武将创建底部卡片覆盖层(背景按钮、姓名、信息文本和兵种头像tableau)，写入agent卡片槽并调用更新。"
+  ],
+  "bf_scene_view_update_agent_card": [
+    "# bf_scene_view_update_agent_card：刷新武将卡片：读取卡片信息文本层，把当前生命值和移动状态写入显示内容。"
+  ],
+  "bf_scene_view_init_team_group_card": [
+    "# bf_scene_view_init_team_group_card：为编组创建卡片：天干名、兵种与远程图标、代表单位头像tableau和坐骑标记，写入队伍卡片槽并更新显示。"
+  ],
+  "bf_scene_view_update_team_group_card": [
+    "# bf_scene_view_update_team_group_card：读取编组存活与总人数、命令及跟随目标、坐骑/射击/武器模式，拼接命令说明并刷新编组卡片信息文本。"
+  ],
+  "bf_scene_view_arrange_cards_override_pos5": [
+    "# bf_scene_view_arrange_cards_override_pos5：统计已选武将与编组卡片数计算水平间距，逐个排到屏幕下方，未选中卡片移到屏外(-1999,-1999)。"
+  ],
+  "bf_scene_view_move_agent_card_to_pos_override_pos0": [
+    "# bf_scene_view_move_agent_card_to_pos_override_pos0：按目标位置摆放单个武将卡片的按钮、头像、姓名和信息层，按卡片序号及是否骑马调整显隐与偏移。"
+  ],
+  "bf_check_troop_is_mounted_reg1": [
+    "# bf_check_troop_is_mounted_reg1：判断兵种是否骑马：英雄需troop_is_mounted，普通兵检查is_mounted或guarantee_horse，结果写入reg1。"
+  ],
+  "bf_scene_view_move_team_group_card_to_pos_override_pos0": [
+    "# bf_scene_view_move_team_group_card_to_pos_override_pos0：按目标位置摆放编组卡片的按钮、头像、姓名、兵种与远程图标及信息层，按卡片序号切换精简或完整显示。"
+  ],
+  "bf_scene_view_init_agent_tag": [
+    "# bf_scene_view_init_agent_tag：为武将创建头顶标签覆盖层(队伍色背景、姓名和信息文本)，把句柄写入agent标签槽并立即刷新。"
+  ],
+  "bf_scene_view_update_agent_tag_override_pos5pos6": [
+    "# bf_scene_view_update_agent_tag_override_pos5pos6：刷新武将头顶标签：计算相机可见性、生命与状态文本，按高亮级别设置背景色和透明度并投影移动标签。"
+  ],
+  "bf_scene_view_move_agent_tag_to_pos_override_pos0": [
+    "# bf_scene_view_move_agent_tag_to_pos_override_pos0：把武将头顶标签的背景、姓名和生命信息覆盖层摆到给定屏幕投影坐标，并附加固定偏移。"
+  ],
+  "bf_scene_view_move_away_agent_tag_override_pos0pos1": [
+    "# bf_scene_view_move_away_agent_tag_override_pos0pos1：把武将头顶标签移到屏外(1999,1999)以隐藏。"
+  ],
+  "bf_scene_view_init_team_group_tag": [
+    "# bf_scene_view_init_team_group_tag：为编组创建地图标签：按兵种取四象图标、天干名、队伍底色与信息文本，写入队伍标签槽并刷新。"
+  ],
+  "bf_scene_view_update_team_group_tag_override_pos5pos6": [
+    "# bf_scene_view_update_team_group_tag_override_pos5pos6：刷新编组头顶标签：按高亮级别切换底色与透明度，拼装存活数、命令、跟随目标、坐骑和射击状态并投影移动标签。"
+  ],
+  "bf_scene_view_move_team_group_tag_to_pos_override_pos0": [
+    "# bf_scene_view_move_team_group_tag_to_pos_override_pos0：把编组标签的背景、名称、兵种与远程图标及信息层摆到指定投影位置，并写回reg11~reg14坐标与标识。"
+  ],
+  "bf_scene_view_move_away_team_group_tag_override_pos0pos1": [
+    "# bf_scene_view_move_away_team_group_tag_override_pos0pos1：把编组头顶标签移到屏外(-1999,-1999)以隐藏。"
+  ],
+  "bf_scene_view_flip_agent_selection": [
+    "# bf_scene_view_flip_agent_selection：翻转武将选中槽，并相应把右侧标签按钮提示切换为取消选中或选中。"
+  ],
+  "bf_scene_view_select_agent": [
+    "# bf_scene_view_select_agent：选中单个武将：若原先未选中则收起跟随/对抗面板并刷新布局，设置选中槽并更新标签提示。"
+  ],
+  "bf_scene_view_unselect_agent": [
+    "# bf_scene_view_unselect_agent：取消武将选中槽，并在场景视图演示激活时把右侧标签提示恢复为选中。"
+  ],
+  "bf_flip_team_group_selection": [
+    "# bf_flip_team_group_selection：翻转编组选中状态：未选则选中并提示取消，已选则取消并提示选中。"
+  ],
+  "bf_select_team_group": [
+    "# bf_select_team_group：将编组控制状态个位设为1(选中)并保留十位玩家控制标志；若原先未选且跟随/对抗面板展开则收起并刷新布局。"
+  ],
+  "bf_unselect_team_group": [
+    "# bf_unselect_team_group：将编组控制状态个位清0以取消选中，保留十位玩家控制标志。"
+  ],
+  "bf_mark_team_group_user_control": [
+    "# bf_mark_team_group_user_control：将编组控制状态十位设为1以标记玩家手动控制，保留个位选中状态。"
+  ],
+  "bf_unmark_team_group_user_control": [
+    "# bf_unmark_team_group_user_control：将编组控制状态十位清0以取消玩家手动控制，保留个位选中状态。"
+  ],
+  "bf_camera_movement_control_pos32": [
+    "# bf_camera_movement_control_pos32：按镜头模式处理方向键平移、右键旋转和滚轮调速，限制雾距、场景边界、离地高度与俯仰角后写回任务镜头位置。"
+  ],
+  "bf_scene_view_record_camera_location": [
+    "# bf_scene_view_record_camera_location：把当前任务镜头位置(x,y,z)及绕z/x旋转角记录到$bf_scene_view_camera_*全局变量。"
+  ],
+  "bf_scene_view_fetch_camera_location_to_pos": [
+    "# bf_scene_view_fetch_camera_location_to_pos：使用已记录的镜头坐标与旋转角初始化并设置指定位置变量，供镜头复位时恢复视角。"
+  ],
+  "bf_scene_view_record_mouse_location": [
+    "# bf_scene_view_record_mouse_location：读取当前鼠标屏幕坐标并记录到$bf_last_mouse_x和$bf_last_mouse_y全局变量。"
+  ],
+  "bf_get_mouse_projection_in_scene_reg1_override_pos0pos1": [
+    "# bf_get_mouse_projection_in_scene_reg1_override_pos0pos1：把鼠标相对屏幕中心的偏移转换为相机旋转并投射射线；命中时在覆盖位置写入命中点且reg1=1，否则reg1=0。"
+  ],
+  "bf_get_first_selected_agent_group_of_team_reg1_reg2": [
+    "# bf_get_first_selected_agent_group_of_team_reg1_reg2：查找队伍中首个拥有卡片的存活人形单位，否则找首个已选中编组；目标写reg1，类型(1/2)写reg2，无则-1。"
+  ],
+  "bf_select_team_group_or_tagged_agent_closest_to_pos_reg1_override_pos0": [
+    "# bf_select_team_group_or_tagged_agent_closest_to_pos_reg1_override_pos0：在目标位置附近(武将≤5米、可见编组≤10米)查找队伍最近的武将或编组，清空原选择后选中它。"
+  ],
+  "bf_scene_view_unselect_team_agents": [
+    "# bf_scene_view_unselect_team_agents：遍历队伍中带卡片的人类单位并逐个取消选中。"
+  ],
+  "bf_scene_view_unselect_team_groups": [
+    "# bf_scene_view_unselect_team_groups：遍历队伍全部编组并逐个取消选中。"
+  ],
+  "bf_scene_view_unselect_team_all": [
+    "# bf_scene_view_unselect_team_all：依次取消该队伍所有武将和所有编组的选中状态。"
+  ],
+  "bf_scene_view_move_away_map_agents": [
+    "# bf_scene_view_move_away_map_agents：把小地图上人类单位标记和各编组地图覆盖层移到屏外(2000,2000)以隐藏。"
+  ],
+  "bf_scene_view_update_agents_stats_and_mini_map": [
+    "# bf_scene_view_update_agents_stats_and_mini_map：遍历人类单位更新小地图坐标与透明度，按玩家/友军/敌军统计存活、战伤、溃逃、阵亡数及各分队存活数，并刷新地图命令旗标。"
+  ],
+  "bf_scene_view_get_order_cd_reg1": [
+    "# bf_scene_view_get_order_cd_reg1：按玩家战术技能、幸运和命令ID换算命令冷却时间，结果钳制为非负后写入reg1。"
+  ],
+  "bf_scene_view_check_overlay_hit": [
+    "# bf_scene_view_check_overlay_hit：统一处理场景视图覆盖层点击：选中武将与编组、切换各命令/战术/镜头面板、下达本地/跟随/对抗/改道/重整命令并播放语音，以及处理小地图点击寻址。"
+  ],
+  "bf_scene_view_refresh_team_group_agent_group_attributes": [
+    "# bf_scene_view_refresh_team_group_agent_group_attributes：把编组的新路线类型同步写入该编组所有存活未溃逃人形单位的agent路线类型槽。"
+  ],
+  "bf_scene_view_advance_selected_groups_hold_location_distance_angle": [
+    "# bf_scene_view_advance_selected_groups_hold_location_distance_angle：对已选且可见编组，按其当前位置沿指定方向角前进指定距离，更新编组目的地x/y坐标槽；不可见则提示。"
+  ],
+  "bf_scene_view_rotate_selected_groups_hold_direction_angle": [
+    "# bf_scene_view_rotate_selected_groups_hold_direction_angle：对已选且可见编组，把其目的地朝向槽累加角度增量并归一到±360内；不可见则提示。"
+  ],
+  "bf_scene_view_set_key_map": [
+    "# bf_scene_view_set_key_map：初始化场景视图快捷键映射全局变量(清屏、各面板、选将、选1~10编组及各命令热键)。"
+  ],
+  "bf_scene_view_get_team_first_selected_group_reg1": [
+    "# bf_scene_view_get_team_first_selected_group_reg1：返回队伍中第一个已选中编组的编号到reg1，无选中则写0。"
+  ],
+  "bf_scene_view_check_shortcut_key_hits": [
+    "# bf_scene_view_check_shortcut_key_hits：处理场景视图快捷键：清屏/切换面板，冻结冷却期内拦截命令，按数字键选将或编组，并触发各命令与射击模式热键。"
+  ],
+  "bf_scene_view_clear_screen": [
+    "# bf_scene_view_clear_screen：收起所有展开面板与帮助、关闭小地图、取消全部编组和武将选中并刷新布局。"
+  ],
+  "bf_scene_view_get_team_route_change_cd_reg1": [
+    "# bf_scene_view_get_team_route_change_cd_reg1：根据玩家队伍(教学时取军事顾问或玩家)的战术、领导力和幸运计算改道冷却秒数，敌方固定30秒，结果写reg1。"
+  ],
+  "bf_scene_view_get_command_string": [
+    "# bf_scene_view_get_command_string：将命令ID映射为对应提示字符串ID并写入指定目标字符串变量，供编组标签显示命令名。"
+  ],
+  "bf_fieldai_get_group_name_to_string": [
+    "# bf_fieldai_get_group_name_to_string：按编组编号取天干编号字符串(str_bf_chinese_tiangan_0+N)并写入目标字符串变量。"
+  ],
+  "bf_fieldai_check_team_group_command_radius_from_agent_reg1": [
+    "# bf_fieldai_check_team_group_command_radius_from_agent_reg1：按队长领导力、铁骨和力量计算指挥半径(基础40米)，判断其与编组平均位置距离是否在范围内，结果写reg1(1/0)。"
+  ],
+  "bf_fieldai_report_player_team_group_command_readiness": [
+    "# bf_fieldai_report_player_team_group_command_readiness：查询玩家队伍某编组的命令就绪码并拼出天干名与状态提示；状态0不提示，状态5且玩家战术≥3不提示，其余显示消息。"
+  ],
+  "bf_fieldai_get_team_group_command_readiness_reg1_reg2": [
+    "# bf_fieldai_get_team_group_command_readiness_reg1_reg2：综合存活数、冷却、可见性与指挥半径、附近敌军及即时威胁计算编组命令就绪等级写入reg1，剩余冷却写入reg2。"
+  ],
+  "bf_fieldai_check_vanilla_shortcut_key_hits": [
+    "# bf_fieldai_check_vanilla_shortcut_key_hits：处理非面板快捷键：数字键选编组并播报状态和语音，F1显示操作帮助，执行原地坚守/接敌/对抗/自由战斗/跟随/AI等命令。"
+  ],
+  "bf_get_fog_rain_from_map_terrain_and_time": [
+    "# bf_get_fog_rain_from_map_terrain_and_time：按队伍地形、时段、海拔坡度采样、季节、大雪与山岚开关及幸运推算雨强和雾距，并缓存到全局天气变量。"
+  ],
+  "bf_print_current_weather": [
+    "# bf_print_current_weather：调用地形天气描述脚本生成当前天气或地形知识文本并通过消息显示。"
+  ],
+  "bf_get_terrain_s10": [
+    "# bf_get_terrain_s10：结合雨强/雾距及队伍侦察与寻路技能，生成当前天气或降雨、起雾概率提示文本写入s10。"
+  ],
+  "bf_sample_party_terrain_curvature_type_with_radius": [
+    "# bf_sample_party_terrain_curvature_type_with_radius：在目标队伍周围半径上取30个采样点，统计水桥样本与相对高差，输出凹凸类型到reg1、水桥数reg2、有符号起伏均方根reg3。"
+  ],
+  "bf_sample_party_immediate_slope_reg1": [
+    "# bf_sample_party_immediate_slope_reg1：用临时队伍在目标点坐标±20处采高度，计算x/y方向高差梯度并换算为即时坡度角写入reg1。"
+  ],
+  "bf_update_visibility_of_agents": [
+    "# bf_update_visibility_of_agents：按玩家战术技能设定可见距离(11米+战术×1米)，结合相机可见性与到玩家距离更新存活人类单位的scene_view_visible槽。"
+  ],
+  "bf_npc_cards_init": [
+    "# bf_npc_cards_init：初始化NPC卡牌系统：设置卡牌槽范围101-155，将54个武将/特殊兵种与对应模型写入卡牌与模型物品槽，并清零已获得标记。"
+  ],
+  "bf_find_first_acquired_card_reg1": [
+    "# bf_find_first_acquired_card_reg1：遍历全部NPC卡牌槽，找到第一张已获得卡牌的卡槽号存入reg1，无则-1。"
+  ],
+  "bf_update_npc_cards_layout": [
+    "# bf_update_npc_cards_layout：刷新卡牌图鉴界面：根据当前选中序列计算上一/下一可用卡并移动选中、左、右卡牌图像与文字，调整全部卡牌图标位置缩放与选中条。"
+  ],
+  "bf_npc_cards_find_previous_available_serial_reg1": [
+    "# bf_npc_cards_find_previous_available_serial_reg1：给定当前卡牌序列号，向前查找最接近的已获得卡牌序列号并写入reg1，无则-1。"
+  ],
+  "bf_give_br_a_drink": [
+    "# bf_give_br_a_drink：请酒馆人物喝酒：增加请酒次数$bf_br_drink_num、显示提示并向玩家扣除40金币。"
+  ],
+  "bf_get_random_suggestions_s22": [
+    "# bf_get_random_suggestions_s22：按类别筛选可用提示条目（含任务状态与条件过滤）写入临时物品槽，随机挑选一条文本存入s22。"
+  ],
+  "bf_set_music_and_env": [
+    "# bf_set_music_and_env：若传入曲目ID处于酒馆曲目范围内则播放该曲目，否则不做处理。"
+  ],
+  "bf_get_num_of_obtained_cards_reg1_reg2": [
+    "# bf_get_num_of_obtained_cards_reg1_reg2：统计已获得NPC卡牌数量写入reg1，并把第一个未获得卡牌的卡槽号写入reg2。"
+  ],
+  "bf_calc_new_card_price_reg1": [
+    "# bf_calc_new_card_price_reg1：按出售次数与玩家魅力计算新卡牌价格：基础1000加每次100，再乘魅力折扣系数（最低70%）写入reg1。"
+  ],
+  "bf_npc_cards_find_next_available_serial_reg1": [
+    "# bf_npc_cards_find_next_available_serial_reg1：给定当前卡牌序列号，向后查找最接近的已获得卡牌序列号写入reg1，无则-1。"
+  ],
+  "bf_convert_serial_to_overlay_reg1": [
+    "# bf_convert_serial_to_overlay_reg1：将卡牌序列号（从1开始）转换为对应图像overlay编号，加上首张图像偏移后写入reg1。"
+  ],
+  "bf_npc_cards_overlay_hit": [
+    "# bf_npc_cards_overlay_hit：处理卡牌界面点击：点击指示条切换选中卡、左右卡翻页，或关闭界面，随后刷新卡牌布局。"
+  ],
+  "bf_npc_cards_check_via_talk": [
+    "# bf_npc_cards_check_via_talk：与卡牌NPC对话时检查是否满足好感条件（>30或>-50）或属于固定名单，满足则授予该NPC卡牌。"
+  ],
+  "bf_npcs_give_card_troop": [
+    "# bf_npcs_give_card_troop：若指定兵种是卡牌持有者且尚未获得，则标记其已获得、播放音效并在消息中提示玩家。"
+  ],
+  "bf_nonmonetary_init": [
+    "# bf_nonmonetary_init：初始化各城镇/村庄的物物交换经济类型槽位：按经济类型区分并排除特定势力与中心，中立点设为类型4。"
+  ],
+  "bf_nm_overlay_hit": [
+    "# bf_nm_overlay_hit：处理物物交换界面点击：关闭、确认交换（扣除玩家与商人物资并双向转移）、选择商人/玩家商品行，然后刷新界面。"
+  ],
+  "bf_nm_update_interface": [
+    "# bf_nm_update_interface：刷新物物交换界面：统计双方库存、更新数量文本与选中商品高亮，并计算可兑换数量、库存空间和确认按钮状态。"
+  ],
+  "bf_nm_calc_exchange_amounts_reg1_reg2": [
+    "# bf_nm_calc_exchange_amounts_reg1_reg2：按城镇价格计算双方商品兑换比例：根据价格差比值档位返回较贵与较便宜商品数量到reg1、reg2。"
+  ],
+  "bf_adjust_centers_inventory": [
+    "# bf_adjust_centers_inventory：为各活跃城镇补充特产库存：按中心经济类型获取特产物品，向对应城镇或马匹商人随机追加货物。"
+  ],
+  "bf_get_goods_price_at_center_reg1": [
+    "# bf_get_goods_price_at_center_reg1：计算商品在某中心的价格：取购买价系数（80%-200%）乘基础价值，并对马匹高价物品和酒类做特殊调整后写入reg1。"
+  ],
+  "bf_fieldai_count_unconsumed_item_in_troop_inventory_reg1": [
+    "# bf_fieldai_count_unconsumed_item_in_troop_inventory_reg1：统计兵种背包中指定物品未被消耗的堆叠数量（满堆叠或单件都计入）写入reg1。"
+  ],
+  "bf_reset_npc_tarry_cd": [
+    "# bf_reset_npc_tarry_cd：为所有NPC重置等待/滞留冷却，在临时物品槽中为每个NPC随机写入0-239的冷却值。"
+  ],
+  "bf_count_number_of_heroes_in_party_reg1": [
+    "# bf_count_number_of_heroes_in_party_reg1：统计指定队伍中的英雄数量写入reg1。"
+  ],
+  "bf_training_battle_scene_setup_and_enter": [
+    "# bf_training_battle_scene_setup_and_enter：布置并进入随机场景练习对决：设置玩家对手与敌方出场兵种，跳转练习总结菜单并切换至对决任务。"
+  ],
+  "bf_get_party_weekly_wage_reg1": [
+    "# bf_get_party_weekly_wage_reg1：累加指定队伍中除玩家外各兵种的周工资（工资×人数）写入reg1。"
+  ],
+  "bf_count_troop_in_party_reg1": [
+    "# bf_count_troop_in_party_reg1：统计指定队伍中某兵种的总人数并写入reg1。"
+  ],
+  "bf_exercise_battle_scale_parties": [
+    "# bf_exercise_battle_scale_parties：复制双方模板队伍并缩放到指定非英雄人数，移除玩家与对决英雄，生成练习战双方阵营。"
+  ],
+  "bf_scale_party_members_according_to_total_size": [
+    "# bf_scale_party_members_according_to_total_size：按比例缩放队伍非英雄兵种数量至目标总数，保留英雄，通过临时队伍重建并复制回原队伍。"
+  ],
+  "bf_exercise_battle_check_troop_rejection_reg1": [
+    "# bf_exercise_battle_check_troop_rejection_reg1：检查对话对象是否拒绝练习对决，按官职、好感、性格、队伍AI状态返回拒绝码到reg1（0为可接受）。"
+  ],
+  "bf_fieldai_duel_aftermath": [
+    "# bf_fieldai_duel_aftermath：对决结束后恢复全局AI标志，并根据训练胜负更新对决兵种的胜负记录槽位，清理队伍信息。"
+  ],
+  "bf_let_agent_stand": [
+    "# bf_let_agent_stand：根据兵种类型、阵营或酒馆活动状态为场景特工设置合适的站立动画及随机动画进度。"
+  ],
+  "bf_set_mod_npc_bloodlines": [
+    "# bf_set_mod_npc_bloodlines：初始化MOD英雄数据：设置职业类型、清空亲属与好感槽，随机分配性格、年龄与声望，并设定指定领主关系、婚姻与父子关系。"
+  ],
+  "bf_turn_on_mod_npc_notes": [
+    "# bf_turn_on_mod_npc_notes：为若干指定英雄开启人物笔记，并遍历全体兵种，凡是笔记启用槽≥1的都开放笔记显示。"
+  ],
+  "bf_dynamic_scene_init": [
+    "# bf_dynamic_scene_init：初始化动态场景：开启草原石人并设置其出现概率为50。"
+  ],
+  "bf_dynamic_scene_setup": [
+    "# bf_dynamic_scene_setup：进入随机场景时按地形与坐标条件判定是否触发草原石人事件，满足概率后调用石人生成布局。"
+  ],
+  "bf_dynamic_scene_setup_steppe_stoneman": [
+    "# bf_dynamic_scene_setup_steppe_stoneman：在草地场景网格采样，筛选距入口足够远且地形平缓的位置，随机选取并生成1-3个石人。"
+  ],
+  "bf_spawn_stonemen_at_position": [
+    "# bf_spawn_stonemen_at_position：在指定位置周围环形随机偏移、旋转、倾斜并缩放生成指定数量的石人场景道具。"
+  ],
+  "bf_scene_sample_height_changes_within_radius_of_pos_pos1": [
+    "# bf_scene_sample_height_changes_within_radius_of_pos_pos1：在给定位置周围半径内采样30点地面高度，返回相对中心的最大/最小高度差到reg1、reg2。"
+  ],
+  "bf_get_closest_entry_point_from_pos_reg1_reg2": [
+    "# bf_get_closest_entry_point_from_pos_reg1_reg2：在前17个入口点中查找距给定位置最近者，返回入口编号与距离到reg1、reg2。"
+  ],
+  "bf_disable_faction": [
+    "# bf_disable_faction：禁用一个势力：标记势力禁用、禁用其所属队伍并清除中心关联槽位，同时移除该势力英雄及其队伍。"
+  ],
+  "bf_suffix_party_names": [
+    "# bf_suffix_party_names：为所有城池/城镇/城堡批量附加带前后缀的自定义名称。"
+  ],
+  "bf_detach_party_name_suffixes": [
+    "# bf_detach_party_name_suffixes：为所有城池/城镇/城堡批量恢复基础名称，移除附加的名称后缀。"
+  ],
+  "bf_suffix_party": [
+    "# bf_suffix_party：用模板将给定前缀、后缀字符串拼接为队伍名称。"
+  ],
+  "bf_detach_party_suffix": [
+    "# bf_detach_party_suffix：将指定队伍名称重置为基础名称字符串（移除后缀）。"
+  ],
+  "bf_check_if_main_party_has_food_reg1": [
+    "# bf_check_if_main_party_has_food_reg1：统计玩家主队中粮食类物品的种类数写入reg1，用于判断是否有食物。"
+  ],
+  "bf_check_if_faction_has_adjacent_centers_of_faction_reg1": [
+    "# bf_check_if_faction_has_adjacent_centers_of_faction_reg1：查找某势力是否存在与目标势力接壤的中心，返回该中心ID到reg1（无则0）。"
+  ],
+  "bf_get_center_adjacent_of_faction_reg1": [
+    "# bf_get_center_adjacent_of_faction_reg1：在中心相邻槽位中查找属于目标势力的接壤中心并写入reg1，无则-1。"
+  ],
+  "bf_change_player_dresses_for_entry": [
+    "# bf_change_player_dresses_for_entry：进城时根据城镇/玩家势力是否启用朝服系统及玩家官阶，将玩家头部、身体、脚部装备换为便装并保存原装备ID。"
+  ],
+  "bf_take_care_of_claimed_troops_on_peacefully_leaving_faction": [
+    "# bf_take_care_of_claimed_troops_on_peacefully_leaving_faction：和平离开势力时处理被认领的队伍：解挂、设为自动移除状态并让其AI返回所属势力最近中心，或直接移除。"
+  ],
+  "bf_take_care_of_claimed_troops_on_leaving_faction": [
+    "# bf_take_care_of_claimed_troops_on_leaving_faction：离开势力时处理被认领队伍：若邻近且有人则触发与首领对话，否则派其返回最近中心并重置认领状态。"
+  ],
+  "bf_xbl_init": [
+    "# bf_xbl_init：初始化西伯利亚相关任务全局变量（状态、日期、队伍、玉器使用次数等）为默认值。"
+  ],
+  "bf_xbl_change_equipments": [
+    "# bf_xbl_change_equipments：按变体编号清空并重设指定NPC的武器、护甲与服装，排序并自动装备。"
+  ],
+  "bf_set_troop_skill_capped": [
+    "# bf_set_troop_skill_capped：若技能上限高于当前等级，则把指定兵种该技能提升到上限值。"
+  ],
+  "bf_fail_and_remove_quest": [
+    "# bf_fail_and_remove_quest：将任务标记为失败后静默完成移除，不显示消息。"
+  ],
+  "bf_succeed_and_remove_quest": [
+    "# bf_succeed_and_remove_quest：将任务标记为成功后再静默完成移除，不显示消息。"
+  ],
+  "bf_cancel_quest_if_active": [
+    "# bf_cancel_quest_if_active：若指定任务处于激活状态则取消该任务。"
+  ],
+  "bf_add_party_troop_kill_counts": [
+    "# bf_add_party_troop_kill_counts：遍历队伍中非玩家兵种，累加本战场击杀数到$num_kill并拼装英雄与士兵击杀统计文本到s20/s19。"
+  ],
+  "bf_get_blizzard_teller_reg1": [
+    "# bf_get_blizzard_teller_reg1：在队伍中挑选能预警暴风雪的兵种（玩家优先覆盖），返回其troop ID到reg1。"
+  ],
+  "bf_check_troop_tell_blizzard_reg1": [
+    "# bf_check_troop_tell_blizzard_reg1：按兵种身份（草原/商旅/领主/势力等）与侦察、寻路技能计算暴风雪预警评分，封顶2写入reg1。"
+  ],
+  "bf_add_camp_comments": [
+    "# bf_add_camp_comments：根据能否找到暴风雪预警者、大雪开关、季节、风暴等级与纬度，向输出字符串追加暴风雪风险提示。"
+  ],
+  "bf_clear_tavern_entry_records": [
+    "# bf_clear_tavern_entry_records：清空酒馆入口记录物品槽49-199的数据。"
+  ],
+  "bf_register_tavern_entry": [
+    "# bf_register_tavern_entry：在酒馆记录物品中追加一条入口点与类型记录并增加记录计数。"
+  ],
+  "bf_get_record_type_reg1_reg2": [
+    "# bf_get_record_type_reg1_reg2：读取指定酒馆记录序号对应的入口点与记录类型写入reg1、reg2。"
+  ],
+  "bf_get_total_tavern_entry_num_of_type_reg1": [
+    "# bf_get_total_tavern_entry_num_of_type_reg1：统计酒馆记录中指定类型的入口点数量写入reg1。"
+  ],
+  "bf_get_free_entry_of_type_reg1": [
+    "# bf_get_free_entry_of_type_reg1：查找指定类型且周围60cm内无人的空闲入口点，返回其编号到reg1，无则-1。"
+  ],
+  "bf_get_entry_type_reg1": [
+    "# bf_get_entry_type_reg1：在酒馆记录中查找指定入口点对应的记录类型写入reg1。"
+  ],
+  "bf_check_entry_point_clear_of_radius_in_cm_reg1": [
+    "# bf_check_entry_point_clear_of_radius_in_cm_reg1：检查入口点周围指定半径内是否无其他特工，是则reg1=1，否则0。"
+  ],
+  "bf_check_if_entry_is_occupied_reg1": [
+    "# bf_check_if_entry_is_occupied_reg1：检查入口点60cm内最近特工是否不是被忽略者，以此判断入口是否被占用（reg1）。"
+  ],
+  "bf_get_closest_agent_to_entry_reg1_reg2": [
+    "# bf_get_closest_agent_to_entry_reg1_reg2：查找距离指定入口点最近的存活人类特工，返回特工编号与距离到reg1、reg2。"
+  ],
+  "bf_get_closest_other_agent_with_slot_value_reg1": [
+    "# bf_get_closest_other_agent_with_slot_value_reg1：查找除参考特工外、槽位值匹配且距离最近的存活人类特工，返回编号与距离。"
+  ],
+  "bf_get_agent_with_slot_value_reg1": [
+    "# bf_get_agent_with_slot_value_reg1：返回首个槽位值匹配的激活特工编号到reg1，无则-1。"
+  ],
+  "bf_get_random_agent_with_slot_value_reg1": [
+    "# bf_get_random_agent_with_slot_value_reg1：收集槽位值匹配的激活特工（上限600），随机返回一个特工编号到reg1，无则-1。"
+  ],
+  "bf_add_troop_to_tavern_if_companion_with_chance": [
+    "# bf_add_troop_to_tavern_if_companion_with_chance：对满足随从/职业条件且随机通过概率的英雄，在酒馆入口40生成其特工并设为跪坐闲逛状态。"
+  ],
+  "bf_tavern_get_number_of_free_entry_point_of_type_reg1": [
+    "# bf_tavern_get_number_of_free_entry_point_of_type_reg1：统计指定类型的空闲酒馆入口并缓存其编号到记录物品槽，返回空闲数量到reg1。"
+  ],
+  "bf_tavern_get_random_free_entry_point_of_type_reg1": [
+    "# bf_tavern_get_random_free_entry_point_of_type_reg1：获取指定类型空闲入口点列表，随机返回一个空闲入口编号到reg1，无则-1。"
+  ],
+  "bf_tavern_fetch_a_guest_reg1": [
+    "# bf_tavern_fetch_a_guest_reg1：根据相邻中心势力关系、被围困状态决定概率，从相邻或本势力文化中挑选酒馆访客兵种返回reg1。"
+  ],
+  "bf_scene_record_agent_position_and_orientation": [
+    "# bf_scene_record_agent_position_and_orientation：记录激活特工当前坐标与Z轴朝向到其特工槽位，供后续复位使用。"
+  ],
+  "bf_get_closest_entry_to_agent_reg1": [
+    "# bf_get_closest_entry_to_agent_reg1：在所有带类型的入口点中查找距指定特工最近者写入reg1，无则-1。"
+  ],
+  "bf_count_agent_with_slot_value_reg1": [
+    "# bf_count_agent_with_slot_value_reg1：统计当前场景中指定特工槽位值匹配的激活特工数量写入reg1。"
+  ],
+  "bf_start_agent_drinking_anim": [
+    "# bf_start_agent_drinking_anim：为特工装备饮酒碗、切换手持物并关闭警戒，设置饮酒站立动画与随机进度。"
+  ],
+  "bf_tavern_add_lights_for_qinshi": [
+    "# bf_tavern_add_lights_for_qinshi：在亲室/特工位置周围生成两根蜡烛与光源场景道具。"
+  ],
+  "bf_check_and_adjust_tavern_counter_entry": [
+    "# bf_check_and_adjust_tavern_counter_entry：若柜台入口距酒馆老板入口过远，则把它调整到老板正前方并设置朝向。"
+  ],
+  "bf_let_agent_face_entry_point": [
+    "# bf_let_agent_face_entry_point：调整特工位置，使其朝指定入口点方向移动一步以面向入口。"
+  ],
+  "bf_check_and_add_one_new_guest": [
+    "# bf_check_and_add_one_new_guest：检查门口无人且有空位时，复制访客装备、生成新访客特工并分配空闲入口或让其在门口停留。"
+  ],
+  "bf_game_get_date_text": [
+    "# bf_game_get_date_text：获取当前日期时间文本到s1，调试模式下显示特殊日检查信息。"
+  ],
+  "cf_cooking_check_food_ingredient": [
+    "# cf_cooking_check_food_ingredient：条件脚本：烹饪类型匹配且锅中食材数量恰为配方整数倍时返回真，产出多份食物并学会/解锁食谱。"
+  ],
+  "refresh_agent_modis": [
+    "# refresh_agent_modis：根据负重、是否持弩与训练保护设置特工伤害、精度、速度、装填、马速修正，并处理玩家远程伤害加成。"
+  ],
+  "hx_start_hx_quest_1": [
+    "# hx_start_hx_quest_1：由指定发布者启动汉匈任务1，设置任务文本与描述并将任务状态置1。"
+  ],
+  "finish_storyline": [
+    "# finish_storyline：结束剧情：标记汉任务完成检查、传送至长安并设置旅程与兄弟状态，启动从军路线并进入对决菜单。"
+  ],
+  "enable_new_storylines": [
+    "# enable_new_storylines：提示开启新剧情并将士兵母亲状态置1。"
+  ],
+  "bf_report_current_group_info": [
+    "# bf_report_current_group_info：调试输出当前玩家队伍各战场分组的地点、类型、选中状态、控制模式与当前命令。"
+  ],
+  "bf_fts_preliminaries": [
+    "# bf_fts_preliminaries：初始化快速旅行系统前置数据：设置快捷键、缓存各中心势力并打开提示。"
+  ],
+  "bf_check_fts_can_start_reg1": [
+    "# bf_check_fts_can_start_reg1：检查快速旅行能否启动（禁用、场景、骑马、潜入、敌人、宵禁、关系等条件），结果写入reg1。"
+  ],
+  "bf_fts_auto_positions": [
+    "# bf_fts_auto_positions：根据场景入口点自动计算并写入6个快速旅行目标位置（可选强制覆盖）。"
+  ],
+  "bf_give_location_pos_on_code": [
+    "# bf_give_location_pos_on_code：将给定位置的坐标和朝向写入当前场景指定位置代码的场景槽位，支持强制覆盖。"
+  ],
+  "bf_fts_init": [
+    "# bf_fts_init：创建快速旅行界面：按城镇势力/文化类型加载背景与地点复选框、按钮、进度条并排版后刷新面板。"
+  ],
+  "bf_fts_overlay_hit": [
+    "# bf_fts_overlay_hit：处理快速旅行界面点击：关闭、标记/重置默认位置、选择地点、确认保存位置或开始旅行并检查附近敌人。"
+  ],
+  "bf_fts_update_panel": [
+    "# bf_fts_update_panel：刷新快速旅行面板：根据已配置位置代码隐藏或排布可选地点，并控制默认/标记/确认/取消/出发/关闭按钮显示。"
+  ],
+  "bf_give_agent_order_via_tmp_division": [
+    "# bf_give_agent_order_via_tmp_division：临时把指定特工编入第11分队并下达指令，再恢复原分队并取消监听。"
+  ],
+  "bf_register_pass_vicinity_party": [
+    "# bf_register_pass_vicinity_party：将队伍登记到关口附近巡逻列表（预留物品槽），并记录其登记索引。"
+  ],
+  "bf_clean_up_pass_vicinity_parties": [
+    "# bf_clean_up_pass_vicinity_parties：清理已离开关口附近或失效的登记队伍，压缩列表并更新剩余队伍索引。"
+  ],
+  "bf_reserve_globals": [
+    "# bf_reserve_globals：预留并初始化 5000 个 $hx_reserved_N 全局变量，并批量检查其值是否为 -1，用于确保全局槽位在脚本与存档中稳定保留。"
+  ],
+  "bf_trim_party_numbers_w_threshold": [
+    "# bf_trim_party_numbers_w_threshold：当指定队伍活跃且非囚犯人数超过阈值时，按保留百分比裁剪各兵种堆叠，优先移除伤兵。"
+  ],
+  "bf_blockage_refresh_approach_sides": [
+    "# bf_blockage_refresh_approach_sides：根据借道通行点编号取两侧队伍，比较距离后把更近一侧写入队伍对应 blockage 接近侧槽位（通行距离不小于170时）。"
+  ],
+  "bf_check_endorse_passages": [
+    "# bf_check_endorse_passages：遍历七座城堡所属王国，在尚未取得通行且该国认可玩家通行时提示并授予通行权。"
+  ],
+  "bf_check_faction_should_endorse_passage_reg1": [
+    "# bf_check_faction_should_endorse_passage_reg1：判断玩家所属王国的该国是否应认可借道通行：玩家任元帅、拥有城镇城堡、官阶≥30或任指定官职时 reg1=1。"
+  ],
+  "bf_assign_all_agent_fieldai_types": [
+    "# bf_assign_all_agent_fieldai_types：遍历战场所有存活人类 agent，计算其 FieldAI 类型并写入 slot_agent_fieldai_type。"
+  ],
+  "bf_fieldai_refill_from_ungrouped_on_team_strategy": [
+    "# bf_fieldai_refill_from_ungrouped_on_team_strategy：按队伍与策略编号，把本队未编组的存活人类 agent 归入相应 FieldAI 类型小组，缺少时登记新组，最后裁剪分组。"
+  ],
+  "bf_fieldai_team_get_next_group_of_type": [
+    "# bf_fieldai_team_get_next_group_of_type：在指定队伍已登记小组中查找类型匹配且编号大于给定值的下一组，找不到则回绕，结果写入 reg1。"
+  ],
+  "bf_fieldai_force_add_agent_to_group_reg1": [
+    "# bf_fieldai_force_add_agent_to_group_reg1：强制将代理加入队伍指定编号的FieldAI小组，分配成员序号并写入小组编号、路由类型与组大小槽。"
+  ],
+  "bf_fieldai_count_ungrouped_ready_members_reg10_in_team_of_type": [
+    "# bf_fieldai_count_ungrouped_ready_members_reg10_in_team_of_type：统计指定队伍中未编组且存活、未溃逃、符合指定兵种类型的人类代理数量，结果写入reg10。"
+  ],
+  "bf_fieldai_trim_groups": [
+    "# bf_fieldai_trim_groups：遍历队伍各FieldAI小组，重排成员并核对实际人数，人数差异较大时修正注册组大小并更新路径参数。"
+  ],
+  "bf_fieldai_count_agents_in_team_group_reg1": [
+    "# bf_fieldai_count_agents_in_team_group_reg1：统计指定队伍指定FieldAI小组内存活、未溃逃的人类代理数量，结果写入reg1。"
+  ],
+  "renew_postion_of_digong": [
+    "# renew_postion_of_digong：在山贼或外族原属中心附近随机生成looters以刷新地宫入口位置，并记录距入口最近的四座城池。"
+  ],
+  "remove_members_zili": [
+    "# remove_members_zili：从队伍中按比例随机移除普通士兵，持有印章时降低比例，主队伍出现逃兵时显示提示消息。"
+  ],
+  "preset_message": [
+    "# preset_message：根据预设消息ID与参数播放对应音效并显示提示，或启动预设消息展示界面。"
+  ],
+  "hx_player_joined": [
+    "# hx_player_joined：新玩家加入时同步其他玩家等级、阵营与积分、马车状态及配装，并初始化其队伍、装备、金币与状态。"
+  ],
+  "player_call_horse": [
+    "# player_call_horse：为玩家召唤坐骑：已有存活坐骑则驱使其靠近，否则从装备或物品栏查找马匹并在身边生成。"
+  ],
+  "cf_use_inventory": [
+    "# cf_use_inventory：打开场景道具容器库存，按玩家物品栏容量压缩同步物品与附加槽数据到客户端并记录访问ID。"
+  ],
+  "player_manage_inventory": [
+    "# player_manage_inventory：处理玩家在容器与自身装备缓存槽间移动物品，校验槽位与护甲类型，更新装备、弹药与状态并同步客户端。"
+  ],
+  "player_agent_adjust_equ": [
+    "# player_agent_adjust_equ：对默认男性或女性玩家按当前代理实际装备回写玩家装备槽及辅助值，非默认兵种转由专用脚本处理。"
+  ],
+  "troop_agent_adjust_equ": [
+    "# troop_agent_adjust_equ：针对非默认兵种玩家，按代理实际装备匹配并回写玩家辅助槽与附加耐久或数量值。"
+  ],
+  "troop_agent_adjust_equ_2": [
+    "# troop_agent_adjust_equ_2：将代理当前八个装备槽直接同步回玩家装备槽并发送给客户端。"
+  ],
+  "cf_use_own_inventory": [
+    "# cf_use_own_inventory：查看玩家自身背包，把物品复制到专用容器道具槽并压缩同步，必要时补弹并调整装备。"
+  ],
+  "get_player_item_sell_value": [
+    "# get_player_item_sell_value：计算玩家物品栏指定槽位物品的售价，弹药按1计算，其余按价值与耐久折算且保底为1。"
+  ],
+  "cf_skillpoint_text_change": [
+    "# cf_skillpoint_text_change：在技能加点界面消耗点数额并提升属性或武器等级，更新显示文本与按钮状态，达上限时提示。"
+  ],
+  "agent_unarmor": [
+    "# agent_unarmor：卸下代理指定护甲并向所有活跃玩家广播该卸装事件。"
+  ],
+  "agent_unequip_armor": [
+    "# agent_unequip_armor：若物品ID有效则让代理卸下指定护甲。"
+  ],
+  "change_armor": [
+    "# change_armor：为代理装备指定护甲并向所有活跃玩家广播该换装事件。"
+  ],
+  "agent_equip_armor": [
+    "# agent_equip_armor：若物品ID有效则让代理装备指定护甲。"
+  ],
+  "cf_get_trigger_obj_id": [
+    "# cf_get_trigger_obj_id：根据点击的界面控件在物品或装备按钮槽中查找对应场景道具槽，选中护甲时刷新自身状态界面并返回槽号。"
+  ],
+  "player_get_exp_mp": [
+    "# player_get_exp_mp：给玩家增加经验，达到升级需求则扣减经验并提升属性点、武器点与等级且广播，未升级则同步经验。"
+  ],
+  "get_player_upgrade_exp_mp": [
+    "# get_player_upgrade_exp_mp：按玩家当前等级加偏移计算升级所需经验，返回值为等级乘100加20乘等级平方。"
+  ],
+  "set_player_gold": [
+    "# set_player_gold：增加或扣减玩家金币，金币不足时从银行存款补扣并同步，同时向客户端发送金币变化消息。"
+  ],
+  "player_repair_equipment": [
+    "# player_repair_equipment：将玩家装备耐久消耗槽清零并同步客户端。"
+  ],
+  "get_player_repair_cost": [
+    "# get_player_repair_cost：计算玩家装备修理费用：默认兵种按装备耐久缺失折算，其他兵种按护甲价值比例估算。"
+  ],
+  "player_getitem_mp": [
+    "# player_getitem_mp：给玩家添加物品到背包，处理可堆叠物品叠加与上限并同步槽位、耐久或数量值。"
+  ],
+  "mp_player_add_equipment": [
+    "# mp_player_add_equipment：把玩家装备槽中的武器或护甲加入其出生装备列表。"
+  ],
+  "mp_scene_add_agents": [
+    "# mp_scene_add_agents：按场景配置的随机兵种池与特殊兵种，在多人场景各入口点生成AI守军。"
+  ],
+  "scene_enemy_init_mp": [
+    "# scene_enemy_init_mp：初始化各多人场景的随机兵种池与特殊或固定兵种槽位，供场景敌人刷新使用。"
+  ],
+  "cf_factions_are_hostile": [
+    "# cf_factions_are_hostile：判断两个有效阵营是否敌对，需双方非平民或强盗且阵营关系为负。"
+  ],
+  "tick_patrol_soldiers_mp": [
+    "# tick_patrol_soldiers_mp：周期性让部分存活非玩家AI士兵在入口点附近随机游走巡逻，并降低警戒、速度与脚本目的地。"
+  ],
+  "remove_player_item": [
+    "# remove_player_item：从玩家装备或背包移除指定物品，可按数量扣减堆叠物品，清空对应槽并广播移除结果。"
+  ],
+  "set_agent_warning": [
+    "# set_agent_warning：让受害者与附近可见同队代理警戒并敌视攻击者，设置警报计时并恢复速度。"
+  ],
+  "agent_underwater_check": [
+    "# agent_underwater_check：检查代理是否处于水下，按兵种、骑马或蹲姿阈值每tick扣血并播放受击音效。"
+  ],
+  "cf_item_durability": [
+    "# cf_item_durability：消耗玩家指定装备的耐久，归零时卸下并移除该装备槽，附加耐久耗尽时清空对应槽。"
+  ],
+  "single_player_spattack": [
+    "# single_player_spattack：单人模式特殊攻击：按阶段消耗体力、播放动画并按武器类型判定范围或单体伤害与计数。"
+  ],
+  "player_spattack": [
+    "# player_spattack：多人模式玩家特殊攻击：校验动作与体力，按类型执行单体或范围伤害、首领伤害统计与技能等级累积。"
+  ],
+  "get_player_spatk_param": [
+    "# get_player_spatk_param：根据玩家当前武器类型与对应特攻技能等级确定特攻类型和熟练度，并计算特攻参数返回结果。"
+  ],
+  "single_get_player_spatk_param": [
+    "# single_get_player_spatk_param：单人模式根据代理武器类型与兵种熟练度确定特攻类型并计算特攻参数。"
+  ],
+  "single_get_spatk_curlv_param": [
+    "# single_get_spatk_curlv_param：单人特攻参数计算：按武器熟练度、挥砍伤害与目标护甲得出体力消耗、伤害、攻击范围与箭数。"
+  ],
+  "get_spatk_curlv_param": [
+    "# get_spatk_curlv_param：多人特攻参数计算：按特攻类型与技能值算出体力消耗、伤害、射程与多发箭数。"
+  ],
+  "cf_agents_are_hostile": [
+    "# cf_agents_are_hostile：判断两个代理是否敌对，支持组队好友模式、FFR模式及按阵营关系判定。"
+  ],
+  "multipleshots_trigger_mp": [
+    "# multipleshots_trigger_mp：多人模式触发多重射击：校验远程特攻等级、体力与弹药，消耗箭矢并沿视线生成多发导弹。"
+  ],
+  "single_shots_trigger_mp": [
+    "# single_shots_trigger_mp：单人模式爆发连射：校验弓或弩熟练度、体力与弹药，按随机或固定偏移生成多发箭矢。"
+  ],
+  "powerful_throw_trigger_mp": [
+    "# powerful_throw_trigger_mp：多人模式强力投掷：校验投掷特攻等级、体力与投掷武器，扣除体力并标记强化投掷状态。"
+  ],
+  "single_powerful_throw_trigger_mp": [
+    "# single_powerful_throw_trigger_mp：单人模式强力投掷：校验投掷武器、熟练度、体力与按键或英雄条件，消耗体力并标记强化状态。"
+  ],
+  "agent_supplement_ammo": [
+    "# agent_supplement_ammo：为代理补满箭矢或投掷弹药，并按最大弹药价值扣除玩家金币或银行余额且同步扣费。"
+  ],
+  "player_adjust_jungong": [
+    "# player_adjust_jungong：按指定模式增加、减少或设置玩家军功值，同步客户端并可按条件播放音效。"
+  ],
+  "cf_view_merchant_inventory": [
+    "# cf_view_merchant_inventory：向玩家同步商人容器道具槽内容并标记是否为特定商人箱，调整装备并打开交易界面。"
+  ],
+  "player_manage_team": [
+    "# player_manage_team：处理多人组队操作：邀请、接受、拒绝、踢出与解散，维护队伍成员槽位并发送提示消息。"
+  ],
+  "cf_mp_player_control_ship": [
+    "# cf_mp_player_control_ship：处理玩家控制船只的移动与转向，检测地形及其他船只或港口碰撞，在服务端执行动画并广播控制码。"
+  ],
+  "mp_update_bgm": [
+    "# mp_update_bgm：按当前场景与玩家位置切换多人场景背景音乐的情境与文化。"
+  ],
+  "record_my_player_status": [
+    "# record_my_player_status：按玩家唯一ID在记录兵种中保存其金币、装备、物品栏、耐久与等级等多人状态。"
+  ],
+  "record_players_status": [
+    "# record_players_status：遍历所有活跃玩家，逐一保存其多人状态记录。"
+  ],
+  "recall_player_status": [
+    "# recall_player_status：按玩家唯一ID从记录兵种恢复金币、装备、物品栏与耐久并广播，同时向其他玩家同步等级、阵营与积分。"
+  ],
+  "output_players_data": [
+    "# output_players_data：把记录兵种中的玩家数据按槽位区间分段格式化为日志文本并写入服务器日志。"
+  ],
+  "add_players_data_to_server_troop": [
+    "# add_players_data_to_server_troop：用一组硬编码参数调用各输入脚本，批量向服务器记录兵种写入多个玩家存档数据。"
+  ],
+  "input_players_data_1": [
+    "# input_players_data_1：按唯一ID定位或新建记录兵种，写入财富、所属城镇、旗帜、原阵营、命令状态、年龄等基础字段。"
+  ],
+  "input_players_data_2": [
+    "# input_players_data_2：按唯一ID向记录兵种写入职业、状态、交谈时间、声望、被俘队伍等角色字段。"
+  ],
+  "input_players_data_3": [
+    "# input_players_data_3：按唯一ID向记录兵种写入人格台词、退休与复职台词、家乡描述及尊称等字符串槽。"
+  ],
+  "input_players_data_4": [
+    "# input_players_data_4：按唯一ID向记录兵种写入支持国王、情报收集、封地接受与反叛等对话字符串及状态。"
+  ],
+  "input_players_data_5": [
+    "# input_players_data_5：按唯一ID向记录兵种写入支持论点、反对者、任务参与与溃逃统计等字段。"
+  ],
+  "input_players_data_6": [
+    "# input_players_data_6：按唯一ID向记录兵种写入阵营议题立场、合作领主、小队类型与越狱相关槽位。"
+  ],
+  "input_players_data_7": [
+    "# input_players_data_7：按唯一ID向记录兵种写入保存的玩家物品栏槽位165至175区间数据。"
+  ],
+  "input_players_data_8": [
+    "# input_players_data_8：按唯一ID向记录兵种写入保存的玩家物品栏与附加值槽176至190区间数据。"
+  ],
+  "input_players_data_9": [
+    "# input_players_data_9：按唯一ID向记录兵种写入保存的玩家物品耐久槽0至10区间数据。"
+  ],
+  "input_players_data_10": [
+    "# input_players_data_10：按唯一ID向记录兵种写入保存的玩家物品耐久槽11至21区间数据。"
+  ],
+  "input_players_data_11": [
+    "# input_players_data_11：按唯一ID向记录兵种写入保存的玩家物品耐久槽22至32区间数据。"
+  ],
+  "input_players_data_12": [
+    "# input_players_data_12：按唯一ID向记录兵种写入保存的玩家物品耐久槽33至43区间数据。"
+  ],
+  "input_players_data_13": [
+    "# input_players_data_13：按唯一ID向记录兵种写入保存的玩家物品耐久槽44至54区间数据。"
+  ],
+  "input_players_data_14": [
+    "# input_players_data_14：按唯一ID向记录兵种写入保存的玩家耐久槽55起及待升级等槽位数据。"
+  ],
+  "input_players_data_15": [
+    "# input_players_data_15：按唯一ID向记录兵种写入自定义旗帜参数、独有ID、序章对话与背景故事槽。"
+  ],
+  "input_players_data_16": [
+    "# input_players_data_16：按唯一ID向记录兵种写入背景故事续篇、报名对话、付款与道德台词及保存金币。"
+  ],
+  "get_player_curitem_number": [
+    "# get_player_curitem_number：统计玩家装备或背包中指定物品的总数量，支持仅装备、仅背包或两者合计模式。"
+  ],
+  "player_do_task": [
+    "# player_do_task：处理玩家交任务行为：交付酒类道具换取经验与生命，或推进迷宫任务计数并发放奖励。"
+  ],
+  "mp_on_agent_killed": [
+    "# mp_on_agent_killed：服务端处理代理死亡：扣经验金币、装备磨损、补弹、击杀经验与金币分配、军功、掉落、首领宝箱及商队清理。"
+  ],
+  "player_refresh_buyequ_scr": [
+    "# player_refresh_buyequ_scr：玩家购买装备后校验预算并扣金币，更新代理实际装备与广播，刷新装备价值槽。"
+  ],
+  "player_get_weaponlv_rank_text": [
+    "# player_get_weaponlv_rank_text：根据武器等级值映射为S、A、B、C、D、E或None评级文本写入s0。"
+  ],
+  "player_get_leadership_rank_text": [
+    "# player_get_leadership_rank_text：根据统率值映射为S、A、B、C、D、E或None评级文本写入s0。"
+  ],
+  "player_get_sklv_rank_text": [
+    "# player_get_sklv_rank_text：根据技能等级值映射为S、A、B、C、D、E或None评级文本写入s0。"
+  ],
+  "mpsr_spawn_show_horse": [
+    "# mpsr_spawn_show_horse：在指定出生点附近放置拴马桩并生成展示用马匹，设置朝向、队伍与不可攻击并校验可见性。"
+  ],
+  "get_pole_flag_state": [
+    "# get_pole_flag_state：根据旗杆道具时间戳与旗帜高度控制旗杆旗帜控件的淡入淡出状态。"
+  ],
+  "point_y_toward_position": [
+    "# point_y_toward_position：将指定位置朝向指向目标位置，可启用俯仰并保留X轴旋转，返回两点距离。"
+  ],
+  "mp_escort_caravan_param": [
+    "# mp_escort_caravan_param：计算护送商队任务的路线完成百分比、金币与经验奖励等参数。"
+  ],
+  "mp_escort_caravan_get_final_entry": [
+    "# mp_escort_caravan_get_final_entry：根据商队出生入口点与目标入口点计算其最终目的地入口点。"
+  ],
+  "mp_remove_escort_caravan": [
+    "# mp_remove_escort_caravan：清理护送商队：移除护卫、结算任务奖励与成败提示，并隐藏商队与马车。"
+  ],
+  "player_take_task_1": [
+    "# player_take_task_1：玩家接取护送商队任务：校验商队存活、占用任务槽并累计接取人数，首个接取时激活护卫并广播。"
+  ],
+  "player_wg_text_param": [
+    "# player_wg_text_param：空占位脚本，不执行任何操作。"
+  ],
+  "player_wg_upgrade_1": [
+    "# player_wg_upgrade_1：空占位脚本，不执行任何操作。"
+  ],
+  "player_wg_upgrade_2": [
+    "# player_wg_upgrade_2：空占位脚本，不执行任何操作。"
+  ],
+  "get_player_max_hp": [
+    "# get_player_max_hp：计算玩家最大生命值：按兵种基础血量、默认角色力量加成或其他兵种倍率，结果返回reg0。"
+  ],
+  "get_player_max_en": [
+    "# get_player_max_en：计算玩家最大体力：以基础冲刺点加默认角色耐力或英雄加成，结果返回reg0。"
+  ],
+  "mp_agent_spawn": [
+    "# mp_agent_spawn：代理出生回调：初始化玩家体力生命、装备重量、特殊NPC队伍、AI关系、首领标记与坐骑血量。"
+  ],
+  "mp_itme_param_66": [
+    "# mp_itme_param_66：对打包数字按十进制位读取或替换指定位数字，返回修改后的数值。"
+  ],
+  "mp_task_text": [
+    "# mp_task_text：按当前多人场景生成任务提示文本写入s30，并汇总各随机任务进度显示到s31~s33，返回可见任务数reg0"
+  ],
+  "cf_presentations_active": [
+    "# cf_presentations_active：条件检查：当交易、逃跑、管理面板、聊天、选队等指定界面均未激活时返回真"
+  ],
+  "rep_gaeashield": [
+    "# rep_gaeashield：检查玩家手持盾牌耐久槽超100时清零该槽并补满当前手持盾牌耐久"
+  ],
+  "mp_caravan_find_guidepost": [
+    "# mp_caravan_find_guidepost：按两个变化编号在场景中查找对应路标prop实例，返回prop实例ID或-1"
+  ],
+  "qxjd": [
+    "# qxjd：采样前后左右地面高度差计算倾角，旋转位置pos使物体贴合地形坡度"
+  ],
+  "get_equipment_can_upgrade_to": [
+    "# get_equipment_can_upgrade_to：写入装备修饰符的伤害/速度/防御加成元数据，按装备类型和当前修饰符返回可升级目标到reg1~reg6"
+  ],
+  "get_equipment_upgrade_cost": [
+    "# get_equipment_upgrade_cost：按装备类型与目标修饰符计算升级阶数、金币花费及所需材料物品和数量，输出到reg0~reg7和reg13"
+  ],
+  "get_the_most_skilled_troop_in_the_party": [
+    "# get_the_most_skilled_troop_in_the_party：在队伍英雄中查找指定技能等级最高者，返回其troop ID到reg0"
+  ],
+  "count_troop_cur_item_amount": [
+    "# count_troop_cur_item_amount：遍历troop物品栏统计指定物品的格数数量，返回reg0"
+  ],
+  "count_party_cur_item_amount": [
+    "# count_party_cur_item_amount：统计队伍仓库物品槽中指定物品的总数量，返回reg0"
+  ],
+  "remove_forge_item_from_player_patry": [
+    "# remove_forge_item_from_player_patry：从玩家主队仓库扣除剩余需求数量的指定物品，不足时再扣玩家背包并提示"
+  ],
+  "refresh_aux_merchant_inventory": [
+    "# refresh_aux_merchant_inventory：按产量与繁荣度重设贸易品刷新概率并重建辅助商人库存"
+  ],
+  "tick_aux_walkers": [
+    "# tick_aux_walkers：更新村庄行者agent的目标入口点，接近后随机换点，远则移向目标"
+  ],
+  "set_aux_walker_destination": [
+    "# set_aux_walker_destination：从候选入口点中随机挑选一个作为行者agent目的地并设置其移动"
+  ]
+}

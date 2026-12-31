@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+build_dual_mods_report.json
+build_plan_preview.json

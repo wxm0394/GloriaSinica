@@ -1,0 +1,112 @@
+{
+  "files": {
+    "strings.txt": {
+      "ok": true,
+      "detail": "11256 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "skills.txt": {
+      "ok": true,
+      "detail": "211 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "music.txt": {
+      "ok": true,
+      "detail": "247 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "actions.txt": {
+      "ok": true,
+      "detail": "9741 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "meshes.txt": {
+      "ok": true,
+      "detail": "11113 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "sounds.txt": {
+      "ok": true,
+      "detail": "3954 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "particle_systems.txt": {
+      "ok": true,
+      "detail": "3766 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "skins.txt": {
+      "ok": true,
+      "detail": "2182 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "factions.txt": {
+      "ok": true,
+      "detail": "11770 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "scenes.txt": {
+      "ok": true,
+      "detail": "23637 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "troops.txt": {
+      "ok": true,
+      "detail": "492004 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "party_templates.txt": {
+      "ok": true,
+      "detail": "3112 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "parties.txt": {
+      "ok": true,
+      "detail": "13881 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "quests.txt": {
+      "ok": true,
+      "detail": "768 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "info_pages.txt": {
+      "ok": true,
+      "detail": "73 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "postfx.txt": {
+      "ok": true,
+      "detail": "139 tokens exact (max_fdiff=0.00e+00)"
+    },
+    "map_icons.txt": {
+      "ok": true,
+      "detail": "blocks=3, stmts=18, local_alpha=0, qstr_map=0"
+    },
+    "item_kinds1.txt": {
+      "ok": true,
+      "detail": "blocks=113, stmts=2716, local_alpha=0, qstr_map=0"
+    },
+    "scene_props.txt": {
+      "ok": true,
+      "detail": "blocks=245, stmts=6042, local_alpha=0, qstr_map=54"
+    },
+    "tableau_materials.txt": {
+      "ok": true,
+      "detail": "blocks=57, stmts=576, local_alpha=0, qstr_map=0"
+    },
+    "presentations.txt": {
+      "ok": true,
+      "detail": "blocks=259, stmts=31946, local_alpha=816, qstr_map=1185"
+    },
+    "scripts.txt": {
+      "ok": true,
+      "detail": "blocks=1411, stmts=153377, local_alpha=1948, qstr_map=2653"
+    },
+    "mission_templates.txt": {
+      "ok": true,
+      "detail": "blocks=6886, stmts=101359, local_alpha=2958, qstr_map=1155"
+    },
+    "menus.txt": {
+      "ok": true,
+      "detail": "blocks=3342, stmts=28150, local_alpha=224, qstr_map=1361"
+    },
+    "triggers.txt": {
+      "ok": true,
+      "detail": "blocks=246, stmts=3423, local_alpha=0, qstr_map=31"
+    },
+    "simple_triggers.txt": {
+      "ok": true,
+      "detail": "blocks=159, stmts=6891, local_alpha=539, qstr_map=376"
+    },
+    "conversation.txt": {
+      "ok": true,
+      "detail": "blocks=10404, stmts=18188, local_alpha=78, qstr_map=278"
+    }
+  }
+}

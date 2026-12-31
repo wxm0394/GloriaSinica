@@ -1,0 +1,6 @@
+GloriaSinica_Unified/
+_build_out/
+__pycache__/
+*.py[cod]
+module_system/__pycache__/
+module_system/core/__pycache__/

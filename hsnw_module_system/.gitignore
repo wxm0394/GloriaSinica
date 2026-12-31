@@ -1,0 +1,13 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Temporary build & round-trip reports
+roundtrip_report.json
+decompile_report.json
+module_system/stage1_decompile_report.json
+module_system/stage2_decompile_report.json
+*.tmp
+*.bak

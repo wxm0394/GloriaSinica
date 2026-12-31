@@ -1,0 +1,176 @@
+{
+  "modules": {
+    "variables": {
+      "hsnw_frozen": 7668,
+      "dlc_appended": 104,
+      "total": 7772
+    },
+    "troops": {
+      "hsnw_count": 3000,
+      "dlc_playable_inserted_before_mp_end": 6,
+      "dlc_tail_appended": 18,
+      "shared_mp_replaced_from_dlc": 13,
+      "total": 3024
+    },
+    "items": {
+      "hsnw_count": 1000,
+      "dlc_appended": 24,
+      "shared_mp_replaced_from_dlc": 3,
+      "total": 1024
+    },
+    "scenes": {
+      "sp_prefix": 1577,
+      "dlc_mp_block": 32,
+      "hsnw_post_mp": 8,
+      "hsnw_legacy_mp_appended": 8,
+      "total": 1625,
+      "water_ranges_count": 8,
+      "water_ranges": [
+        [
+          0,
+          1,
+          "random_scene",
+          "conversation_scene"
+        ],
+        [
+          3,
+          41,
+          "random_scene_steppe_0",
+          "four_ways_inn"
+        ],
+        [
+          1504,
+          1508,
+          "random_multi_plain_medium",
+          "multiplayer_maps_end"
+        ],
+        [
+          1571,
+          1576,
+          "changan_digong",
+          "digong_end"
+        ],
+        [
+          1584,
+          1586,
+          "mp_migong",
+          "mp_battle_scene_battle_2"
+        ],
+        [
+          1600,
+          1603,
+          "mp_battle_scene_shuiyu",
+          "mp_13hero_scene_3"
+        ],
+        [
+          1604,
+          1608,
+          "mp_13hero_scene_4",
+          "mp_scene_end"
+        ],
+        [
+          1616,
+          1617,
+          "wuyan_test_caikiang1",
+          "zulin"
+        ]
+      ]
+    },
+    "strings": {
+      "hsnw_count": 5457,
+      "mp_scene_name_span": 30,
+      "dlc_extra_appended": 147,
+      "total": 5626
+    },
+    "scene_props": {
+      "hsnw_count": 2064,
+      "dlc_appended": 14,
+      "shared_mp_replaced": 8,
+      "total": 2078
+    },
+    "mission_templates": {
+      "hsnw_count": 95,
+      "dlc_appended": 2,
+      "shared_mp_replaced": 11,
+      "monan_2736_patched": [
+        "monan2",
+        "monan3",
+        "monan4"
+      ],
+      "total": 97
+    },
+    "presentations": {
+      "hsnw_count": 95,
+      "dlc_appended": 9,
+      "shared_mp_replaced": 30,
+      "total": 104
+    },
+    "scripts": {
+      "hsnw_count": 1386,
+      "dlc_appended": 62,
+      "shared_mp_replaced": 82,
+      "fused_scripts": [
+        "game_get_item_extra_text",
+        "replace_scene_items_with_spawn_items_before_ms",
+        "replace_scene_items_with_spawn_items_after_ms",
+        "totle_weight_remew_for_sprint",
+        "agent_underwater_check"
+      ],
+      "total": 1448,
+      "water_guards_recomputed": [
+        "dive_soldier",
+        "dive_player",
+        "agent_underwater_check"
+      ]
+    },
+    "sounds": {
+      "hsnw_count": 351,
+      "dlc_appended": 2,
+      "total": 353
+    },
+    "module_meshes.py": {
+      "hsnw_count": 898,
+      "dlc_appended": 29,
+      "total": 927
+    },
+    "module_particle_systems.py": {
+      "hsnw_count": 79,
+      "dlc_appended": 20,
+      "total": 99
+    },
+    "animations": {
+      "hsnw_count": 670,
+      "replaced_unused_slots": [
+        "shield_attack_right",
+        "throwing_item",
+        "spatk_polearm_thrust",
+        "spatk_twohand_rol",
+        "fall_back_down"
+      ],
+      "total": 670
+    }
+  },
+  "warnings": [],
+  "copied_hsnw_base_files": 114,
+  "semantics": {
+    "constants_file": "semantics/hsnw_constants_2736.py",
+    "total_slot_replacements": 18840,
+    "slot_replacements_by_file": {
+      "module_scripts.py": 7473,
+      "module_mission_templates.py": 5320,
+      "module_presentations.py": 776,
+      "module_game_menus.py": 1933,
+      "module_triggers.py": 447,
+      "module_simple_triggers.py": 619,
+      "module_dialogs.py": 2164,
+      "module_items.py": 3,
+      "module_scene_props.py": 93,
+      "module_tableau_materials.py": 12
+    },
+    "script_comments_injected": 1371
+  },
+  "slot_hx_virtual_level_audit": {
+    "troop_set_slot_790": 7,
+    "troop_get_slot_790": 165
+  }
+}

@@ -1,0 +1,3197 @@
+{
+  "meta": {
+    "total_commonres_brf_files": 235,
+    "total_materials_parsed": 1824,
+    "shader_alignment_failures_count": 0,
+    "material_alignment_failures_count": 0,
+    "shader_alignment_failures": [],
+    "material_alignment_failures": []
+  },
+  "step1_brf_shaders": {
+    "brfs_with_shader_section": [
+      "1hx_shader.brf",
+      "core_shaders.brf"
+    ],
+    "core_shaders_count": 139,
+    "shaders_brf_count": 0,
+    "1hx_shader_count": 4,
+    "other_shader_brfs": {},
+    "1hx_shader_definitions": [
+      {
+        "name": "banner_shader_narrow",
+        "flags": 536870912,
+        "requirements": 0,
+        "technique": "banner_shader_narrow",
+        "fallback": "tex_mul_color_ffp",
+        "opt_count": 1
+      },
+      {
+        "name": "banner_shader",
+        "flags": 536870912,
+        "requirements": 0,
+        "technique": "banner_shader",
+        "fallback": "tex_mul_color_ffp",
+        "opt_count": 1
+      },
+      {
+        "name": "half_banner_shader",
+        "flags": 536870912,
+        "requirements": 0,
+        "technique": "half_banner_shader",
+        "fallback": "tex_mul_color_ffp",
+        "opt_count": 1
+      },
+      {
+        "name": "waterfall_shader",
+        "flags": 536871040,
+        "requirements": 0,
+        "technique": "waterfall_shader",
+        "fallback": "water_shader_ffp",
+        "opt_count": 1
+      }
+    ],
+    "1hx_shader_duplicates_in_std": []
+  },
+  "step2_material_shader_refs": {
+    "unique_referenced_shaders": 73,
+    "a_custom_1hx_only": {
+      "banner_shader": {
+        "count": 2,
+        "brf_count": 1,
+        "brfs": [
+          "1yf_materials.brf"
+        ],
+        "materials": [
+          {
+            "brf": "1yf_materials.brf",
+            "material": "junqi"
+          },
+          {
+            "brf": "1yf_materials.brf",
+            "material": "jingqi"
+          }
+        ]
+      },
+      "half_banner_shader": {
+        "count": 9,
+        "brf_count": 2,
+        "brfs": [
+          "gao_materials.brf",
+          "materials.brf"
+        ],
+        "materials": [
+          {
+            "brf": "gao_materials.brf",
+            "material": "1hx_han_arena_banners"
+          },
+          {
+            "brf": "materials.brf",
+            "material": "banners_1"
+          },
+          {
+            "brf": "materials.brf",
+            "material": "banners_2"
+          },
+          {
+            "brf": "materials.brf",
+            "material": "banners_2_additive"
+          },
+          {
+            "brf": "materials.brf",
+            "material": "banners_3"
+          },
+          {
+            "brf": "materials.brf",
+            "material": "banners_4"
+          },
+          {
+            "brf": "materials.brf",
+            "material": "banners_5"
+          },
+          {
+            "brf": "materials.brf",
+            "material": "banners_6"
+          },
+          {
+            "brf": "materials.brf",
+            "material": "banners_7"
+          }
+        ]
+      },
+      "waterfall_shader": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "materials": [
+          {
+            "brf": "materials.brf",
+            "material": "waterfall"
+          }
+        ]
+      }
+    },
+    "b_standard_shaders": {
+      "agent_shader": {
+        "count": 4,
+        "brf_count": 2,
+        "brfs": [
+          "materials.brf",
+          "mp_itmes.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "agent_shader_Instanced": {
+        "count": 18,
+        "brf_count": 4,
+        "brfs": [
+          "1yf_materials.brf",
+          "gao_materials.brf",
+          "materials.brf",
+          "mp_itmes.brf"
+        ],
+        "is_instanced": true,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "bump_static": {
+        "count": 33,
+        "brf_count": 3,
+        "brfs": [
+          "materials.brf",
+          "mx_materials.brf",
+          "shitou_xinanyi.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "bumpmap_interior": {
+        "count": 14,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "bumpmap_interior_new": {
+        "count": 6,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "bumpmap_interior_new_specmap": {
+        "count": 5,
+        "brf_count": 3,
+        "brfs": [
+          "gao_objects.brf",
+          "gao_scenes.brf",
+          "gao_scenes_2.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "clear_floating_point_buffer_shader": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "core_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "def_shader": {
+        "count": 2,
+        "brf_count": 2,
+        "brfs": [
+          "core_materials.brf",
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "diffuse_no_shadow": {
+        "count": 20,
+        "brf_count": 3,
+        "brfs": [
+          "core_materials.brf",
+          "materials.brf",
+          "pilot_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "dot3_alpha": {
+        "count": 17,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "dot3_alpha_biased": {
+        "count": 25,
+        "brf_count": 4,
+        "brfs": [
+          "materials.brf",
+          "mx_plants.brf",
+          "pilot_materials.brf",
+          "wuyan_new_mesh.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "dot3_alpha_multitex": {
+        "count": 3,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "envmap_shader": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "envmap_shader_Instanced": {
+        "count": 34,
+        "brf_count": 4,
+        "brfs": [
+          "1yf_materials.brf",
+          "gao_materials.brf",
+          "materials.brf",
+          "peter_weapons_han.brf"
+        ],
+        "is_instanced": true,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "faceshader": {
+        "count": 67,
+        "brf_count": 2,
+        "brfs": [
+          "1hx_materials_face_gen.brf",
+          "1hx_undead.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "faceshader_high_specular": {
+        "count": 14,
+        "brf_count": 2,
+        "brfs": [
+          "1hx_materials_face_gen.brf",
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "faceshader_simple": {
+        "count": 76,
+        "brf_count": 1,
+        "brfs": [
+          "1hx_materials_face_gen.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "flora_shader": {
+        "count": 49,
+        "brf_count": 5,
+        "brfs": [
+          "gao_scenes.brf",
+          "materials.brf",
+          "mx_plants.brf",
+          "pilot_materials.brf",
+          "wuyan_new_mesh.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "flora_shader_nobias": {
+        "count": 14,
+        "brf_count": 3,
+        "brfs": [
+          "longhan_materials.brf",
+          "materials.brf",
+          "pilot_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "flora_shader_nobias_nopreshade": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "font_background": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "core_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "font_outline": {
+        "count": 2,
+        "brf_count": 2,
+        "brfs": [
+          "core_materials.brf",
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "font_uniform_color": {
+        "count": 5,
+        "brf_count": 2,
+        "brfs": [
+          "core_materials.brf",
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "grass_no_shadow_shader": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "grass_shader": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "hair_shader": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "hair_shader_aniso": {
+        "count": 2,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "iron_shader": {
+        "count": 20,
+        "brf_count": 7,
+        "brfs": [
+          "1yf_indo.brf",
+          "1yf_rome.brf",
+          "1yf_shidori.brf",
+          "gao_materials.brf",
+          "peter_armors_rome.brf",
+          "peter_shields_rome.brf",
+          "peter_weapons_rome.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "iron_shader_skin": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "1yf_indo.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "map_mountain_shader_bump": {
+        "count": 2,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "map_ocean_shader_high": {
+        "count": 5,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "map_shader_bump": {
+        "count": 6,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "no_shade": {
+        "count": 117,
+        "brf_count": 8,
+        "brfs": [
+          "1hx_pictures1.brf",
+          "1hx_pictures2.brf",
+          "1yf_user_interface_b.brf",
+          "borr_pictures.brf",
+          "core_materials.brf",
+          "materials.brf",
+          "mp_itmes.brf",
+          "pilot_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "no_shade_no_alpha": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "nospecular_shader_skin_bump_high_aniso": {
+        "count": 35,
+        "brf_count": 1,
+        "brfs": [
+          "1yf_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "plain_alpha": {
+        "count": 2,
+        "brf_count": 1,
+        "brfs": [
+          "core_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "sea_shader": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "sea_shader_ffp": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "shadow_shader": {
+        "count": 2,
+        "brf_count": 1,
+        "brfs": [
+          "core_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "simple_shader": {
+        "count": 132,
+        "brf_count": 10,
+        "brfs": [
+          "borr_icons.brf",
+          "borr_pictures.brf",
+          "ccoop_extra_ui_materials.brf",
+          "core_materials.brf",
+          "gao_materials.brf",
+          "materials.brf",
+          "mp_itmes.brf",
+          "pilot_materials.brf",
+          "shitou_xinanyi.brf",
+          "wuyan_new_mesh.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "skeleton_shader": {
+        "count": 6,
+        "brf_count": 2,
+        "brfs": [
+          "1yf_central_asia.brf",
+          "1yf_indo.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "skin_shader": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "skybox_shader": {
+        "count": 9,
+        "brf_count": 1,
+        "brfs": [
+          "1hx_skyboxes.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "soft_particle_add": {
+        "count": 8,
+        "brf_count": 2,
+        "brfs": [
+          "materials.brf",
+          "mp_itmes.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "soft_particle_modulate": {
+        "count": 11,
+        "brf_count": 2,
+        "brfs": [
+          "materials.brf",
+          "wuyan_new_mesh.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "soft_sunflare": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "specular_shader": {
+        "count": 3,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "specular_shader_Instanced": {
+        "count": 4,
+        "brf_count": 2,
+        "brfs": [
+          "1yf_materials.brf",
+          "materials.brf"
+        ],
+        "is_instanced": true,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "specular_shader_bump": {
+        "count": 5,
+        "brf_count": 1,
+        "brfs": [
+          "shitou_zawu.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "specular_shader_bump_Instanced": {
+        "count": 10,
+        "brf_count": 1,
+        "brfs": [
+          "pilot_scn_DG_04_Room.brf"
+        ],
+        "is_instanced": true,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "specular_shader_noskin_bump_high": {
+        "count": 14,
+        "brf_count": 4,
+        "brfs": [
+          "1yf_materials.brf",
+          "gao_materials.brf",
+          "materials.brf",
+          "wuyan_new_mesh.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "specular_shader_noskin_bump_high_Instanced": {
+        "count": 26,
+        "brf_count": 4,
+        "brfs": [
+          "1yf_indo.brf",
+          "1yf_materials.brf",
+          "gao_materials.brf",
+          "materials.brf"
+        ],
+        "is_instanced": true,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "specular_shader_skin_bump_high": {
+        "count": 90,
+        "brf_count": 8,
+        "brfs": [
+          "1yf_materials.brf",
+          "gao_materials.brf",
+          "gao_shields_nomadic.brf",
+          "gauntlets_new.brf",
+          "geju.brf",
+          "materials.brf",
+          "peter_armors_rome.brf",
+          "wuyan_new_mesh.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "specular_shader_skin_bump_high_aniso": {
+        "count": 2,
+        "brf_count": 2,
+        "brfs": [
+          "1yf_materials.brf",
+          "mumu_tiger.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "standart_shader_bump_nospec_high": {
+        "count": 6,
+        "brf_count": 2,
+        "brfs": [
+          "1yf_materials.brf",
+          "gao_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "standart_shader_bump_nospec_high_Instanced": {
+        "count": 49,
+        "brf_count": 3,
+        "brfs": [
+          "1yf_materials.brf",
+          "gao_materials.brf",
+          "materials.brf"
+        ],
+        "is_instanced": true,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "standart_shader_bump_nospec_high_noterraincolor": {
+        "count": 443,
+        "brf_count": 17,
+        "brfs": [
+          "borr_mountain.brf",
+          "gao_materials.brf",
+          "gao_objects.brf",
+          "gao_scenes.brf",
+          "gao_scenes_2.brf",
+          "materials.brf",
+          "mx_materials.brf",
+          "pilot_materials.brf",
+          "pilot_scn_DG_04_Room.brf",
+          "pilot_scn_snow_chengqiang_ht.brf",
+          "pilot_scn_snow_hthouse.brf",
+          "pilot_scn_snow_maowu.brf",
+          "pilot_scn_snow_xiyuhouse.brf",
+          "pilot_scn_talou.brf",
+          "shitou_menbian.brf",
+          "shitou_objects.brf",
+          "wuyan_new_mesh.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "standart_shader_bump_nospec_noterraincolor": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "pilot_scn_changan.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "standart_shader_nobump_nospec": {
+        "count": 28,
+        "brf_count": 6,
+        "brfs": [
+          "1yf_materials.brf",
+          "gao_materials.brf",
+          "gao_scenes.brf",
+          "longhan_materials.brf",
+          "materials.brf",
+          "pilot_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "standart_shader_skin_bump_nospec_high": {
+        "count": 26,
+        "brf_count": 3,
+        "brfs": [
+          "1yf_materials.brf",
+          "materials.brf",
+          "wuyan_new_mesh.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "standart_shader_skin_nobump_nospec": {
+        "count": 3,
+        "brf_count": 1,
+        "brfs": [
+          "gao_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "tex_mul_color": {
+        "count": 7,
+        "brf_count": 2,
+        "brfs": [
+          "1yf_shidori.brf",
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "tex_mul_color_alpha": {
+        "count": 79,
+        "brf_count": 5,
+        "brfs": [
+          "gao_materials.brf",
+          "materials.brf",
+          "mp_itmes.brf",
+          "mx_plants.brf",
+          "peter_weapons_rome.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "tex_mul_color_mul_factor": {
+        "count": 6,
+        "brf_count": 4,
+        "brfs": [
+          "gao_materials.brf",
+          "gao_objects.brf",
+          "gao_scenes.brf",
+          "gao_scenes_2.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "tex_mul_color_mul_factor_alpha": {
+        "count": 29,
+        "brf_count": 4,
+        "brfs": [
+          "1hx_banners.brf",
+          "materials.brf",
+          "mp_banners.brf",
+          "shitou_tubiao.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "tex_mul_color_static": {
+        "count": 196,
+        "brf_count": 16,
+        "brfs": [
+          "1yf_materials.brf",
+          "borr_great_wall.brf",
+          "gao_materials.brf",
+          "gao_scenes.brf",
+          "geju.brf",
+          "materials.brf",
+          "mx_materials.brf",
+          "peter_weapons_han.brf",
+          "pilot_materials.brf",
+          "pilot_scn_changan.brf",
+          "pilot_scn_snow_object_muqiang.brf",
+          "shitou_dian_scenes.brf",
+          "shitou_objects.brf",
+          "shitou_xinanyi.brf",
+          "shitou_zawu.brf",
+          "wuyan_new_mesh.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "vertex_color_shader": {
+        "count": 3,
+        "brf_count": 1,
+        "brfs": [
+          "core_materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": false,
+        "overridden_in_1hx": false
+      },
+      "water_shader_for_objects": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "water_shader_high": {
+        "count": 2,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      },
+      "water_shader_mud_high": {
+        "count": 1,
+        "brf_count": 1,
+        "brfs": [
+          "materials.brf"
+        ],
+        "is_instanced": false,
+        "opengl_sensitive": true,
+        "overridden_in_1hx": false
+      }
+    },
+    "c_dangling_undefined": {}
+  },
+  "step3_modified_15_brfs": {
+    "files": {
+      "core_materials.brf": {
+        "exists": true,
+        "size": 7268,
+        "sha256": "874cf5cd6697dc0f519886c30d9452c7d440d586b7860414015ef4d1d5597090",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "material",
+            "count": 72,
+            "parsed": 72,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 7261,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 72,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [
+          "clear_floating_point_buffer_shader",
+          "def_shader",
+          "diffuse_no_shadow",
+          "font_background",
+          "font_outline",
+          "font_uniform_color",
+          "no_shade",
+          "plain_alpha",
+          "shadow_shader",
+          "simple_shader",
+          "vertex_color_shader"
+        ],
+        "referenced_materials_in_meshes": [],
+        "textures_full": [],
+        "materials_full": [
+          {
+            "name": "default",
+            "shader": "def_shader",
+            "diffuseA": "none"
+          },
+          {
+            "name": "ui_font",
+            "shader": "font_uniform_color",
+            "diffuseA": "font"
+          },
+          {
+            "name": "ui_font_add",
+            "shader": "font_uniform_color",
+            "diffuseA": "font"
+          },
+          {
+            "name": "ui_font_background",
+            "shader": "font_background",
+            "diffuseA": "font"
+          },
+          {
+            "name": "ui_font_outline",
+            "shader": "font_outline",
+            "diffuseA": "font"
+          },
+          {
+            "name": "ui_overlay_font",
+            "shader": "font_uniform_color",
+            "diffuseA": "font"
+          },
+          {
+            "name": "matte",
+            "shader": "plain_alpha",
+            "diffuseA": "none"
+          },
+          {
+            "name": "shadow_default",
+            "shader": "shadow_shader",
+            "diffuseA": "shadow_default"
+          },
+          {
+            "name": "render_to_shadow",
+            "shader": "shadow_shader",
+            "diffuseA": "none"
+          },
+          {
+            "name": "vertex_color_mat",
+            "shader": "vertex_color_shader",
+            "diffuseA": "none"
+          },
+          {
+            "name": "vertex_color_add_mat",
+            "shader": "vertex_color_shader",
+            "diffuseA": "none"
+          },
+          {
+            "name": "vertex_color_blend_mat",
+            "shader": "vertex_color_shader",
+            "diffuseA": "none"
+          },
+          {
+            "name": "clear_floating_point_buffer",
+            "shader": "clear_floating_point_buffer_shader",
+            "diffuseA": "none"
+          },
+          {
+            "name": "ui_gadgets",
+            "shader": "simple_shader",
+            "diffuseA": "ui_gadgets"
+          },
+          {
+            "name": "ui_gadgets_add",
+            "shader": "simple_shader",
+            "diffuseA": "ui_gadgets"
+          },
+          {
+            "name": "ui_gadgets_nodepth",
+            "shader": "simple_shader",
+            "diffuseA": "ui_gadgets"
+          },
+          {
+            "name": "ui_gadgets_add_nodepth",
+            "shader": "simple_shader",
+            "diffuseA": "ui_gadgets"
+          },
+          {
+            "name": "ui_overlay_add",
+            "shader": "simple_shader",
+            "diffuseA": "ui"
+          },
+          {
+            "name": "ui",
+            "shader": "simple_shader",
+            "diffuseA": "ui"
+          },
+          {
+            "name": "ui_cursor",
+            "shader": "simple_shader",
+            "diffuseA": "cursor"
+          },
+          {
+            "name": "chr_win_shadow",
+            "shader": "simple_shader",
+            "diffuseA": "chr_win_shadow"
+          },
+          {
+            "name": "button_drop",
+            "shader": "simple_shader",
+            "diffuseA": "button_drop"
+          },
+          {
+            "name": "user_interface_b",
+            "shader": "simple_shader",
+            "diffuseA": "user_interface_b"
+          },
+          {
+            "name": "ui_new",
+            "shader": "simple_shader",
+            "diffuseA": "interface"
+          },
+          {
+            "name": "ui_bg",
+            "shader": "simple_shader",
+            "diffuseA": "interface"
+          },
+          {
+            "name": "ui_over",
+            "shader": "simple_shader",
+            "diffuseA": "interface"
+          },
+          {
+            "name": "ui_item_shadow",
+            "shader": "plain_alpha",
+            "diffuseA": "none"
+          },
+          {
+            "name": "background",
+            "shader": "simple_shader",
+            "diffuseA": "bg2"
+          },
+          {
+            "name": "note_window",
+            "shader": "simple_shader",
+            "diffuseA": "note_window"
+          },
+          {
+            "name": "bg2",
+            "shader": "simple_shader",
+            "diffuseA": "bg2"
+          },
+          {
+            "name": "quests_window",
+            "shader": "simple_shader",
+            "diffuseA": "quests_window"
+          },
+          {
+            "name": "inventory_window",
+            "shader": "simple_shader",
+            "diffuseA": "inventory_window"
+          },
+          {
+            "name": "party_window",
+            "shader": "simple_shader",
+            "diffuseA": "party_window"
+          },
+          {
+            "name": "dialogue_window",
+            "shader": "simple_shader",
+            "diffuseA": "dialogue_window"
+          },
+          {
+            "name": "dialogue_window_shaded",
+            "shader": "diffuse_no_shadow",
+            "diffuseA": "dialogue_window"
+          },
+          {
+            "name": "compass",
+            "shader": "diffuse_no_shadow",
+            "diffuseA": "dialogue_window"
+          },
+          {
+            "name": "character_window",
+            "shader": "simple_shader",
+            "diffuseA": "character_window"
+          },
+          {
+            "name": "face_gen_window",
+            "shader": "simple_shader",
+            "diffuseA": "face_gen_window"
+          },
+          {
+            "name": "warrider_logo",
+            "shader": "simple_shader",
+            "diffuseA": "warrider_logo"
+          },
+          {
+            "name": "pic_mb_warrior_1",
+            "shader": "simple_shader",
+            "diffuseA": "pic_mb_warrior_1"
+          },
+          {
+            "name": "pic_mb_warrior_2",
+            "shader": "simple_shader",
+            "diffuseA": "pic_mb_warrior_2"
+          },
+          {
+            "name": "pic_mb_warrior_3",
+            "shader": "simple_shader",
+            "diffuseA": "pic_mb_warrior_3"
+          },
+          {
+            "name": "ui_quick_battle_a",
+            "shader": "simple_shader",
+            "diffuseA": "ui_quick_battle"
+          },
+          {
+            "name": "pic_horse_archers",
+            "shader": "simple_shader",
+            "diffuseA": "pic_horse_archers"
+          },
+          {
+            "name": "pic_mercenary",
+            "shader": "simple_shader",
+            "diffuseA": "pic_mercenary"
+          },
+          {
+            "name": "portrait_blend_out",
+            "shader": "no_shade",
+            "diffuseA": "portrait_blend_out"
+          },
+          {
+            "name": "troop_label_banner",
+            "shader": "no_shade",
+            "diffuseA": "troop_label_banner"
+          },
+          {
+            "name": "troop_label_banner_hl",
+            "shader": "no_shade",
+            "diffuseA": "troop_label_banner_hl"
+          },
+          {
+            "name": "mp_ui_edge",
+            "shader": "no_shade",
+            "diffuseA": "mp_ui_edge"
+          },
+          {
+            "name": "icon_mp_fight",
+            "shader": "no_shade",
+            "diffuseA": "mp_icon_fight"
+          },
+          {
+            "name": "mp_flags_rbw",
+            "shader": "no_shade",
+            "diffuseA": "mp_ctf_flags"
+          },
+          {
+            "name": "mp_ui_inventory",
+            "shader": "no_shade",
+            "diffuseA": "mp_ui_inventory"
+          },
+          {
+            "name": "lock_icon",
+            "shader": "no_shade",
+            "diffuseA": "mp_ui_inventory"
+          },
+          {
+            "name": "mp_ui_host_main",
+            "shader": "no_shade",
+            "diffuseA": "mp_ui_host"
+          },
+          {
+            "name": "mp_ui_host_maps_a",
+            "shader": "no_shade",
+            "diffuseA": "mp_ui_maps_a"
+          },
+          {
+            "name": "mp_ui_host_maps_b",
+            "shader": "no_shade",
+            "diffuseA": "mp_ui_maps_b"
+          },
+          {
+            "name": "mp_ui_host_maps_c",
+            "shader": "no_shade",
+            "diffuseA": "mp_ui_maps_c"
+          },
+          {
+            "name": "mp_ui_host_maps_d",
+            "shader": "no_shade",
+            "diffuseA": "mp_ui_maps_d"
+          },
+          {
+            "name": "mp_ui_profile",
+            "shader": "no_shade",
+            "diffuseA": "mp_ui_profile"
+          },
+          {
+            "name": "mp_ui_bg",
+            "shader": "no_shade",
+            "diffuseA": "mp_ui_bg"
+          },
+          {
+            "name": "main_menu_nord",
+            "shader": "simple_shader",
+            "diffuseA": "main_menu_nord"
+          },
+          {
+            "name": "escape_menu",
+            "shader": "simple_shader",
+            "diffuseA": "escape_menu"
+          },
+          {
+            "name": "quit_adv",
+            "shader": "simple_shader",
+            "diffuseA": "quit_adv"
+          },
+          {
+            "name": "quit_adv_b",
+            "shader": "simple_shader",
+            "diffuseA": "quit_adv_b"
+          },
+          {
+            "name": "quit_adv_c",
+            "shader": "simple_shader",
+            "diffuseA": "quit_adv_c"
+          },
+          {
+            "name": "load_menu_back_a",
+            "shader": "simple_shader",
+            "diffuseA": "loadscreen"
+          },
+          {
+            "name": "load_screen_2",
+            "shader": "simple_shader",
+            "diffuseA": "loadscreen2"
+          },
+          {
+            "name": "cb_ui_main",
+            "shader": "no_shade",
+            "diffuseA": "cb_ui_main"
+          },
+          {
+            "name": "cb_ui_comp",
+            "shader": "simple_shader",
+            "diffuseA": "cb_ui_comp"
+          },
+          {
+            "name": "cb_ui_maps_a",
+            "shader": "simple_shader",
+            "diffuseA": "cb_ui_maps_a"
+          },
+          {
+            "name": "mouse_icons_a",
+            "shader": "simple_shader",
+            "diffuseA": "mouse_icon"
+          },
+          {
+            "name": "ui_options",
+            "shader": "simple_shader",
+            "diffuseA": "ui_options"
+          }
+        ],
+        "meshes_full": []
+      },
+      "core_pictures.brf": {
+        "exists": true,
+        "size": 3045,
+        "sha256": "d9158f8997fd3b48484542f782107a27f904397da0f08dc23051ab394cc1f666",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "mesh",
+            "count": 10,
+            "parsed": 0,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 3038,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_full": [],
+        "materials_full": [],
+        "meshes_full": []
+      },
+      "core_textures.brf": {
+        "exists": true,
+        "size": 1068,
+        "sha256": "019cade129a0875c936c7c89f572f396689ab3e9972634c035c87384f3e8b981",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "texture",
+            "count": 43,
+            "parsed": 43,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 1061,
+            "aligned": true
+          }
+        ],
+        "texture_count": 43,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_full": [
+          "font.dds",
+          "bg2.dds",
+          "ui.dds",
+          "user_interface_b.dds",
+          "ui_gadgets.dds",
+          "interface.dds",
+          "inventory_window.dds",
+          "party_window.dds",
+          "note_window.dds",
+          "dialogue_window.dds",
+          "character_window.dds",
+          "face_gen_window.dds",
+          "button_drop.dds",
+          "warrider_logo.dds",
+          "quests_window.dds",
+          "shadow_default.dds",
+          "chr_win_shadow.dds",
+          "cursor.dds",
+          "mp_ui_edge.dds",
+          "mp_icon_fight.dds",
+          "mp_ui_host.dds",
+          "mp_ui_maps_a.dds",
+          "mp_ui_maps_b.dds",
+          "mp_ui_maps_c.dds",
+          "mp_ui_maps_d.dds",
+          "cb_ui_main.dds",
+          "cb_ui_comp.dds",
+          "cb_ui_maps_a.dds",
+          "pic_horse_archers.dds",
+          "portrait_blend_out.dds",
+          "troop_label_banner.dds",
+          "troop_label_banner_hl.dds",
+          "mp_ctf_flags.dds",
+          "mp_ui_inventory.dds",
+          "mp_ui_profile.dds",
+          "mp_ui_bg.dds",
+          "ui_options.dds",
+          "main_menu_nord.dds",
+          "loadscreen.dds",
+          "loadscreen2.dds",
+          "mouse_icon.dds",
+          "escape_menu.dds",
+          "ui_quick_battle.dds"
+        ],
+        "materials_full": [],
+        "meshes_full": []
+      },
+      "core_ui_meshes.brf": {
+        "exists": true,
+        "size": 42737,
+        "sha256": "eae70302d48ab6f7ec23ca9787af6c514dc62327e43ec52dc4cbc495cc8e2374",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "mesh",
+            "count": 72,
+            "parsed": 0,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "body"
+          },
+          {
+            "type": "body",
+            "count": 1,
+            "parsed": null,
+            "offset": 42635,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 42730,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_full": [],
+        "materials_full": [],
+        "meshes_full": []
+      },
+      "materials.brf": {
+        "exists": true,
+        "size": 38070,
+        "sha256": "c59b91f78b1643d5ba4c1ab3b083be3d746dfda98d5b98e32ad5e50506cd3fd8",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "material",
+            "count": 329,
+            "parsed": 329,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 38063,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 329,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [
+          "agent_shader",
+          "agent_shader_Instanced",
+          "bump_static",
+          "bumpmap_interior",
+          "bumpmap_interior_new",
+          "def_shader",
+          "diffuse_no_shadow",
+          "dot3_alpha",
+          "dot3_alpha_biased",
+          "dot3_alpha_multitex",
+          "envmap_shader",
+          "envmap_shader_Instanced",
+          "faceshader_high_specular",
+          "flora_shader",
+          "flora_shader_nobias",
+          "flora_shader_nobias_nopreshade",
+          "font_outline",
+          "font_uniform_color",
+          "grass_no_shadow_shader",
+          "grass_shader",
+          "hair_shader",
+          "hair_shader_aniso",
+          "half_banner_shader",
+          "map_mountain_shader_bump",
+          "map_ocean_shader_high",
+          "map_shader_bump",
+          "no_shade",
+          "no_shade_no_alpha",
+          "sea_shader",
+          "sea_shader_ffp",
+          "simple_shader",
+          "skin_shader",
+          "soft_particle_add",
+          "soft_particle_modulate",
+          "soft_sunflare",
+          "specular_shader",
+          "specular_shader_Instanced",
+          "specular_shader_noskin_bump_high",
+          "specular_shader_noskin_bump_high_Instanced",
+          "specular_shader_skin_bump_high",
+          "standart_shader_bump_nospec_high_Instanced",
+          "standart_shader_bump_nospec_high_noterraincolor",
+          "standart_shader_nobump_nospec",
+          "standart_shader_skin_bump_nospec_high",
+          "tex_mul_color",
+          "tex_mul_color_alpha",
+          "tex_mul_color_mul_factor_alpha",
+          "tex_mul_color_static",
+          "water_shader_for_objects",
+          "water_shader_high",
+          "water_shader_mud_high",
+          "waterfall_shader"
+        ],
+        "referenced_materials_in_meshes": [],
+        "textures_sample": [],
+        "materials_sample": [
+          {
+            "name": "background_stonewall",
+            "shader": "simple_shader",
+            "diffuseA": "wall3"
+          },
+          {
+            "name": "background_stone",
+            "shader": "simple_shader",
+            "diffuseA": "stone"
+          },
+          {
+            "name": "background_stone_indoors",
+            "shader": "tex_mul_color",
+            "diffuseA": "stone"
+          },
+          {
+            "name": "prt_shd_rain_mud_1",
+            "shader": "soft_particle_modulate",
+            "diffuseA": "prt_text_rain_mud_1"
+          },
+          {
+            "name": "prt_shd_water_wave_1",
+            "shader": "soft_particle_modulate",
+            "diffuseA": "prt_text_water_wave_01"
+          },
+          {
+            "name": "prt_shd_smoke_1",
+            "shader": "soft_particle_modulate",
+            "diffuseA": "prt_text_smoke_1"
+          },
+          {
+            "name": "prt_shd_snow_dust_1",
+            "shader": "soft_particle_modulate",
+            "diffuseA": "prt_text_snow_dust_1"
+          },
+          {
+            "name": "prt_shd_snow_fall_1",
+            "shader": "soft_particle_modulate",
+            "diffuseA": "prt_text_snow_fall_1"
+          },
+          {
+            "name": "prt_shd_steam_1",
+            "shader": "soft_particle_add",
+            "diffuseA": "prt_text_steam_1"
+          },
+          {
+            "name": "prt_shd_blood_3",
+            "shader": "soft_particle_modulate",
+            "diffuseA": "prt_text_blood_3"
+          },
+          {
+            "name": "prt_shd_blood_1",
+            "shader": "soft_particle_modulate",
+            "diffuseA": "prt_text_blood_1"
+          },
+          {
+            "name": "prt_shd_straw_1",
+            "shader": "soft_particle_modulate",
+            "diffuseA": "prt_text_straw_1"
+          },
+          {
+            "name": "particle_blend",
+            "shader": "soft_particle_modulate",
+            "diffuseA": "particles"
+          },
+          {
+            "name": "particle_add",
+            "shader": "soft_particle_add",
+            "diffuseA": "particles"
+          },
+          {
+            "name": "prt_shd_sparks",
+            "shader": "soft_particle_add",
+            "diffuseA": "prt_text_sparks_1"
+          },
+          {
+            "name": "prt_shd_dust_1",
+            "shader": "soft_particle_modulate",
+            "diffuseA": "prt_text_dust_1"
+          },
+          {
+            "name": "prt_shd_fire_1",
+            "shader": "soft_particle_add",
+            "diffuseA": "prt_text_fire_1"
+          },
+          {
+            "name": "prt_shd_fire_2",
+            "shader": "soft_particle_add",
+            "diffuseA": "prt_text_fire_2"
+          },
+          {
+            "name": "prt_shd_fire_3",
+            "shader": "soft_particle_add",
+            "diffuseA": "prt_text_fire_3"
+          },
+          {
+            "name": "sun_core",
+            "shader": "no_shade",
+            "diffuseA": "particles"
+          },
+          {
+            "name": "particle_solid",
+            "shader": "tex_mul_color",
+            "diffuseA": "particles"
+          },
+          {
+            "name": "prt_shd_rose_a",
+            "shader": "no_shade",
+            "diffuseA": "prt_rose_a"
+          },
+          {
+            "name": "flare",
+            "shader": "soft_sunflare",
+            "diffuseA": "particles"
+          },
+          {
+            "name": "sun",
+            "shader": "no_shade",
+            "diffuseA": "particles"
+          },
+          {
+            "name": "agent_name",
+            "shader": "font_uniform_color",
+            "diffuseA": "font"
+          }
+        ],
+        "meshes_sample": []
+      },
+      "textures.brf": {
+        "exists": true,
+        "size": 8514,
+        "sha256": "d64e1ff35be66e462de90c2bec4aa48e4501b7ae89337a76e8c40706b217893d",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "texture",
+            "count": 331,
+            "parsed": 331,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 8507,
+            "aligned": true
+          }
+        ],
+        "texture_count": 331,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_sample": [
+          "grass_mask.dds",
+          "storm1.dds",
+          "gece1.dds",
+          "skybox.dds",
+          "bark.dds",
+          "bark_normalmap.dds",
+          "trees.dds",
+          "desert_trees.dds",
+          "tree_a.dds",
+          "tree_b.dds",
+          "tree_c.dds",
+          "bark_b.dds",
+          "bark_b_normalmap.dds",
+          "bark_c.dds",
+          "bark_c_normalmap.dds",
+          "tree_new_a.dds",
+          "tree_new_b.dds",
+          "bush_a.dds",
+          "bush_b.dds",
+          "bush_c.dds",
+          "bushes.dds",
+          "building_details_5.dds",
+          "building_details_5_n.dds",
+          "building_details_6.dds",
+          "building_details_6_n.dds"
+        ],
+        "materials_sample": [],
+        "meshes_sample": []
+      },
+      "meshes_face_gen.brf": {
+        "exists": true,
+        "size": 1155997,
+        "sha256": "18a6307f233d3d7f0a7284f2e8b61024b76257294aef5f752f2d9501265a1ed2",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "mesh",
+            "count": 11,
+            "parsed": 0,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 1155990,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_sample": [],
+        "materials_sample": [],
+        "meshes_sample": []
+      },
+      "ani_attacks.brf": {
+        "exists": true,
+        "size": 600788,
+        "sha256": "724bdbf8c6de35dc931f484b89f4e9ee9c94d0942f87d08a471378696e402b50",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "skeleton_anim",
+            "count": 22,
+            "parsed": null,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 600781,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_sample": [],
+        "materials_sample": [],
+        "meshes_sample": []
+      },
+      "ani_crouch_down.brf": {
+        "exists": true,
+        "size": 357645,
+        "sha256": "b010ef4332822a0888ef34e6d8b8ebc81d607696df3f8fbd1e133898408f79e1",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "skeleton_anim",
+            "count": 6,
+            "parsed": null,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 357638,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_sample": [],
+        "materials_sample": [],
+        "meshes_sample": []
+      },
+      "arena.brf": {
+        "exists": true,
+        "size": 147246,
+        "sha256": "7cfae4d87b57e6fb951ac6b3ad192679eff626105edf35b4cc18e36276496a33",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "mesh",
+            "count": 14,
+            "parsed": 0,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "body"
+          },
+          {
+            "type": "body",
+            "count": 3,
+            "parsed": null,
+            "offset": 142792,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 147239,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_sample": [],
+        "materials_sample": [],
+        "meshes_sample": []
+      },
+      "ccoop_extra_ui_meshes.brf": {
+        "exists": true,
+        "size": 11418,
+        "sha256": "8c595c83b15accf4506d412714cceefd07c849b9a65074425361ddfa2b2c9989",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "mesh",
+            "count": 12,
+            "parsed": 0,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 11411,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_sample": [],
+        "materials_sample": [],
+        "meshes_sample": []
+      },
+      "dart.brf": {
+        "exists": true,
+        "size": 334272,
+        "sha256": "081f9a44229d20e953ade203dcf2c55e18e4038b4e4e59041673090d631206fe",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "mesh",
+            "count": 21,
+            "parsed": 0,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 334265,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_sample": [],
+        "materials_sample": [],
+        "meshes_sample": []
+      },
+      "gauntlets_new.brf": {
+        "exists": true,
+        "size": 591179,
+        "sha256": "098f3b11d8263621e0cbe47697c511c87f7edf8df1859b7934856ce1872482df",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "material",
+            "count": 3,
+            "parsed": 3,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "mesh"
+          },
+          {
+            "type": "mesh",
+            "count": 68,
+            "parsed": 0,
+            "offset": 519,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 591172,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 3,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [
+          "specular_shader_skin_bump_high"
+        ],
+        "referenced_materials_in_meshes": [],
+        "textures_sample": [],
+        "materials_sample": [
+          {
+            "name": "gauntlets_new",
+            "shader": "specular_shader_skin_bump_high",
+            "diffuseA": "gauntlets_new"
+          },
+          {
+            "name": "gauntlets_han",
+            "shader": "specular_shader_skin_bump_high",
+            "diffuseA": "gauntlets_han"
+          },
+          {
+            "name": "gauntlets_xiongnu",
+            "shader": "specular_shader_skin_bump_high",
+            "diffuseA": "gauntlets_xiongnu"
+          }
+        ],
+        "meshes_sample": []
+      },
+      "instruments.brf": {
+        "exists": true,
+        "size": 285738,
+        "sha256": "466f6b45f5d49fac72521f202c0a5115eafb44b204fd588fcdae5da6f6253f7f",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "mesh",
+            "count": 10,
+            "parsed": 0,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 285731,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_sample": [],
+        "materials_sample": [],
+        "meshes_sample": []
+      },
+      "map_icons_b.brf": {
+        "exists": true,
+        "size": 2341542,
+        "sha256": "bdd72928b1df597533bf3790d186fc72ec886dc8660680d6046cc916a5f60c1a",
+        "rfver": 1,
+        "sections": [
+          {
+            "type": "mesh",
+            "count": 27,
+            "parsed": 0,
+            "offset": 14,
+            "aligned": true,
+            "next_tag": "end"
+          },
+          {
+            "type": "end",
+            "count": 0,
+            "offset": 2341535,
+            "aligned": true
+          }
+        ],
+        "texture_count": 0,
+        "material_count": 0,
+        "shader_count": 0,
+        "mesh_parsed_count": 0,
+        "referenced_shaders_in_materials": [],
+        "referenced_materials_in_meshes": [],
+        "textures_sample": [],
+        "materials_sample": [],
+        "meshes_sample": []
+      }
+    },
+    "mp_itmes_comparison": {
+      "root": {
+        "exists": true,
+        "size": 776822,
+        "sha256": "0169eec507fa3b4bca02ad23777a13743f359599015a12c07e1b0889a4174684"
+      },
+      "hsnw_mod": {
+        "exists": true,
+        "size": 755494,
+        "sha256": "1e1683c0eed7ffc32de55aa3653374635b685f901627baf848c02e41aaf35a54"
+      },
+      "identical": false
+    }
+  },
+  "step4_fxo_diff": {
+    "fxo_files": {
+      "mb_2a.fxo": {
+        "files": {
+          "root": {
+            "exists": true,
+            "size": 1169396,
+            "sha256": "b12b7094664578690e889a6c918570d1687ae48455474ab76fbe1900094d6570"
+          },
+          "hsnw": {
+            "exists": true,
+            "size": 1195324,
+            "sha256": "619208b27a48f677f935fc639584cdd1d94c10976785b95320641b92063e438f"
+          },
+          "dlc": {
+            "exists": true,
+            "size": 1195324,
+            "sha256": "619208b27a48f677f935fc639584cdd1d94c10976785b95320641b92063e438f"
+          }
+        },
+        "strings": {},
+        "hsnw_vs_dlc_identical": true,
+        "root_vs_hsnw_identical": false,
+        "hsnw_only_strings": [
+          "UUUUUU",
+          "banner_shader",
+          "banner_shader_narrow",
+          "daytime",
+          "feng",
+          "half_banner_shader",
+          "l5d",
+          "m0_",
+          "waterfall_shader"
+        ],
+        "root_only_strings": [
+          "oft"
+        ],
+        "dlc_vs_hsnw_diff": {
+          "dlc_only": [],
+          "hsnw_only": []
+        },
+        "string_counts": {
+          "root": 323,
+          "hsnw": 331,
+          "dlc": 331
+        }
+      },
+      "mb_2b.fxo": {
+        "files": {
+          "root": {
+            "exists": true,
+            "size": 1170220,
+            "sha256": "85376946ad2cc1f0ad184c1e07b134085c99853dbc8ba6bc51edb06ac54aba16"
+          },
+          "hsnw": {
+            "exists": true,
+            "size": 1196148,
+            "sha256": "9aad1a8d7d5bc97575f8ec8884f51958560ec58deca24fe0804ff612694f39dd"
+          },
+          "dlc": {
+            "exists": true,
+            "size": 1196148,
+            "sha256": "9aad1a8d7d5bc97575f8ec8884f51958560ec58deca24fe0804ff612694f39dd"
+          }
+        },
+        "strings": {},
+        "hsnw_vs_dlc_identical": true,
+        "root_vs_hsnw_identical": false,
+        "hsnw_only_strings": [
+          "UUUUUU",
+          "banner_shader",
+          "banner_shader_narrow",
+          "daytime",
+          "feng",
+          "half_banner_shader",
+          "l5d",
+          "m0_",
+          "waterfall_shader"
+        ],
+        "root_only_strings": [],
+        "dlc_vs_hsnw_diff": {
+          "dlc_only": [],
+          "hsnw_only": []
+        },
+        "string_counts": {
+          "root": 323,
+          "hsnw": 332,
+          "dlc": 332
+        }
+      }
+    },
+    "1hx_technique_cross_reference": [
+      {
+        "shader": "banner_shader_narrow",
+        "technique": "banner_shader_narrow",
+        "fallback": "tex_mul_color_ffp",
+        "flags": 536870912,
+        "requirements": 0,
+        "in_root_mb_2a": false,
+        "in_hsnw_mb_2a": true,
+        "in_root_mb_2b": false,
+        "in_hsnw_mb_2b": true,
+        "material_ref_count": 0,
+        "also_in_std_brf": false
+      },
+      {
+        "shader": "banner_shader",
+        "technique": "banner_shader",
+        "fallback": "tex_mul_color_ffp",
+        "flags": 536870912,
+        "requirements": 0,
+        "in_root_mb_2a": false,
+        "in_hsnw_mb_2a": true,
+        "in_root_mb_2b": false,
+        "in_hsnw_mb_2b": true,
+        "material_ref_count": 2,
+        "also_in_std_brf": false
+      },
+      {
+        "shader": "half_banner_shader",
+        "technique": "half_banner_shader",
+        "fallback": "tex_mul_color_ffp",
+        "flags": 536870912,
+        "requirements": 0,
+        "in_root_mb_2a": false,
+        "in_hsnw_mb_2a": true,
+        "in_root_mb_2b": false,
+        "in_hsnw_mb_2b": true,
+        "material_ref_count": 9,
+        "also_in_std_brf": false
+      },
+      {
+        "shader": "waterfall_shader",
+        "technique": "waterfall_shader",
+        "fallback": "water_shader_ffp",
+        "flags": 536871040,
+        "requirements": 0,
+        "in_root_mb_2a": false,
+        "in_hsnw_mb_2a": true,
+        "in_root_mb_2b": false,
+        "in_hsnw_mb_2b": true,
+        "material_ref_count": 1,
+        "also_in_std_brf": false
+      }
+    ]
+  },
+  "step5_csv_encodings": {
+    "by_module": {
+      "HSNW": {
+        "cns": {
+          "file_count": 17,
+          "encoding_counts": {
+            "utf-8-sig": 10,
+            "utf-8": 6,
+            "gb18030": 1
+          },
+          "files": {
+            "dialogs.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 720884
+            },
+            "factions.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 2548
+            },
+            "game_menus.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 130048
+            },
+            "game_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 579317
+            },
+            "hints.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 5320
+            },
+            "info_pages.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 50506
+            },
+            "item_kinds.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 78207
+            },
+            "item_modifiers.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 1200
+            },
+            "parties.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 14644
+            },
+            "party_templates.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 2015
+            },
+            "quests.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 12044
+            },
+            "quick_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 166567
+            },
+            "skills.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 5364
+            },
+            "skins.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 1044
+            },
+            "troops.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 152691
+            },
+            "ui.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 35173
+            },
+            "uimain.csv": {
+              "encoding": "gb18030",
+              "ascii_only": false,
+              "size": 7098
+            }
+          }
+        },
+        "cnt": {
+          "file_count": 17,
+          "encoding_counts": {
+            "utf-8-sig": 11,
+            "utf-8": 5,
+            "gb18030": 1
+          },
+          "files": {
+            "dialogs.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 711638
+            },
+            "factions.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 2548
+            },
+            "game_menus.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 129023
+            },
+            "game_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 579315
+            },
+            "hints.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 5319
+            },
+            "info_pages.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 50506
+            },
+            "item_kinds.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 78124
+            },
+            "item_modifiers.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 1200
+            },
+            "parties.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 14644
+            },
+            "party_templates.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 2015
+            },
+            "quests.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 12043
+            },
+            "quick_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 163459
+            },
+            "skills.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 5364
+            },
+            "skins.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 1044
+            },
+            "troops.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 152659
+            },
+            "ui.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 35173
+            },
+            "uimain.csv": {
+              "encoding": "gb18030",
+              "ascii_only": false,
+              "size": 7098
+            }
+          }
+        },
+        "en": {
+          "file_count": 17,
+          "encoding_counts": {
+            "utf-8-sig": 3,
+            "utf-8": 14
+          },
+          "files": {
+            "dialogs.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 675756
+            },
+            "factions.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 2015
+            },
+            "game_menus.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 91370
+            },
+            "game_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 520828
+            },
+            "hints.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 5816
+            },
+            "info_pages.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 0
+            },
+            "item_kinds.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 100119
+            },
+            "item_modifiers.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 1047
+            },
+            "parties.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 13256
+            },
+            "party_templates.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 1858
+            },
+            "quests.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 6371
+            },
+            "quick_strings.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 69726
+            },
+            "skills.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 5263
+            },
+            "skins.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 922
+            },
+            "troops.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 122145
+            },
+            "ui.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 31648
+            },
+            "uimain.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 10360
+            }
+          }
+        },
+        "ru": {
+          "file_count": 17,
+          "encoding_counts": {
+            "utf-8-sig": 16,
+            "other": 1
+          },
+          "files": {
+            "dialogs.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 995697
+            },
+            "factions.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 3353
+            },
+            "game_menus.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 186601
+            },
+            "game_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 868826
+            },
+            "hints.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 9976
+            },
+            "info_pages.csv": {
+              "encoding": "other",
+              "detected_legacy": "cp1251",
+              "ascii_only": false,
+              "size": 109386
+            },
+            "item_kinds.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 118684
+            },
+            "item_modifiers.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 1283
+            },
+            "parties.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 21143
+            },
+            "party_templates.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 2728
+            },
+            "quests.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 18278
+            },
+            "quick_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 244566
+            },
+            "skills.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 8650
+            },
+            "skins.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 1301
+            },
+            "troops.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 196267
+            },
+            "ui.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 45341
+            },
+            "uimain.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 16921
+            }
+          }
+        }
+      },
+      "DLC": {
+        "cns": {
+          "file_count": 17,
+          "encoding_counts": {
+            "utf-8-sig": 12,
+            "utf-8": 4,
+            "gb18030": 1
+          },
+          "files": {
+            "dialogs.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 724334
+            },
+            "factions.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 2568
+            },
+            "game_menus.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 124008
+            },
+            "game_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 586379
+            },
+            "hints.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 5409
+            },
+            "info_pages.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 50506
+            },
+            "item_kinds.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 79502
+            },
+            "item_modifiers.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 1228
+            },
+            "parties.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 14644
+            },
+            "party_templates.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 2015
+            },
+            "quests.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 12044
+            },
+            "quick_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 186410
+            },
+            "skills.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 5364
+            },
+            "skins.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 1044
+            },
+            "troops.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 125806
+            },
+            "ui.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 35173
+            },
+            "uimain.csv": {
+              "encoding": "gb18030",
+              "ascii_only": false,
+              "size": 7098
+            }
+          }
+        },
+        "cnt": {
+          "file_count": 17,
+          "encoding_counts": {
+            "utf-8-sig": 11,
+            "utf-8": 5,
+            "big5": 1
+          },
+          "files": {
+            "dialogs.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 724336
+            },
+            "factions.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 2545
+            },
+            "game_menus.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 124008
+            },
+            "game_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 586375
+            },
+            "hints.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 5409
+            },
+            "info_pages.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 50506
+            },
+            "item_kinds.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 79236
+            },
+            "item_modifiers.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 1228
+            },
+            "parties.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 14643
+            },
+            "party_templates.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 2015
+            },
+            "quests.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 12043
+            },
+            "quick_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 186217
+            },
+            "skills.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 5364
+            },
+            "skins.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 1044
+            },
+            "troops.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 125804
+            },
+            "ui.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 35173
+            },
+            "uimain.csv": {
+              "encoding": "big5",
+              "ascii_only": false,
+              "size": 7070
+            }
+          }
+        },
+        "en": {
+          "file_count": 17,
+          "encoding_counts": {
+            "utf-8-sig": 3,
+            "utf-8": 12,
+            "gb18030": 2
+          },
+          "files": {
+            "dialogs.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 680907
+            },
+            "factions.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 2015
+            },
+            "game_menus.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 91214
+            },
+            "game_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 530542
+            },
+            "hints.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 5816
+            },
+            "info_pages.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 0
+            },
+            "item_kinds.csv": {
+              "encoding": "gb18030",
+              "detected_legacy": "gb18030",
+              "ascii_only": false,
+              "size": 102423
+            },
+            "item_modifiers.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 1072
+            },
+            "parties.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 13256
+            },
+            "party_templates.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 1858
+            },
+            "quests.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 6601
+            },
+            "quick_strings.csv": {
+              "encoding": "gb18030",
+              "detected_legacy": "gb18030",
+              "ascii_only": false,
+              "size": 109129
+            },
+            "skills.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 5263
+            },
+            "skins.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 922
+            },
+            "troops.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 128374
+            },
+            "ui.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 31648
+            },
+            "uimain.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 10360
+            }
+          }
+        },
+        "ru": {
+          "file_count": 17,
+          "encoding_counts": {
+            "utf-8-sig": 3,
+            "utf-8": 12,
+            "other": 2
+          },
+          "files": {
+            "dialogs.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 678962
+            },
+            "factions.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 3376
+            },
+            "game_menus.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 91326
+            },
+            "game_strings.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 528419
+            },
+            "hints.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 9982
+            },
+            "info_pages.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 98698
+            },
+            "item_kinds.csv": {
+              "encoding": "other",
+              "detected_legacy": "cp1251",
+              "ascii_only": false,
+              "size": 102423
+            },
+            "item_modifiers.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 1278
+            },
+            "parties.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 19241
+            },
+            "party_templates.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 2725
+            },
+            "quests.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 6601
+            },
+            "quick_strings.csv": {
+              "encoding": "other",
+              "detected_legacy": "cp1251",
+              "ascii_only": false,
+              "size": 100170
+            },
+            "skills.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 8787
+            },
+            "skins.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 2593
+            },
+            "troops.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 128374
+            },
+            "ui.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 45338
+            },
+            "uimain.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 16520
+            }
+          }
+        }
+      },
+      "ROOT": {
+        "cns": {
+          "file_count": 3,
+          "encoding_counts": {
+            "utf-8-sig": 2,
+            "gb18030": 1
+          },
+          "files": {
+            "hints.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 5409
+            },
+            "ui.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 35173
+            },
+            "uimain.csv": {
+              "encoding": "gb18030",
+              "ascii_only": false,
+              "size": 7098
+            }
+          }
+        },
+        "cnt": {
+          "file_count": 3,
+          "encoding_counts": {
+            "utf-8-sig": 2,
+            "big5": 1
+          },
+          "files": {
+            "hints.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 5409
+            },
+            "ui.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 35173
+            },
+            "uimain.csv": {
+              "encoding": "big5",
+              "ascii_only": false,
+              "size": 7070
+            }
+          }
+        },
+        "en": {
+          "file_count": 3,
+          "encoding_counts": {
+            "utf-8": 3
+          },
+          "files": {
+            "hints.csv": {
+              "encoding": "utf-8",
+              "ascii_only": false,
+              "size": 5816
+            },
+            "ui.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 31648
+            },
+            "uimain.csv": {
+              "encoding": "utf-8",
+              "ascii_only": true,
+              "size": 10360
+            }
+          }
+        },
+        "ru": {
+          "file_count": 3,
+          "encoding_counts": {
+            "utf-8-sig": 3
+          },
+          "files": {
+            "hints.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 9976
+            },
+            "ui.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 45341
+            },
+            "uimain.csv": {
+              "encoding": "utf-8-sig",
+              "ascii_only": false,
+              "size": 16921
+            }
+          }
+        }
+      }
+    },
+    "transcode_needed_files": [
+      {
+        "module": "HSNW",
+        "lang": "cns",
+        "file": "Modules/GloriaSinica Han Xiongnu Wars/languages/cns/uimain.csv",
+        "encoding": "gb18030",
+        "detected_legacy": null
+      },
+      {
+        "module": "HSNW",
+        "lang": "cnt",
+        "file": "Modules/GloriaSinica Han Xiongnu Wars/languages/cnt/uimain.csv",
+        "encoding": "gb18030",
+        "detected_legacy": null
+      },
+      {
+        "module": "HSNW",
+        "lang": "ru",
+        "file": "Modules/GloriaSinica Han Xiongnu Wars/languages/ru/info_pages.csv",
+        "encoding": "other",
+        "detected_legacy": "cp1251"
+      },
+      {
+        "module": "DLC",
+        "lang": "cns",
+        "file": "Modules/DLC Online Mod/languages/cns/uimain.csv",
+        "encoding": "gb18030",
+        "detected_legacy": null
+      },
+      {
+        "module": "DLC",
+        "lang": "cnt",
+        "file": "Modules/DLC Online Mod/languages/cnt/uimain.csv",
+        "encoding": "big5",
+        "detected_legacy": null
+      },
+      {
+        "module": "DLC",
+        "lang": "en",
+        "file": "Modules/DLC Online Mod/languages/en/item_kinds.csv",
+        "encoding": "gb18030",
+        "detected_legacy": "gb18030"
+      },
+      {
+        "module": "DLC",
+        "lang": "en",
+        "file": "Modules/DLC Online Mod/languages/en/quick_strings.csv",
+        "encoding": "gb18030",
+        "detected_legacy": "gb18030"
+      },
+      {
+        "module": "DLC",
+        "lang": "ru",
+        "file": "Modules/DLC Online Mod/languages/ru/item_kinds.csv",
+        "encoding": "other",
+        "detected_legacy": "cp1251"
+      },
+      {
+        "module": "DLC",
+        "lang": "ru",
+        "file": "Modules/DLC Online Mod/languages/ru/quick_strings.csv",
+        "encoding": "other",
+        "detected_legacy": "cp1251"
+      },
+      {
+        "module": "ROOT",
+        "lang": "cns",
+        "file": "languages/cns/uimain.csv",
+        "encoding": "gb18030",
+        "detected_legacy": null
+      },
+      {
+        "module": "ROOT",
+        "lang": "cnt",
+        "file": "languages/cnt/uimain.csv",
+        "encoding": "big5",
+        "detected_legacy": null
+      }
+    ],
+    "summary_needs_transcoding": true
+  }
+}

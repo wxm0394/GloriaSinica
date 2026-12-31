@@ -1,0 +1,46 @@
+# Original commercial game directories & proprietary heavy assets
+/CommonRes/
+/Data/
+/Modules/
+/Skins/
+/Sounds/
+/Textures/
+/music/
+*.brf
+*.dds
+*.sco
+*.ogg
+*.wav
+*.mp3
+!unified_module_system/semantics/silence_placeholder.mp3
+
+# Commercial binaries, shader caches & archives
+*.exe
+*.dll
+*.fxo
+*.dxvk-cache
+*.7z
+*.rar
+*.zip
+*.tar.gz
+*.tgz
+
+# Build, decompilation & packaging outputs
+GloriaSinica_Unified/
+_build_out/
+_source_txt/
+_roundtrip_out/
+**/stage*_decompile_report.json
+warband_mod_port/build_dual_mods_report.json
+warband_mod_port/build_plan_preview.json
+
+# Python, test & local agent/workspace artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mcp-trash/
+AGENTS.md
+*.tmp
+*.bak
+.DS_Store

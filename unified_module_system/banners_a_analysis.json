@@ -1,0 +1,522 @@
+{
+  "hsnw_banners_a": {
+    "path": "./Textures/banners_a.dds",
+    "size": 699192,
+    "sha256": "d82c4d74422001aa",
+    "dimensions": "1024x1024 DXT1",
+    "global_mean_rgb": [
+      93,
+      84,
+      70
+    ],
+    "color_pct": {
+      "dark": 2.34,
+      "white": 3.51,
+      "red": 16.74,
+      "yellow_gold": 3.96,
+      "blue": 9.03,
+      "green": 10.88
+    }
+  },
+  "dlc_banners_a": {
+    "path": "./Modules/DLC Online Mod/Textures/banners_a.dds",
+    "size": 699192,
+    "sha256": "a7bb981da169e491",
+    "dimensions": "1024x1024 DXT1",
+    "global_mean_rgb": [
+      97,
+      87,
+      70
+    ],
+    "color_pct": {
+      "dark": 2.25,
+      "white": 3.49,
+      "red": 17.33,
+      "yellow_gold": 6.45,
+      "blue": 8.34,
+      "green": 10.44
+    }
+  },
+  "cell_rgb_comparison": [
+    {
+      "slot": 0,
+      "hsnw_rgb": [
+        94,
+        29,
+        28
+      ],
+      "dlc_rgb": [
+        94,
+        30,
+        28
+      ],
+      "rgb_l1_diff": 1
+    },
+    {
+      "slot": 1,
+      "hsnw_rgb": [
+        91,
+        68,
+        48
+      ],
+      "dlc_rgb": [
+        101,
+        75,
+        47
+      ],
+      "rgb_l1_diff": 18
+    },
+    {
+      "slot": 2,
+      "hsnw_rgb": [
+        73,
+        76,
+        76
+      ],
+      "dlc_rgb": [
+        152,
+        122,
+        64
+      ],
+      "rgb_l1_diff": 137
+    },
+    {
+      "slot": 3,
+      "hsnw_rgb": [
+        102,
+        97,
+        46
+      ],
+      "dlc_rgb": [
+        103,
+        98,
+        46
+      ],
+      "rgb_l1_diff": 2
+    },
+    {
+      "slot": 4,
+      "hsnw_rgb": [
+        97,
+        116,
+        78
+      ],
+      "dlc_rgb": [
+        97,
+        116,
+        78
+      ],
+      "rgb_l1_diff": 0
+    },
+    {
+      "slot": 5,
+      "hsnw_rgb": [
+        157,
+        139,
+        132
+      ],
+      "dlc_rgb": [
+        158,
+        139,
+        132
+      ],
+      "rgb_l1_diff": 1
+    },
+    {
+      "slot": 6,
+      "hsnw_rgb": [
+        108,
+        38,
+        37
+      ],
+      "dlc_rgb": [
+        108,
+        38,
+        38
+      ],
+      "rgb_l1_diff": 1
+    },
+    {
+      "slot": 7,
+      "hsnw_rgb": [
+        124,
+        117,
+        54
+      ],
+      "dlc_rgb": [
+        124,
+        117,
+        54
+      ],
+      "rgb_l1_diff": 0
+    },
+    {
+      "slot": 8,
+      "hsnw_rgb": [
+        64,
+        88,
+        63
+      ],
+      "dlc_rgb": [
+        65,
+        88,
+        63
+      ],
+      "rgb_l1_diff": 1
+    },
+    {
+      "slot": 9,
+      "hsnw_rgb": [
+        72,
+        87,
+        67
+      ],
+      "dlc_rgb": [
+        73,
+        88,
+        67
+      ],
+      "rgb_l1_diff": 2
+    },
+    {
+      "slot": 10,
+      "hsnw_rgb": [
+        69,
+        86,
+        96
+      ],
+      "dlc_rgb": [
+        69,
+        86,
+        96
+      ],
+      "rgb_l1_diff": 0
+    },
+    {
+      "slot": 11,
+      "hsnw_rgb": [
+        91,
+        87,
+        52
+      ],
+      "dlc_rgb": [
+        91,
+        87,
+        53
+      ],
+      "rgb_l1_diff": 1
+    },
+    {
+      "slot": 12,
+      "hsnw_rgb": [
+        113,
+        93,
+        43
+      ],
+      "dlc_rgb": [
+        113,
+        93,
+        44
+      ],
+      "rgb_l1_diff": 1
+    },
+    {
+      "slot": 13,
+      "hsnw_rgb": [
+        97,
+        45,
+        37
+      ],
+      "dlc_rgb": [
+        97,
+        45,
+        38
+      ],
+      "rgb_l1_diff": 1
+    },
+    {
+      "slot": 14,
+      "hsnw_rgb": [
+        97,
+        77,
+        97
+      ],
+      "dlc_rgb": [
+        98,
+        77,
+        98
+      ],
+      "rgb_l1_diff": 2
+    },
+    {
+      "slot": 15,
+      "hsnw_rgb": [
+        165,
+        168,
+        163
+      ],
+      "dlc_rgb": [
+        166,
+        168,
+        163
+      ],
+      "rgb_l1_diff": 1
+    },
+    {
+      "slot": 16,
+      "hsnw_rgb": [
+        57,
+        77,
+        98
+      ],
+      "dlc_rgb": [
+        57,
+        78,
+        98
+      ],
+      "rgb_l1_diff": 1
+    },
+    {
+      "slot": 17,
+      "hsnw_rgb": [
+        66,
+        69,
+        80
+      ],
+      "dlc_rgb": [
+        67,
+        70,
+        80
+      ],
+      "rgb_l1_diff": 2
+    },
+    {
+      "slot": 18,
+      "hsnw_rgb": [
+        67,
+        66,
+        65
+      ],
+      "dlc_rgb": [
+        67,
+        66,
+        66
+      ],
+      "rgb_l1_diff": 1
+    },
+    {
+      "slot": 19,
+      "hsnw_rgb": [
+        60,
+        66,
+        59
+      ],
+      "dlc_rgb": [
+        61,
+        66,
+        59
+      ],
+      "rgb_l1_diff": 1
+    },
+    {
+      "slot": 20,
+      "hsnw_rgb": [
+        74,
+        68,
+        52
+      ],
+      "dlc_rgb": [
+        76,
+        70,
+        53
+      ],
+      "rgb_l1_diff": 5
+    }
+  ],
+  "workspace_banners_siblings": [
+    {
+      "name": "banners_a.dds",
+      "size": 699192,
+      "sha256": "d82c4d74422001aa",
+      "matches_hsnw_a": true,
+      "matches_dlc_a": false
+    },
+    {
+      "name": "banners_b.dds",
+      "size": 699192,
+      "sha256": "f59b9cd121a56e0e",
+      "matches_hsnw_a": false,
+      "matches_dlc_a": false
+    },
+    {
+      "name": "banners_c.dds",
+      "size": 1129568,
+      "sha256": "81832bafed714d72",
+      "matches_hsnw_a": false,
+      "matches_dlc_a": false
+    },
+    {
+      "name": "banners_d.dds",
+      "size": 699192,
+      "sha256": "f4026e17a606be21",
+      "matches_hsnw_a": false,
+      "matches_dlc_a": false
+    },
+    {
+      "name": "banners_default.dds",
+      "size": 87528,
+      "sha256": "c8407a4edf58d840",
+      "matches_hsnw_a": false,
+      "matches_dlc_a": false
+    },
+    {
+      "name": "banners_e.dds",
+      "size": 699192,
+      "sha256": "67b5a8e19064fa9f",
+      "matches_hsnw_a": false,
+      "matches_dlc_a": false
+    },
+    {
+      "name": "banners_f.dds",
+      "size": 699192,
+      "sha256": "4b1bdffd95132553",
+      "matches_hsnw_a": false,
+      "matches_dlc_a": false
+    },
+    {
+      "name": "banners_g.dds",
+      "size": 699192,
+      "sha256": "6940424c3cd5f758",
+      "matches_hsnw_a": false,
+      "matches_dlc_a": false
+    },
+    {
+      "name": "banners_kingdoms.dds",
+      "size": 699192,
+      "sha256": "ef15282dc6edf9b7",
+      "matches_hsnw_a": false,
+      "matches_dlc_a": false
+    },
+    {
+      "name": "banners_kingdoms1.dds",
+      "size": 699192,
+      "sha256": "86c649bdc01e8f06",
+      "matches_hsnw_a": false,
+      "matches_dlc_a": false
+    }
+  ],
+  "dlc_textures_dir_files": [
+    "banners_a.dds"
+  ],
+  "brf_banner_refs": {
+    "1hx_banners.brf": [
+      "banner_a01",
+      "banner_a02",
+      "banner_a03",
+      "banner_a04",
+      "banner_a05",
+      "banner_a06",
+      "banner_a07",
+      "banner_a08",
+      "banner_a09",
+      "banner_a10",
+      "banner_a11",
+      "banner_a12",
+      "banner_a13",
+      "banner_a14",
+      "banner_a15",
+      "banner_a16",
+      "banner_a17",
+      "banner_a18",
+      "banner_a19",
+      "banner_a20",
+      "banner_a21",
+      "banner_b01",
+      "banner_b02",
+      "banner_b03",
+      "banner_b04",
+      "banner_b05",
+      "banner_b06",
+      "banner_b07",
+      "banner_b08",
+      "banner_b09"
+    ],
+    "1hx_map_flags.brf": [
+      "banners_a8",
+      "banners_b8",
+      "banners_c8",
+      "banners_d8",
+      "banners_e8",
+      "banners_f8",
+      "custom_banner",
+      "custom_banner8",
+      "custom_banner_tall8",
+      "custom_map_banner_01",
+      "custom_map_banner_02",
+      "custom_map_banner_03"
+    ],
+    "mp_banners.brf": [
+      "banner_kingdom_a",
+      "banner_kingdom_b",
+      "banner_kingdom_c",
+      "banner_kingdom_d",
+      "banner_kingdom_e",
+      "banner_kingdom_f",
+      "banners_kingdoms",
+      "banners_kingdomsO",
+      "mp_banners_kingdoms",
+      "mp_banners_kingdoms.dds",
+      "mp_banners_kingdomsO"
+    ],
+    "materials.brf": [
+      "banners_1",
+      "banners_2",
+      "banners_2_additive",
+      "banners_3",
+      "banners_4",
+      "banners_5",
+      "banners_6",
+      "banners_7",
+      "banners_a",
+      "banners_b",
+      "banners_b_additive",
+      "banners_c",
+      "banners_d",
+      "banners_default",
+      "banners_e",
+      "banners_f",
+      "banners_g",
+      "banners_kingdoms",
+      "custom_banner",
+      "custom_banner_charges",
+      "custom_banner_default",
+      "custom_banner_short",
+      "custom_banner_square",
+      "custom_banner_tall",
+      "half_banner_shader"
+    ],
+    "textures.brf": [
+      "banners_a.dds",
+      "banners_b.dds",
+      "banners_c.dds",
+      "banners_d.dds",
+      "banners_default.dds",
+      "banners_e.dds",
+      "banners_f.dds",
+      "banners_g.dds",
+      "banners_kingdoms.dds",
+      "custom_banner.dds",
+      "custom_banner_charges.dds",
+      "custom_banner_short.dds",
+      "custom_banner_square.dds",
+      "custom_banner_tall.dds"
+    ],
+    "helpers.brf": [
+      "banners_a",
+      "banners_ar"
+    ],
+    "3hx_native_scenes_1.brf": [
+      "banners_a0"
+    ]
+  }
+}
